@@ -1,0 +1,17 @@
+# Secrets and per-PC files: never commit
+config.json
+cert/
+*.pfx
+*.cer
+*.pem
+*.key
+*.log
+
+# Third-party binaries (83 MB each): fetched at build/install time, not stored in git
+node/
+lib/office/
+
+# Editor / OS
+.claude/
+Thumbs.db
+.DS_Store

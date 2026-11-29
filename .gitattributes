@@ -1,0 +1,6 @@
+# Windows scripts must keep CRLF on every platform (and their UTF-8 BOM, which git never touches)
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.xml text
+*.js  text
+*.md  text
