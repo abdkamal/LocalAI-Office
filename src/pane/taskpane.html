@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="midad-version" content="{{VERSION}}">
+<meta name="midad-repo" content="{{REPO}}">
+<title>Midad</title>
+<link rel="stylesheet" href="taskpane.css">
+<script src="js/compat.js"></script>
+<script src="/lib/office/office.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <header id="top">
+    <div class="brand">
+      <img src="assets/logo.svg" width="22" height="22" alt="">
+      <span id="brandName">Midad</span>
+    </div>
+    <div class="top-actions">
+      <button id="btnNew" class="icon" type="button" data-i18n-title="top.new">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btnSettings" class="icon" type="button" data-i18n-title="top.settings">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h8M15 6h2M3 14h2M9 14h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="13" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <button id="modelBar" class="modelbar" type="button" data-i18n-title="bar.title">
+    <span id="dot" class="dot"></span>
+    <span id="modelText" class="modeltext"></span>
+    <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- ============================== chat -->
+  <div id="viewChat" class="view">
+    <div id="log" role="log" aria-live="polite">
+      <div id="welcome" class="welcome"></div>
+    </div>
+
+    <div id="composer">
+      <div id="chips" class="chips"></div>
+      <div class="inputwrap">
+        <textarea id="prompt" rows="2" data-i18n-ph="ask.placeholder"></textarea>
+        <button id="btnSend" class="send" type="button" data-i18n-title="ask.send">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btnStop" class="send stop" type="button" data-i18n-title="ask.stop" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="opts">
+        <label class="chk" id="selRow"><input type="checkbox" id="useSel" checked> <span data-i18n="opt.useSel"></span></label>
+        <label class="chk" id="editRow"><input type="checkbox" id="useEdit" checked> <span data-i18n="opt.edit"></span></label>
+      </div>
+      <div id="status" class="status" role="status"></div>
+    </div>
+  </div>
+
+  <!-- ============================== settings -->
+  <div id="viewSettings" class="view panel" hidden>
+    <div class="panel-head">
+      <button class="icon back" type="button" data-back data-i18n-title="common.back">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2 data-i18n="set.title"></h2>
+    </div>
+    <div class="panel-body">
+      <label class="field"><span data-i18n="set.backend"></span>
+        <div class="row">
+          <select id="backend"></select>
+          <button id="btnRefresh" class="icon" type="button" data-i18n-title="set.refresh">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </label>
+      <div id="backendNote" class="note" hidden></div>
+      <label class="field"><span data-i18n="set.model"></span>
+        <select id="model"></select>
+      </label>
+      <div id="setStatus" class="status"></div>
+
+      <label class="chk"><input type="checkbox" id="askEdit" checked> <span data-i18n="set.askEdit"></span></label>
+      <label class="chk"><input type="checkbox" id="think"> <span data-i18n="set.think"></span></label>
+
+      <label class="field"><span data-i18n="set.ctx"></span>
+        <select id="ctx">
+          <option value="small" data-i18n="set.ctxSmall"></option>
+          <option value="medium" data-i18n="set.ctxMedium"></option>
+          <option value="large" data-i18n="set.ctxLarge"></option>
+        </select>
+      </label>
+      <label class="field"><span><span data-i18n="set.temp"></span> <b id="tempVal">0.4</b></span>
+        <input type="range" id="temp" min="0" max="1.5" step="0.1" value="0.4">
+      </label>
+      <label class="field"><span data-i18n="set.lang2"></span>
+        <input type="text" id="lang2" maxlength="40">
+      </label>
+      <label class="field"><span data-i18n="set.custom"></span>
+        <textarea id="custom" rows="3" data-i18n-ph="set.customPh"></textarea>
+      </label>
+      <label class="field"><span data-i18n="set.lang"></span>
+        <select id="lang">
+          <option value="auto" data-i18n="set.langAuto"></option>
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+      </label>
+
+      <button id="btnDiag" class="wide" type="button" data-i18n="set.diag"></button>
+
+      <div class="about">
+        <div><b id="aboutName">Midad</b> <span id="aboutVer"></span></div>
+        <div data-i18n="about.privacy"></div>
+        <div><a href="#" id="aboutLink"></a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================== self-check -->
+  <div id="viewDiag" class="view panel" hidden>
+    <div class="panel-head">
+      <button class="icon back" type="button" data-back data-i18n-title="common.back">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2 data-i18n="diag.title"></h2>
+    </div>
+    <div class="panel-body">
+      <p class="note" data-i18n="diag.intro"></p>
+      <div id="diagList" class="diag"></div>
+      <div class="row">
+        <button id="btnDiagRun" class="primary" type="button" data-i18n="diag.run"></button>
+        <button id="btnDiagCopy" type="button" data-i18n="diag.copy"></button>
+      </div>
+      <div id="diagStatus" class="status"></div>
+    </div>
+  </div>
+
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/protocol.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/net.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

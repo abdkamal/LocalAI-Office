@@ -1,0 +1,19 @@
+{
+  "name": "midad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private AI inside Word, Excel and PowerPoint. Runs entirely on your PC with Ollama, LM Studio or any OpenAI-compatible local model server.",
+  "license": "MIT",
+  "homepage": "https://github.com/abdkamal/LocalAI-Office",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node src/server.js --http --data .dev --office-lib tests/fake-office",
+    "test": "node --test --test-timeout=30000 \"tests/unit/*.test.js\"",
+    "test:e2e": "node --test --test-timeout=120000 --test-concurrency=1 \"tests/e2e/*.test.js\"",
+    "test:all": "npm test && npm run test:e2e",
+    "eval": "node tests/eval/run.js",
+    "icons": "node build/make-assets.js",
+    "fetch": "node build/fetch-deps.js",
+    "package": "node build/package.js"
+  }
+}
