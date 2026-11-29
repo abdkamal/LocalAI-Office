@@ -128,13 +128,25 @@ setting (which needs internet when the pane opens) or a build step that mirrors 
 - **Repository name** is still `LocalAI-Office`; links use it. GitHub redirects after a rename, but update
   `product.json` → `repo`.
 
-## To publish
+## Publishing status
 
-1. Merge this branch. Enable GitHub Pages for `/docs`. Upload `docs/assets/social-preview.png` as the
-   repository's social preview.
-2. Do the checks above on real PCs.
-3. `git tag v1.0.0 && git push origin v1.0.0` — the Release workflow builds and attaches the installer.
-4. Use `docs/marketing/launch-kit.md`.
+Done on 2026-11-29 at the owner's request:
+- Pull request [abdkamal/LocalAI-Office#1](https://github.com/abdkamal/LocalAI-Office/pull/1) merged into `main`.
+- Tag `v1.0.0` pushed; the Release workflow builds and attaches `Midad-Setup-1.0.0.exe`.
+- Repository pages: README (EN/AR) with badges, features, models, security, privacy, support, code of
+  conduct, issue and pull-request templates, landing page in `docs/`.
+
+Only the owner can do these (repository settings; no tool here can):
+1. **Make the repository public** (Settings → General → Danger Zone → Change visibility). It is private:
+   until then nobody else can see the code, the release or the website. History was checked first: no
+   secrets, certificates, logs or personal details in any commit; all commits use no-reply addresses.
+2. **Enable GitHub Pages** (Settings → Pages → Deploy from a branch → `main`, folder `/docs`). Free on a
+   public repository. The site will be at `https://abdkamal.github.io/LocalAI-Office/`.
+3. **About box** (gear icon on the repository page): description, website and topics are ready in
+   `docs/marketing/launch-kit.md`, section 3. Upload `docs/assets/social-preview.png` under Settings →
+   General → Social preview.
+4. Then promote with `docs/marketing/launch-kit.md`. Before a wide announcement, try Excel and PowerPoint
+   in the real applications (see "NOT verified").
 
 ## Development notes
 

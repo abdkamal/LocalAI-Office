@@ -1,8 +1,9 @@
 name: CI
 
+# Once per change: pushes to main, and pull requests (a push to a pull request's branch is covered by the latter).
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
 
 permissions:
