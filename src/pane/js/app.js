@@ -190,7 +190,7 @@
       a.onclick = function () { openExternal('https://ollama.com/download'); return false; };
       li1.appendChild(a);
       ol.appendChild(li1);
-      ol.appendChild(step(t('welcome.step2'), 'ollama pull qwen3:4b'));
+      ol.appendChild(step(t('welcome.step2'), 'ollama pull gemma3:4b'));
       ol.appendChild(el('li', null, t('welcome.step3')));
       w.appendChild(ol);
       w.appendChild(el('p', 'muted', t('welcome.others')));
@@ -203,7 +203,7 @@
       w.appendChild(el('p', 'easy', t('welcome.easy')));
       w.appendChild(el('p', 'muted', t('welcome.manual')));
       var ol2 = el('ol');
-      ol2.appendChild(step(t('welcome.step2'), 'ollama pull qwen3:4b'));
+      ol2.appendChild(step(t('welcome.step2'), 'ollama pull gemma3:4b'));
       ol2.appendChild(el('li', null, t('welcome.step3')));
       w.appendChild(ol2);
       w.appendChild(retry());

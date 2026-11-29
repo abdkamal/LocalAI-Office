@@ -28,7 +28,7 @@ The local service is not running.
 Midad needs a program that runs AI models on your PC.
 
 - Easiest: Start menu → **Midad - Get an AI model**.
-- Or install [Ollama](https://ollama.com/download) yourself and run `ollama pull qwen3:4b` in a Command
+- Or install [Ollama](https://ollama.com/download) yourself and run `ollama pull gemma3:4b` in a Command
   Prompt.
 - Using LM Studio: open its *Developer* tab and press **Start Server**, and load a model.
 

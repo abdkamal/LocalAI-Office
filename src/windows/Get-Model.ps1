@@ -65,10 +65,12 @@ function Get-OllamaModels {
     } catch { return $null }
 }
 # A model that fits in memory with room left for Office. Sizes are the downloads.
+# gemma3 answers at once (it has no "thinking" phase), which matters on PCs without a graphics card;
+# docs/models.md has the measurements behind this choice.
 function Select-Model([double]$RamGb) {
-    if ($RamGb -ge 15) { return @{ Name = 'qwen3:8b';   Size = '5.2 GB' } }
-    if ($RamGb -ge 7)  { return @{ Name = 'qwen3:4b';   Size = '2.5 GB' } }
-    return @{ Name = 'qwen3:1.7b'; Size = '1.4 GB' }
+    if ($RamGb -ge 24) { return @{ Name = 'gemma3:12b'; Size = '8.1 GB' } }
+    if ($RamGb -ge 7)  { return @{ Name = 'gemma3:4b';  Size = '3.3 GB' } }
+    return @{ Name = 'gemma3:1b'; Size = '0.8 GB' }
 }
 
 $ok = $false
@@ -96,7 +98,9 @@ try {
             throw (Msg badSig)
         }
         Write-Host (Msg instOl)
-        $p = Start-Process -FilePath $setup -ArgumentList '/SILENT', '/NORESTART' -PassThru -Wait
+        # Not "-Wait": that also waits for the Ollama app the installer starts at its end, which never exits.
+        $p = Start-Process -FilePath $setup -ArgumentList '/SILENT', '/NORESTART' -PassThru
+        $p.WaitForExit()
         Remove-Item -LiteralPath $setup -Force -ErrorAction SilentlyContinue
         $ollama = Find-Ollama
         if (-not $ollama) { throw (Msg noOl) }

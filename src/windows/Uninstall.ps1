@@ -52,17 +52,24 @@ Remove-Item -LiteralPath $paths.MenuDir -Recurse -Force -ErrorAction SilentlyCon
 Remove-Item -Path $script:UninstallKey -Recurse -Force -ErrorAction SilentlyContinue
 
 # The trusted certificate is found by the thumbprint of this installation's own certificate file.
+# The machine-wide store (used with /MACHINETRUST) and the user's store are handled separately: the user's
+# view also shows machine certificates, and failing to delete one of those there must not stop the other.
 if (-not $KeepData -and (Test-Path -LiteralPath $paths.Cer)) {
-    try {
-        $thumb = (New-Object Security.Cryptography.X509Certificates.X509Certificate2($paths.Cer)).Thumbprint
-        if (Test-Path -LiteralPath "Cert:\CurrentUser\Root\$thumb") {
-            Write-Host (Msg certPrompt) -ForegroundColor Yellow
-            Remove-Item -LiteralPath "Cert:\CurrentUser\Root\$thumb" -Force -ErrorAction SilentlyContinue
+    $thumb = ''
+    try { $thumb = (New-Object Security.Cryptography.X509Certificates.X509Certificate2($paths.Cer)).Thumbprint } catch {}
+    if ($thumb) {
+        $inUserStore = Test-Path -LiteralPath "HKCU:\Software\Microsoft\SystemCertificates\Root\Certificates\$thumb"
+        if ($inUserStore) { Write-Host (Msg certPrompt) -ForegroundColor Yellow }
+        foreach ($location in 'LocalMachine', 'CurrentUser') {
+            if ($location -eq 'CurrentUser' -and -not $inUserStore) { continue }
+            try {
+                $store = New-Object Security.Cryptography.X509Certificates.X509Store('Root', $location)
+                $store.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+                foreach ($c in @($store.Certificates.Find('FindByThumbprint', $thumb, $false))) { $store.Remove($c) }
+                $store.Close()
+            } catch {}      # the machine store needs an elevated prompt; a user who answers "No" keeps the certificate
         }
-        if (Test-Path -LiteralPath "Cert:\LocalMachine\Root\$thumb") {
-            Remove-Item -LiteralPath "Cert:\LocalMachine\Root\$thumb" -Force -ErrorAction SilentlyContinue      # needs an elevated prompt
-        }
-    } catch {}
+    }
 }
 
 # This script lives inside the folder it has to delete, so a detached command finishes the job after it exits.

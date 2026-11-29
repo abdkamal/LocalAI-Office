@@ -13,7 +13,7 @@ INSTALL
 YOU ALSO NEED A MODEL
   Midad runs AI models on your own PC through a free model server.
   The easiest one:   https://ollama.com/download
-  Then, in a Command Prompt:   ollama pull qwen3:4b
+  Then, in a Command Prompt:   ollama pull gemma3:4b
   LM Studio, llama.cpp and Jan work too.
 
 REMOVE
@@ -43,7 +43,7 @@ Microsoft is not responsible for maintaining, updating or supporting Midad.
 تحتاج أيضًا إلى نموذج
   مداد يشغّل نماذج الذكاء الاصطناعي على جهازك عبر خادم نماذج مجاني.
   الأسهل:   https://ollama.com/download
-  ثم في موجّه الأوامر:   ollama pull qwen3:4b
+  ثم في موجّه الأوامر:   ollama pull gemma3:4b
   يعمل كذلك مع LM Studio وllama.cpp وJan.
 
 الإزالة

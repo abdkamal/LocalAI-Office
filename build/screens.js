@@ -27,7 +27,7 @@ async function shot(dir, name, opts, play) {
 
 async function run(dir) {
   fs.mkdirSync(dir, { recursive: true });
-  const models = ['qwen3:4b', 'gemma3:4b'];
+  const models = ['gemma3:4b', 'qwen3:4b'];
 
   await shot(dir, 'welcome-en', { host: 'Word', models }, async () => {});
   await shot(dir, 'welcome-ar', { host: 'Word', models, lang: 'ar-SA' }, async () => {});

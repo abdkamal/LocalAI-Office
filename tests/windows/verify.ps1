@@ -127,7 +127,9 @@ if ($Phase -eq 'installed') {
         (-not (Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue)) -and (-not (Test-Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Midad')) -and (-not (Test-Path (Join-Path ([Environment]::GetFolderPath('Programs')) 'Midad')))
     }
     Check 'the certificate is no longer trusted' {
-        @(Get-ChildItem Cert:\LocalMachine\Root, Cert:\CurrentUser\Root | Where-Object { $_.Subject -like '*O=Midad*' }).Count -eq 0
+        $left = @(Get-ChildItem Cert:\LocalMachine\Root, Cert:\CurrentUser\Root | Where-Object { $_.Subject -like '*O=Midad*' })
+        if ($left.Count) { throw ('still trusted: ' + (($left | ForEach-Object { $_.PSParentPath -replace '.*::', '' }) -join ', ')) }
+        $true
     }
 }
 if ($script:failed) { Write-Host "$script:failed check(s) failed"; exit 1 }
