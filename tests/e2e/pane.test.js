@@ -305,7 +305,7 @@ test('self-check: every part is tested and the report holds no document text', a
     assert.match(find(/Midad local service/), /^ok/);
     assert.match(find(/Office application/), /^ok.*Word 16\.0/);
     assert.match(find(/Web view/), /^ok.*Chromium/);
-    assert.match(find(/Office features/), /^ok.*WordApi 1\.9.*8 document command/);
+    assert.match(find(/Office features/), /^ok.*WordApi 1\.9.*9 document command/);
     assert.match(find(/Reading the open document/), /^ok.*136 characters/);
     assert.match(find(/Model server: Ollama/), /^ok.*2 model/);
     assert.match(find(/Model server: LM Studio/), /^warn.*not running/);
@@ -543,5 +543,71 @@ test('a model that keeps writing broken commands is stopped after two tries, wit
     assert.strictEqual(p.llm.requests.length, 2);
     assert.match((await texts(p.page, '.msg.ai')).pop(), /did not produce a usable command/);
     assert.match(p.llm.requests[1].messages[3].content, /Error: A tool block did not contain valid JSON/, 'the model was told what was wrong before the second try');
+  } finally { await p.close(); }
+});
+
+test('an empty answer is explained: context window full, thinking only, or retried once the model\'s own way', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    // 1. the server says the answer was cut off for length
+    p.llm.queue.push({ text: '', finish: 'length' });
+    await p.ask('rewrite the whole file');
+    await p.idle();
+    assert.match((await texts(p.page, '.msg.err')).pop(), /ran out of room[\s\S]*Context length/);
+    assert.strictEqual(p.llm.requests.length, 1, 'no pointless retry when the window is simply full');
+    // 2. nothing at all: one retry without the "no thinking" switch, and that one answers
+    p.llm.queue.push({ text: '' });
+    p.llm.queue.push('Here is the answer.');
+    await p.ask('again');
+    await p.idle();
+    assert.deepStrictEqual(await texts(p.page, '.msg.ai p'), ['Here is the answer.']);
+    assert.strictEqual(p.llm.requests[1].reasoning_effort, 'none');
+    assert.strictEqual(p.llm.requests[2].reasoning_effort, undefined, 'the retry lets the model think');
+    // 3. thinking only, twice
+    p.llm.queue.push({ text: '', reasoning: 'Let me think about this...' });
+    p.llm.queue.push({ text: '', reasoning: 'Still thinking...' });
+    await p.ask('and again');
+    await p.idle();
+    assert.match((await texts(p.page, '.msg.err')).pop(), /spent its whole turn thinking/);
+    assert.deepStrictEqual(p.errors, []);
+  } finally { await p.close(); }
+});
+
+test('a quick action on a long text does not weigh down the rest of the conversation', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    const long = 'First sentence of a long letter. ' + 'filler text '.repeat(300);
+    await p.select(long);
+    p.llm.queue.push('A shorter letter.');
+    await p.page.click('#chips button:nth-child(2)');          // Rewrite
+    await p.idle();
+    assert.ok(p.llm.requests[0].messages[1].content.length > 3000, 'the action itself gets the whole selection');
+    await p.select('');
+    p.llm.queue.push('ok');
+    await p.ask('thanks');
+    await p.idle();
+    const first = p.lastRequest().messages[1].content;
+    assert.ok(first.length < 700 && /the rest of the text is left out here/.test(first), 'later requests carry only its beginning: ' + first.length);
+    assert.strictEqual(p.lastRequest().messages[2].content, 'A shorter letter.');
+  } finally { await p.close(); }
+});
+
+test('Word: "rewrite the whole document" replaces the body, as one tracked change the user can reject', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    p.llm.queue.push(tool('read_document', {}));
+    p.llm.queue.push(tool('rewrite_document', { text: '# Annual sales\nSales reached 270 thousand.\n## Summary\nGood growth.' }));
+    p.llm.queue.push('I rewrote the document and removed the repetition.');
+    await p.ask('Rewrite the whole file, remove what is repeated and format it again');
+    await p.page.waitForSelector('.msg.ask');
+    assert.match(await p.page.textContent('.msg.ask'), /Replace the whole document with a rewritten version \(\d+ characters\) \(as a tracked change\)/);
+    await p.page.click('.msg.ask button.primary');
+    await p.idle();
+    const ops = await p.ops();
+    const i = ops.indexOf('word.document.changeTrackingMode = "TrackAll"'), j = ops.indexOf('word.document.body.clear()');
+    assert.ok(i >= 0 && j > i, ops.join('\n'));
+    assert.ok(ops.includes('word.document.body.paragraphs.getFirst().styleBuiltIn = "Heading1"'));
+    assert.ok(ops.some(o => /insertParagraph\("Good growth\.", "End"\)/.test(o)));
+    assert.deepStrictEqual(p.errors, []);
   } finally { await p.close(); }
 });

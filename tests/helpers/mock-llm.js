@@ -43,6 +43,7 @@ function start(opts) {
       const text = String(r.text || ''), step = r.chunk || 9;
       for (let i = 0; i < text.length; i += step) { sendDelta({ content: text.slice(i, i + step) }); if (r.slow) await sleep(r.slow); }
       if (r.hang) return;
+      if (r.finish) res.write('data: ' + JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: r.finish }] }) + '\n\n');
       res.write('data: [DONE]\n\n');
       res.end();
     });

@@ -68,8 +68,8 @@ that machine over your network, and the pane shows a notice next to it. An `apiK
 
 ## Edits to your documents
 
-- The model can only ask for the commands Midad ships (17 across Word, Excel, PowerPoint: formatting,
-  find and replace, inserting text and tables, cells, charts, slides). There is no command to save,
+- The model can only ask for the commands Midad ships (27 across Word, Excel, PowerPoint: formatting,
+  find and replace, inserting and rewriting text, tables, comments, cells, PivotTables, charts, slides, shapes). There is no command to save,
   send, open, delete or run a file, and none can be added by a model.
 - By default Midad shows each change and waits for **Apply**. With *Let Midad edit* off, the model is
   given read commands only, and an edit command it writes anyway is not run.

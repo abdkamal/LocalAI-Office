@@ -1,5 +1,5 @@
 
-===== Word : commands = read_document, format_text, replace_text, insert_text, insert_table, read_comments, reply_comment, add_comment   read-only = read_document, read_comments
+===== Word : commands = read_document, format_text, replace_text, insert_text, insert_table, rewrite_document, read_comments, reply_comment, add_comment   read-only = read_document, read_comments
 
 [ok] read_document {}
    label: قراءة المستند
@@ -122,6 +122,24 @@
    label: إدراج جدول
    -> Error: rows/values must be a non-empty 2D array.
 
+[ok] rewrite_document {"text":"# تقرير المبيعات\nبلغت المبيعات 270 ألف ريال.\n## الخلاصة\nنمو جيد."}
+   label: استبدال نص المستند كله بنسخة مُعادة الصياغة (64 حرفًا)
+   -> Done: replaced the whole document (136 characters before, 64 now, 4 paragraphs).
+   op: word.document.body.clear()
+   op: word.document.body.paragraphs.getFirst()
+   op: word.document.body.paragraphs.getFirst().insertText("تقرير المبيعات", "Replace")
+   op: word.document.body.paragraphs.getFirst().styleBuiltIn = "Heading1"
+   op: word.document.body.insertParagraph("بلغت المبيعات 270 ألف ريال.", "End")
+   op: word.document.body.insertParagraph("بلغت المبيعات 270 ألف ريال.", "End").styleBuiltIn = "Normal"
+   op: word.document.body.insertParagraph("الخلاصة", "End")
+   op: word.document.body.insertParagraph("الخلاصة", "End").styleBuiltIn = "Heading2"
+   op: word.document.body.insertParagraph("نمو جيد.", "End")
+   op: word.document.body.insertParagraph("نمو جيد.", "End").styleBuiltIn = "Normal"
+
+[--] rewrite_document {"text":"  "}
+   label: استبدال نص المستند كله بنسخة مُعادة الصياغة (2 حرفًا)
+   -> Error: "text" is required and must hold the complete new document.
+
 [ok] read_comments {}
    label: قراءة التعليقات
    -> 2 comment(s):
@@ -157,7 +175,7 @@
 
 [--] nope {}
    label: nope
-   -> Error: unknown command "nope". Available: read_document, format_text, replace_text, insert_text, insert_table, read_comments, reply_comment, add_comment
+   -> Error: unknown command "nope". Available: read_document, format_text, replace_text, insert_text, insert_table, rewrite_document, read_comments, reply_comment, add_comment
 
 [snapshot] {"kind":"document","summary":"Open Word document: 136 characters.","label":"Beginning of the document","text":"تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال ","truncated":true}
 

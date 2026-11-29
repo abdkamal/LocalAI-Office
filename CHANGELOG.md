@@ -28,6 +28,14 @@ First public release, under the name **Midad** (previously the private prototype
 - **Between applications:** a pane can use what is open in another Office application.
 - **Memory:** the conversation is kept between sessions, on the PC only. Files can be attached.
 
+### After the first runs on a real PC
+- Setup failed at the certificate step ("UI is not allowed in this operation"); fixed, and CI now
+  covers the per-user path with Windows' own question.
+- An empty answer from the model is now explained (context window full, or thinking only) and retried once.
+- Requests are smaller by default so they fit a 4,000-token context window; a quick action on a long
+  text no longer stays in the conversation in full.
+- `rewrite_document` for "rewrite the whole file"; quick actions wrap instead of scrolling.
+
 ### Security
 - Certificate password is random per installation; the certificate is end-entity, localhost-only.
 - The service checks `Host`, `Origin` and content type, limits request size, sends a

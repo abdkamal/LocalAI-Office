@@ -136,9 +136,9 @@
             if (!text.replace(/\s+/g, '')) return 'The document is empty.';
             var start = has(a.start) ? Math.max(0, Math.round(num(a.start, 'start'))) : 0;
             if (start >= text.length) return 'start is past the end: the text has ' + text.length + ' characters.';
-            var part = text.slice(start);
-            var more = part.length > MAX ? '\n[To read on, call read_document with start=' + (start + MAX) + ']' : '';
-            return note + (sel ? 'Selected text' : 'Document text') + ' (' + text.length + ' characters' + (start ? ', from ' + start : '') + '):\n' + cap(part) + more;
+            var part = text.slice(start), max = M.tools.readLimit || MAX;      // how much one read returns follows the "Document context" setting
+            var more = part.length > max ? '\n[To read on, call read_document with start=' + (start + max) + ']' : '';
+            return note + (sel ? 'Selected text' : 'Document text') + ' (' + text.length + ' characters' + (start ? ', from ' + start : '') + '):\n' + cap(part, max) + more;
           });
         });
       }
@@ -322,6 +322,37 @@
           table.headerRowCount = (!has(a.header) || bool(a.header)) ? 1 : 0;
           return ctx.sync().then(function () {
             return 'Done: inserted a table of ' + values.length + ' rows × ' + values[0].length + ' columns (' + loc + ').';
+          });
+        });
+      }
+    },
+
+    rewrite_document: {
+      mutates: true,
+      label: function (a) { return t('tool.rewriteDoc', String(a.text || '').length); },
+      schema: {
+        description: 'Replace the ENTIRE text of the Word document with a new version. Use it when asked to rewrite, clean up, de-duplicate or restructure the whole document. First read all of it with read_document. Give the complete new text: one paragraph per line; start a line with "# " for a main heading and "## " for a sub-heading.',
+        parameters: { type: 'object', properties: { text: { type: 'string', description: 'The complete new text of the document.' } }, required: ['text'] }
+      },
+      run: function (a) {
+        return Word.run(function (ctx) {
+          if (!has(a.text) || !String(a.text).replace(/\s+/g, '')) throw new Error('"text" is required and must hold the complete new document.');
+          var lines = String(a.text).replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').split('\n');
+          var body = ctx.document.body, styled = supports('WordApi', '1.3'), HEAD = ['Heading1', 'Heading2', 'Heading3'];
+          body.load('text');
+          return ctx.sync().then(function () {
+            var before = (body.text || '').length;
+            body.clear();
+            lines.forEach(function (ln, i) {
+              var m = /^(#{1,3})\s+(.*)$/.exec(ln), text = m ? m[2] : ln, p;
+              // the cleared body still holds one empty paragraph: reuse it for the first line
+              if (i === 0 && styled) { p = body.paragraphs.getFirst(); p.insertText(text, 'Replace'); }
+              else p = body.insertParagraph(text, 'End');
+              if (styled) p.styleBuiltIn = m ? HEAD[m[1].length - 1] : 'Normal';
+            });
+            return ctx.sync().then(function () {
+              return 'Done: replaced the whole document (' + before + ' characters before, ' + String(a.text).length + ' now, ' + lines.length + ' paragraphs).';
+            });
           });
         });
       }

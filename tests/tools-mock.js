@@ -15,6 +15,7 @@ const CASES = {
     ['replace_text', { find: 'محمد', replace: 'أحمد' }], ['replace_text', { find: 'x', replace: '' }],
     ['insert_text', { text: 'سطر أول\nسطر ثان' }], ['insert_text', { text: 'عنوان', location: 'document_start', style: 'title' }], ['insert_text', { text: 'a', location: 'replace_selection' }],
     ['insert_table', { rows: [['الاسم', 'العمر'], ['علي', 30], ['سارة']] }], ['insert_table', { rows: '[["a","b"]]', location: 'after_selection', header: false }], ['insert_table', { rows: [] }],
+    ['rewrite_document', { text: '# تقرير المبيعات\nبلغت المبيعات 270 ألف ريال.\n## الخلاصة\nنمو جيد.' }], ['rewrite_document', { text: '  ' }],
     ['read_comments', {}], ['reply_comment', { comment: 1, text: 'Changed 120 to 125: the Q1 figure was revised.', resolve: true }], ['reply_comment', { comment: 7, text: 'x' }],
     ['add_comment', { match: 'الرياض', text: 'هل المقصود الفرع الرئيسي؟' }], ['add_comment', { text: 'Selection note' }],
     ['nope', {}]

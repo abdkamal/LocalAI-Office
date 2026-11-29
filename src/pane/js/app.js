@@ -7,10 +7,12 @@
   function $(id) { return document.getElementById(id); }
 
   var MAX_STEPS = 8;                         // model calls per request while it is running commands
-  var CTX = {                                // document context sizes, in characters
-    small: { doc: 1500, selection: 6000, history: 12000 },
-    medium: { doc: 5000, selection: 16000, history: 32000 },
-    large: { doc: 16000, selection: 48000, history: 96000 }
+  // Budgets in characters. "small" has to fit a 4,000-token context window together with the command
+  // list (about 1,400 tokens) and leave room for the answer; Arabic needs roughly one token per two characters.
+  var CTX = {
+    small: { doc: 1200, selection: 4000, history: 4000, read: 4000 },
+    medium: { doc: 5000, selection: 16000, history: 24000, read: 12000 },
+    large: { doc: 16000, selection: 48000, history: 96000, read: 40000 }
   };
   var LANG_NAMES = { ar: 'Arabic', fr: 'French', es: 'Spanish', de: 'German', tr: 'Turkish', ur: 'Urdu', fa: 'Persian', id: 'Indonesian',
     ms: 'Malay', pt: 'Portuguese', it: 'Italian', ru: 'Russian', zh: 'Chinese', ja: 'Japanese', ko: 'Korean', hi: 'Hindi', bn: 'Bengali',
@@ -234,7 +236,7 @@
     var box = $('chips'), host = T.host(), list = CHIPS[host === 'Excel' ? 'Excel' : 'text'];
     box.innerHTML = '';
     list.forEach(function (id) {
-      var b = el('button', 'chip', id === 'toLang2' ? '→ ' + M.tOr('lang.' + lang2(), lang2()) : t('chip.' + id));
+      var b = el('button', 'chip', id === 'toLang2' ? (M.dir() === 'rtl' ? '← ' : '→ ') + M.tOr('lang.' + lang2(), lang2()) : t('chip.' + id));
       b.type = 'button';
       b.onclick = function () { quick(id); };
       box.appendChild(b);
@@ -248,7 +250,10 @@
       if (!sel.replace(/\s+/g, '')) { setStatus(t(T.host() === 'Excel' ? 'err.selectCells' : 'err.selectText'), true); return; }
       var limit = ctxLimits().selection;
       // Quick actions only produce text; the user decides whether to insert it.
-      send(instr + '\n\n"""\n' + sel.slice(0, limit) + '\n"""', { mode: 'none', shown: t(id === 'toLang2' ? 'chip.translate' : 'chip.' + id) + ' — ' + sel.slice(0, 160) + (sel.length > 160 ? '…' : '') });
+      send(instr + '\n\n"""\n' + sel.slice(0, limit) + '\n"""', { mode: 'none',
+        // afterwards the conversation keeps only the start of the text: the answer is what later turns need
+        compact: instr + '\n\n"""\n' + sel.slice(0, 400) + (sel.length > 400 ? ' …[the rest of the text is left out here]' : '') + '\n"""',
+        shown: t(id === 'toLang2' ? 'chip.translate' : 'chip.' + id) + ' — ' + sel.slice(0, 160) + (sel.length > 160 ? '…' : '') });
     });
   }
 
@@ -256,7 +261,7 @@
   function chatOnce(messages, box, state) {
     var key = backendId() + '|' + modelId();
     var body = { model: modelId(), messages: messages, stream: true, temperature: Number($('temp').value) };
-    var fast = fastMode(body, key);
+    var fast = state.noFast ? false : fastMode(body, key);
     var h = M.net.chat('/llm/' + backendId() + '/v1/chat/completions', body, {
       text: function (_, all) {
         state.content = all;
@@ -620,7 +625,19 @@
         if (!parsed.calls.length && !parsed.errors.length) {
           if (parsed.text) finish(parsed.text);
           else if (ranAny) finish(t('chat.done'));
-          else { box.className = 'msg err'; setText(box, t('err.empty')); S.history.length = mark; }
+          else {
+            // Nothing came back. Say why, as far as it can be known, instead of a bare "nothing".
+            var why = '';
+            if (r.finish === 'length') why = t('err.cutOff');
+            else if (!state.noFast && !$('think').checked) {
+              // Perhaps this model cannot answer with its thinking switched off: once more, its own way.
+              state.noFast = true;
+              setText(box, t('chat.retrying'));
+              return step(n);
+            } else why = r.reasoning ? t('err.onlyThinking') : t('err.empty');
+            box.className = 'msg err'; setText(box, why); note('err', why);
+            S.history.length = mark;
+          }
           return;
         }
         // Twice in a row nothing but malformed command blocks: this model cannot do it; do not burn minutes retrying.
@@ -668,6 +685,7 @@
     }).then(null, fail).then(function () {
       setBusy(false);
       S.stream = null;
+      if (opts.compact && S.history[mark] && S.history[mark].role === 'user') S.history[mark].content = opts.compact;
       saveChat();
     });
   }
@@ -849,7 +867,8 @@
     $('temp').value = M.store.get('temp', '0.4'); $('tempVal').textContent = $('temp').value;
     $('temp').oninput = $('temp').onchange = function () { $('tempVal').textContent = this.value; M.store.set('temp', this.value); };
     $('ctx').value = M.store.get('ctx', 'small'); if ($('ctx').selectedIndex < 0) $('ctx').value = 'small';
-    $('ctx').onchange = function () { M.store.set('ctx', this.value); };
+    $('ctx').onchange = function () { M.store.set('ctx', this.value); T.readLimit = ctxLimits().read; };
+    T.readLimit = ctxLimits().read;
     $('custom').value = M.store.get('custom', '');
     $('custom').onchange = function () { M.store.set('custom', this.value); };
     $('lang2').value = M.store.get('lang2', '') || defaultLang2();

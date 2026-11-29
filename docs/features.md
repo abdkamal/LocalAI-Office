@@ -37,6 +37,7 @@ text as `.txt`). Only the first rows of a large sheet are sent to the model; it 
 |---|---|---|
 | **Tracked changes** | Every edit Midad makes is recorded as a tracked change: accept or reject it on Word's *Review* tab. Midad switches tracking on for its edit only and puts your own setting back afterwards. Setting: *Record edits in Word as tracked changes* (on by default) | Microsoft 365 or Office 2024 (WordApi 1.4) |
 | Reply in comment threads | `read_comments` lists the review comments; `reply_comment` answers in the thread (what was changed and why) and can resolve it; `add_comment` attaches a new comment | Microsoft 365 or Office 2024 (WordApi 1.4) |
+| Rewrite the whole document | `rewrite_document` replaces the entire text with a new version (headings from `#` lines). With tracked changes on, the whole rewrite is one change you can reject | Word 2016 |
 | Formatting, find and replace, inserting text and tables | `format_text`, `replace_text`, `insert_text`, `insert_table` | Word 2016 |
 
 On Word 2016, 2019 and 2021 edits are applied directly (not as tracked changes) and the comment commands are

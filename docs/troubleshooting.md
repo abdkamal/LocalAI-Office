@@ -45,6 +45,19 @@ Small models make mistakes. Keep *Ask me before each change* on and read the car
 **Apply**; press **Ctrl+Z** in the document to undo. The self-check line *Model can edit documents*
 tells you whether the chosen model follows Midad's command format at all. A larger model helps most.
 
+## "The model ran out of room" or "The model returned nothing"
+
+The request did not fit the model's **context window**: the amount of text it can hold at once. Ollama
+gives every model 4,000 tokens by default, whatever the model's size, and that is small for working on
+whole documents.
+
+- **Ollama:** open Ollama's settings and raise *Context length* to 8k or 16k (more needs more memory).
+  Then, in Midad's Settings, set *Document context* to *Medium*.
+- Press **+** to start a new conversation: earlier turns take room too.
+- Select the part you want worked on instead of asking about the whole document.
+
+Midad retries once by itself when a model answers with nothing; the message you see says which case it was.
+
 ## "The request is larger than this model's context window"
 
 Select less text, press **+** to start a new conversation, or set *Document context* to *Small*. In

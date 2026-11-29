@@ -35,9 +35,10 @@
 
   /* One streamed chat completion (OpenAI-compatible server-sent events).
      on.text(delta), on.thinking() are called while it streams.
-     Returns { promise, abort() }; the promise resolves to { content, aborted } and keeps partial text on abort. */
+     Returns { promise, abort() }; the promise resolves to { content, reasoning, finish, aborted }
+     (finish = the server's finish_reason, e.g. "length" when the context window ran out) and keeps partial text on abort. */
   function chat(url, body, on) {
-    var x = new XMLHttpRequest(), seen = 0, buf = '', content = '', aborted = false, settled = false;
+    var x = new XMLHttpRequest(), seen = 0, buf = '', content = '', reasoning = '', finish = '', aborted = false, settled = false;
     function onLine(ln) {
       ln = ln.replace(/^\s+|\s+$/g, '');
       if (ln.indexOf('data:') !== 0) return;
@@ -47,8 +48,9 @@
       try { j = JSON.parse(d); } catch (e) { return; }
       c = j.choices && j.choices[0] && (j.choices[0].delta || j.choices[0].message);
       if (!c) return;
+      if (j.choices[0].finish_reason) finish = String(j.choices[0].finish_reason);
       if (c.content) { content += c.content; if (on && on.text) on.text(c.content, content); }
-      else if ((c.reasoning || c.reasoning_content) && on && on.thinking) on.thinking();
+      else if (c.reasoning || c.reasoning_content) { reasoning += String(c.reasoning || c.reasoning_content); if (on && on.thinking) on.thinking(); }
     }
     function pump(final) {
       var text;
@@ -68,7 +70,7 @@
       x.onreadystatechange = function () {
         if (x.readyState === 3 && x.status === 200) pump(false);
         if (x.readyState !== 4) return;
-        if (aborted) return done(resolve, { content: content, aborted: true });
+        if (aborted) return done(resolve, { content: content, reasoning: reasoning, finish: finish, aborted: true });
         if (x.status === 200) {
           pump(true);
           // A server that ignored "stream" answers with one JSON object instead of events.
@@ -78,12 +80,12 @@
               if (m && m.content) content = m.content;
             } catch (e) {}
           }
-          return done(resolve, { content: content, aborted: false });
+          return done(resolve, { content: content, reasoning: reasoning, finish: finish, aborted: false });
         }
         if (x.status) return done(reject, httpError(x));
       };
       x.onerror = function () { var e = new Error('network'); e.code = 'network'; done(reject, e); };
-      x.onabort = function () { done(resolve, { content: content, aborted: true }); };
+      x.onabort = function () { done(resolve, { content: content, reasoning: reasoning, finish: finish, aborted: true }); };
       x.send(JSON.stringify(body));
     });
     return { promise: promise, abort: function () { aborted = true; try { x.abort(); } catch (e) {} } };

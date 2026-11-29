@@ -37,7 +37,7 @@ The prototype "LocalAI-Office" was rebuilt into a releasable product: **Midad** 
   completeness in both languages, every document command against a recording fake Office compared with
   `tests/golden/tools-mock.txt` (identical to the pre-rewrite behaviour plus the additions), service
   security checks, ES5 lint.
-- `npm run test:e2e`: 25 browser tests of the real pane with the real service (headless Chromium, fake
+- `npm run test:e2e`: 28 browser tests of the real pane with the real service (headless Chromium, fake
   Office, scripted model).
 - CI on GitHub Actions, Windows Server 2025 runner: `Midad-Setup.exe /S` installs in about 10 s; HTTPS
   answers with a certificate Windows trusts; the certificate is non-CA, serverAuth, localhost only;
@@ -62,7 +62,18 @@ and WebView2 158. Steps 1-3 worked; step 4 failed with `Import-Certificate: UI i
 operation`, because Setup ran PowerShell with `-NonInteractive`. CI had not caught it: it only covered
 `/MACHINETRUST`, which shows no question. Fixed (certificate added through the Windows store API,
 PowerShell no longer non-interactive, Setup closes after an error), and CI now also installs per user
-with a test helper pressing "Yes" in Windows' own dialog. **Not yet confirmed by the owner on that PC.**
+with a test helper pressing "Yes" in Windows' own dialog.
+
+With the fixed Setup the owner got further, **inside real Word** (photo of the screen): the Midad button
+is on the Home tab, the pane loads in Arabic and follows Word's dark theme, Ollama and its model
+(`gemma4-26b:q4_0-it`) are found, and the quick action *Rewrite* on a selection works with Insert/Copy.
+A following request ("rewrite the whole file, remove what is repeated, format it again") ended with
+"the model returned nothing". Most likely the 4,000-token context Ollama gives by default was full
+(command list + document context + the previous turn's long selection). Changed in response: smaller
+default budgets, quick-action texts shortened in the history, an empty answer is diagnosed and retried
+once, and a `rewrite_document` command exists for that kind of request. **Not yet re-tested by the owner.**
+Still unseen in real Office: any edit command, tracked changes, Excel, PowerPoint, start with Office
+after a reboot, the self-check report.
 
 ## NOT verified — do this before announcing
 
