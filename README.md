@@ -5,8 +5,17 @@
 <p align="center"><b>Private AI inside Word, Excel and PowerPoint. Runs entirely on your PC.</b><br>
 No cloud, no account, no telemetry. Free and open source, by Phenix.</p>
 <p align="center">
+  <a href="https://github.com/abdkamal/LocalAI-Office/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/abdkamal/LocalAI-Office?label=release&color=26318F"></a>
+  <a href="https://github.com/abdkamal/LocalAI-Office/actions/workflows/ci.yml"><img alt="Tests" src="https://github.com/abdkamal/LocalAI-Office/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-26318F"></a>
+  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-26318F">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-1E7B4A">
+</p>
+<p align="center">
   <a href="https://github.com/abdkamal/LocalAI-Office/releases/latest"><b>Download for Windows</b></a> ·
+  <a href="https://abdkamal.github.io/LocalAI-Office/">Website</a> ·
   <a href="README.ar.md">العربية</a> ·
+  <a href="docs/features.md">Features</a> ·
   <a href="docs/models.md">Models</a> ·
   <a href="docs/troubleshooting.md">Help</a> ·
   <a href="SECURITY.md">Security</a>
@@ -97,9 +106,11 @@ in the document undoes anything it did.
 - **The installer is not code-signed yet**, hence the SmartScreen warning. Every release lists SHA-256
   checksums, and you can build the installer yourself from this repository.
 - **Testing.** Unit tests, browser tests of the pane, and a real install, upgrade and uninstall on
-  Windows run on every change. **This release has not yet been run inside real Office**
-  (the earlier prototype was, on one PC), and the newest features (tracked changes, comments, PivotTables,
-  template layouts) were written from Microsoft's documentation and checked against a stand-in. The
+  Windows run on every change. **Inside real Office it has so far been used in Word on one PC**
+  (Windows 11, Office Click-to-Run, 32-bit): Setup, the pane, quick actions and a whole-document request
+  worked there. Excel and PowerPoint, and the newest Word features (tracked changes, comment replies),
+  have not yet been tried in the real applications: they were written from Microsoft's documentation
+  and checked against a stand-in. The
   pane is written to also load in the Internet Explorer engine that volume-licensed Office 2016/2019
   uses, but that combination is the least tested. *Settings → Run a self-check* tells you how your PC does.
 - **Windows only** for now.

@@ -389,7 +389,7 @@ Midad speaks in a plain, calm, concrete voice. It says what the product does and
 | "Your documents and conversations never leave your PC." | "Military-grade privacy." |
 | "Works offline once a model is downloaded." | "Works anywhere, any time." |
 | "Small local models make mistakes, so Midad asks before each change." | "Flawless edits, every time." |
-| "Covered by automated tests; not yet run inside real Office." | "Tested on all versions of Office." |
+| "Tried in real Word on one PC so far; Excel and PowerPoint not yet." | "Tested on all versions of Office." |
 | "Free and open source, under the MIT licence." | "The best AI add-in for Office", or any comparison with a named competitor's features. |
 
 More guidance:
@@ -412,7 +412,7 @@ More guidance:
 | «مستنداتك ومحادثاتك لا تغادر جهازك.» | «خصوصية بمعايير عسكرية.» |
 | «يعمل دون إنترنت بعد تنزيل النموذج.» | «يعمل في أي مكان وأي وقت.» |
 | «النماذج المحلية الصغيرة تخطئ، ولذلك يستأذنك مداد قبل كل تعديل.» | «تعديلات خالية من الأخطاء دائمًا.» |
-| «تغطيه اختبارات آلية، ولم يُشغَّل بعد داخل Office الحقيقي.» | «مُختبَر على جميع إصدارات Office.» |
+| «جُرِّب داخل Word الحقيقي على جهاز واحد حتى الآن، دون Excel وPowerPoint.» | «مُختبَر على جميع إصدارات Office.» |
 | «مجاني ومفتوح المصدر، برخصة MIT.» | «أفضل إضافة ذكاء اصطناعي لـ Office»، أو أي مقارنة بمزايا منافس مسمّى. |
 
 إرشادات إضافية:
@@ -439,7 +439,7 @@ Everything written about Midad should support one of three messages.
 | --- | --- | --- |
 | **Private** | It never leaves your PC. | Works with any model on the user's own PC through a local model server. No account, no subscription, no telemetry, no cloud. Conversations are saved on that PC only, and saving can be switched off. Works offline once a model is downloaded. |
 | **Practical** | It works inside the tools you already use. It edits for you, and asks first. | A task pane inside Word, Excel and PowerPoint. Word edits arrive as tracked changes to accept or reject. Excel answers carry clickable cell references. PowerPoint slides use the template's own layouts. Each change is confirmed by default. |
-| **Honest** | It is open source, and it says what it cannot do. | MIT licence, public code. The limits are stated plainly: Windows only; some features need Microsoft 365 or Office 2024; no PowerPoint charts; not yet run inside real Office; not in AppSource; installer not code-signed yet; quality varies with the model's size. |
+| **Honest** | It is open source, and it says what it cannot do. | MIT licence, public code. The limits are stated plainly: Windows only; some features need Microsoft 365 or Office 2024; no PowerPoint charts; tried in real Word on one PC so far, Excel and PowerPoint not yet; not in AppSource; installer not code-signed yet; quality varies with the model's size. |
 
 One precision belongs with the first pillar. If a user points Midad at a model server on another machine, text goes to that machine, and the pane says so. When you write "never leaves your PC", you are describing the normal setup, where the model server runs on the same PC.
 
@@ -453,7 +453,7 @@ One precision belongs with the first pillar. If a user points Midad at a model s
 | --- | --- | --- |
 | **خاص** | لا شيء يغادر جهازك. | يعمل مع أي نموذج على جهاز المستخدم نفسه عبر خادم نماذج محلي. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. المحادثات تُحفَظ على ذلك الجهاز وحده، ويمكن إيقاف حفظها. ويعمل دون إنترنت بعد تنزيل النموذج. |
 | **عملي** | يعمل داخل الأدوات التي تستعملها أصلًا. يعدّل عنك، ويستأذنك أولًا. | لوحة جانبية داخل Word وExcel وPowerPoint. تعديلات Word تصل تغييراتٍ متعقَّبة تُقبَل أو تُرفَض. إجابات Excel فيها مراجع خلايا تُنقر. شرائح PowerPoint تُبنى بتخطيطات القالب نفسه. ويُستأذن في كل تعديل افتراضيًّا. |
-| **صادق** | مفتوح المصدر، ويقول ما لا يستطيعه. | رخصة MIT وشيفرة منشورة. والحدود مذكورة بوضوح: Windows فقط؛ بعض المزايا يتطلب Microsoft 365 أو Office 2024؛ لا مخططات في PowerPoint؛ لم يُشغَّل بعد داخل Office الحقيقي؛ غير متوفر في AppSource؛ برنامج التثبيت غير موقَّع رقميًّا بعد؛ والجودة تتفاوت بحسب حجم النموذج. |
+| **صادق** | مفتوح المصدر، ويقول ما لا يستطيعه. | رخصة MIT وشيفرة منشورة. والحدود مذكورة بوضوح: Windows فقط؛ بعض المزايا يتطلب Microsoft 365 أو Office 2024؛ لا مخططات في PowerPoint؛ جُرِّب داخل Word الحقيقي على جهاز واحد حتى الآن، دون Excel وPowerPoint؛ غير متوفر في AppSource؛ برنامج التثبيت غير موقَّع رقميًّا بعد؛ والجودة تتفاوت بحسب حجم النموذج. |
 
 وللركيزة الأولى تدقيق لا بد منه: إذا وجّه المستخدم «مداد» إلى خادم نماذج على جهاز آخر، ذهب النص إلى ذلك الجهاز، واللوحة تنبّه إلى ذلك. فعبارة «لا شيء يغادر جهازك» تصف الإعداد المعتاد، حيث يعمل خادم النماذج على الجهاز نفسه.
 

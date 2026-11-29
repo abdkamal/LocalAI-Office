@@ -71,7 +71,8 @@ A following request ("rewrite the whole file, remove what is repeated, format it
 "the model returned nothing". Most likely the 4,000-token context Ollama gives by default was full
 (command list + document context + the previous turn's long selection). Changed in response: smaller
 default budgets, quick-action texts shortened in the history, an empty answer is diagnosed and retried
-once, and a `rewrite_document` command exists for that kind of request. **Not yet re-tested by the owner.**
+once, and a `rewrite_document` command exists for that kind of request. **The owner then reported that
+it worked** (no details given) and asked to publish.
 Still unseen in real Office: any edit command, tracked changes, Excel, PowerPoint, start with Office
 after a reboot, the self-check report.
 

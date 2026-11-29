@@ -1,0 +1,42 @@
+name: Something does not work
+description: Midad does not install, does not appear in Office, or does the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Two things make a report quick to fix:
+        **the self-check report** (pane → Settings → Run a self-check → Copy report; it contains no document text)
+        and, for installation problems, the file `%TEMP%\midad-install.log`.
+        Please do not paste confidential document text.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options: [Installing or removing, Word, Excel, PowerPoint, All of them]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: The request you typed, what you expected, what you saw instead. The exact error text helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: selfcheck
+    attributes:
+      label: Self-check report
+      description: Settings → Run a self-check → Copy report, then paste here.
+      render: text
+  - type: input
+    id: model
+    attributes:
+      label: Model and model server
+      placeholder: "gemma3:4b on Ollama 0.40"
+  - type: textarea
+    id: log
+    attributes:
+      label: Install log (installation problems only)
+      description: Contents of %TEMP%\midad-install.log
+      render: text

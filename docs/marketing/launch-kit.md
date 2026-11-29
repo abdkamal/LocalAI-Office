@@ -17,7 +17,7 @@ Ready-to-use copy for announcing Midad. English comes first, then Arabic. Items 
 
 - Text in square brackets, such as `[your name]`, is a placeholder. Replace it.
 - Keep the limits in the copy. They are part of the message, and readers will find them anyway.
-- The copy says that nothing has yet been run inside real Office, which is true as this kit is written. After you test on real PCs (section 12), replace that sentence with what you verified, and nothing more.
+- The copy says what is true as this kit is written: Midad has been installed and used inside real Word on one PC. Excel, PowerPoint, tracked changes and comment replies have not been tried in the real applications. After more testing (section 12), update that sentence with what you verified, and nothing more.
 - Do not add testimonials, user numbers, benchmarks, awards, press quotes, comparisons with named competitors, or promises about future features. None of these exist for Midad.
 - The voice is plain and calm: no hype words, no exclamation marks, no emoji. See [the brand guide](../brand.md).
 
@@ -25,7 +25,7 @@ Ready-to-use copy for announcing Midad. English comes first, then Arabic. Items 
 
 - ما بين معقوفين، مثل `[اسمك]`، موضع يُملأ قبل النشر.
 - تبقى الحدود في النص. هي جزء من الرسالة، والقارئ سيكتشفها على أي حال.
-- تقول النصوص إن شيئًا لم يُشغَّل بعد داخل Office الحقيقي، وهذا صحيح حتى كتابة هذه العُدّة. بعد الاختبار على أجهزة حقيقية (القسم 12) يُستبدل بتلك الجملة ما تحقّقتَ منه فعلًا، دون زيادة.
+- تقول النصوص ما هو صحيح حتى كتابة هذه العُدّة: ثُبِّت «مداد» واستُعمل داخل Word الحقيقي على جهاز واحد. أما Excel وPowerPoint والتغييرات المتعقَّبة والرد على التعليقات فلم تُجرَّب في التطبيقات الحقيقية. بعد اختبارات أخرى (القسم 12) تُحدَّث تلك الجملة بما تحقّقتَ منه فعلًا، دون زيادة.
 - لا تُضاف شهادات مستخدمين ولا أعداد مستخدمين ولا قياسات أداء ولا جوائز ولا اقتباسات صحفية ولا مقارنات بمنافسين مسمَّين ولا وعود بمزايا مقبلة. لا شيء من ذلك موجود لدى «مداد».
 - الصوت بسيط هادئ: لا تهويل، ولا علامات تعجب، ولا رموز تعبيرية. راجع [دليل الهوية](../brand.md).
 
@@ -213,7 +213,7 @@ Things you should know before you install:
 - Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. On Word 2016, 2019 and 2021, edits are applied directly and Ctrl+Z undoes them.
 - PowerPoint charts are not possible. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can create them. Midad puts the numbers on the slide as a native table instead.
 - Quality varies with the size of the model. Midad shows each change and waits for Apply or Skip.
-- Every command is covered by automated tests against a stand-in for Office, but none has yet been run inside real Office.
+- It has been installed and used inside real Word on one PC so far. Excel, PowerPoint, tracked changes and comment replies have not been tried in the real applications yet; automated tests cover them.
 - It is not in Microsoft AppSource, and the installer is not code-signed yet, so Windows SmartScreen warns on first run (More info > Run anyway).
 
 If something fails on your PC, please attach the self-check report to a GitHub issue. It has no document text in it.
@@ -261,7 +261,7 @@ I made Midad, a task-pane add-in for Word, Excel and PowerPoint on Windows that 
 The limits first:
 
 - Windows only. No Mac, no Office on the web.
-- Every command is covered by automated tests that check the exact Office calls against a recording stand-in for Office. Nothing has yet been run inside real Office.
+- It has been installed and used inside real Word on one PC so far (Windows 11, 32-bit Office). Excel, PowerPoint, tracked changes and comment replies have not been tried in the real applications yet; automated tests check their exact Office calls against a recording stand-in.
 - Tracked changes, comments and template-based slides need Microsoft 365 or Office 2024; native PowerPoint tables need a recent Microsoft 365; PivotTables need Excel 2019 or later. On older versions those commands are not offered.
 - No PowerPoint charts. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can create them. Midad uses a native table there, and can make the chart in Excel.
 - Not in AppSource (the store does not accept add-ins served from the user's own PC), and the installer is not code-signed yet, so SmartScreen warns on first run.
@@ -327,7 +327,7 @@ What the model can drive:
 - PowerPoint: slides built from a description with the template's own layouts, fonts and colours; native shapes and tables.
 - Between applications: slides in PowerPoint built from the workbook open in Excel. You can also attach text, CSV and Word files.
 
-Limits: Windows only. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. PowerPoint charts are not possible for any add-in. Everything is covered by automated tests against a stand-in for Office, but nothing has yet been run inside real Office. Not in AppSource, and the installer is not code-signed yet, so SmartScreen warns on first run.
+Limits: Windows only. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. PowerPoint charts are not possible for any add-in. It has been used inside real Word on one PC so far; Excel, PowerPoint, tracked changes and comment replies are covered by automated tests but have not been tried in the real applications yet. Not in AppSource, and the installer is not code-signed yet, so SmartScreen warns on first run.
 
 Repo: https://github.com/abdkamal/LocalAI-Office
 
@@ -364,7 +364,7 @@ What you should know before trying it:
 - It is not in the Office add-in store. You download an installer from GitHub. It is not code-signed yet, so Windows SmartScreen shows a warning the first time (More info > Run anyway).
 - During setup, Windows asks once to confirm a certificate for "localhost". It is created on your PC and is valid for that name only.
 - It works with any model on your PC, and quality varies with the model's size. 8 GB of RAM is a comfortable minimum.
-- The commands are covered by automated tests, but they have not yet been run inside real Office. If something fails, the self-check screen gives a report you can paste into a GitHub issue. The report has no document text in it.
+- It has been installed and used inside real Word on one PC so far. Tracked changes and comment replies have not been tried in real Word yet; automated tests cover them. If something fails, the self-check screen gives a report you can paste into a GitHub issue. The report has no document text in it.
 
 Download: https://github.com/abdkamal/LocalAI-Office/releases/latest
 
@@ -383,7 +383,7 @@ What it does in Excel:
 - It lists the cells that show errors, such as a division by zero or a broken reference, with their formulas, and corrects them when you confirm.
 - It writes blocks of values and formulas, creates tables and charts, and builds PivotTables (Excel 2019 or later).
 
-Two limits to add: when tracing, references through names and table columns are shown but not followed. Only the first rows of a large sheet are sent to the model, and it can ask for more.
+Three limits to add: the Excel commands are covered by automated tests but have not been tried in real Excel yet. When tracing, references through names and table columns are shown but not followed. Only the first rows of a large sheet are sent to the model, and it can ask for more.
 ```
 
 ---
@@ -408,7 +408,7 @@ Two limits to add: when tracing, references through names and table columns are 
 > - Windows only for now. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024.
 > - PowerPoint charts are not possible for any add-in. Midad uses a native table instead.
 > - Quality varies with the size of the model you run. Midad shows each change before applying it.
-> - It has automated tests, but has not yet been run inside real Office.
+> - It has been used inside real Word on one PC so far. Excel and PowerPoint have not been tried in the real applications yet.
 > - It is not in Microsoft AppSource, and the installer is not code-signed yet, so Windows warns on first run.
 >
 > Midad means "ink" in Arabic: ink that stays on your own page.
@@ -437,7 +437,7 @@ Two limits to add: when tracing, references through names and table columns are 
 > - يعمل على Windows فقط حاليًّا. والتغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024.
 > - مخططات PowerPoint غير ممكنة لأي إضافة، ويضع «مداد» مكانها جدولًا أصليًّا.
 > - الجودة تتفاوت بحسب حجم النموذج الذي تشغّله، و«مداد» يعرض كل تعديل قبل تنفيذه.
-> - تغطيه اختبارات آلية، لكنه لم يُشغَّل بعد داخل Office الحقيقي.
+> - جُرِّب داخل Word الحقيقي على جهاز واحد حتى الآن. أما Excel وPowerPoint فتغطيهما الاختبارات الآلية وحدها.
 > - ليس متوفرًا في Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد، فيعرض Windows تحذيرًا عند أول تشغيل.
 >
 > والمداد هو الحبر: حبرٌ يبقى على صفحتك أنت.
@@ -464,7 +464,7 @@ Each post is 280 characters or fewer, including the link.
 
 > 4/5 In PowerPoint, it builds slides with your template's own layouts, fonts and colours (Microsoft 365 or Office 2024), and can build them from the workbook open in Excel. No PowerPoint charts: no add-in can create them.
 
-> 5/5 Limits: Windows only. Not in AppSource. Installer not code-signed yet, so SmartScreen warns. Quality varies with model size. Automated tests only: not yet run inside real Office. MIT. Not affiliated with Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
+> 5/5 Limits: Windows only. Not in AppSource. Installer not code-signed, so SmartScreen warns. Quality varies with model size. Tried in real Word on one PC; Excel and PowerPoint not yet. MIT. Not affiliated with Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
 
 <div dir="rtl" lang="ar">
 
@@ -478,7 +478,7 @@ Each post is 280 characters or fewer, including the link.
 
 > 4/5 في PowerPoint يبني الشرائح بتخطيطات قالبك وخطوطه وألوانه (Microsoft 365 أو Office 2024)، ويستطيع أن يبنيها من المصنّف المفتوح في Excel. أما مخططات PowerPoint فلا تستطيع أي إضافة إنشاءها.
 
-> 5/5 الحدود: Windows فقط. غير متوفر في AppSource. برنامج التثبيت غير موقَّع بعد، فيحذّر SmartScreen. الجودة تتفاوت بحسب حجم النموذج. اختبارات آلية فقط، ولم يُشغَّل بعد داخل Office الحقيقي. رخصة MIT. لا يتبع Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
+> 5/5 الحدود: Windows فقط. غير متوفر في AppSource. برنامج التثبيت غير موقَّع بعد، فيحذّر SmartScreen. الجودة تتفاوت بحسب حجم النموذج. جُرِّب في Word الحقيقي على جهاز واحد، دون Excel وPowerPoint. رخصة MIT. لا يتبع Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
 
 </div>
 
@@ -556,7 +556,7 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 >
 > The point of Midad is privacy. It works with any AI model on the user's own PC, through Ollama, LM Studio or a similar local server, so documents and conversations stay on the machine. There is no account, no subscription and no telemetry. In Word its edits arrive as tracked changes to accept or reject; in Excel it explains formulas and traces numbers to their cells; in PowerPoint it builds slides in the user's own template.
 >
-> The limits, stated plainly: it is Windows only; tracked changes, comments and template layouts need Microsoft 365 or Office 2024; PowerPoint charts are not possible for any add-in; it is not in Microsoft AppSource and the installer is not code-signed yet; and it has automated tests but has not yet been run inside real Office. The interface is in Arabic and English with full right-to-left support.
+> The limits, stated plainly: it is Windows only; tracked changes, comments and template layouts need Microsoft 365 or Office 2024; PowerPoint charts are not possible for any add-in; it is not in Microsoft AppSource and the installer is not code-signed yet; and it has been used inside real Word on one PC so far, while Excel and PowerPoint are covered by automated tests alone. The interface is in Arabic and English with full right-to-left support.
 >
 > Source code and download: https://github.com/abdkamal/LocalAI-Office
 > Screenshots: the `docs/assets/screens` folder in the repository.
@@ -582,7 +582,7 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 >
 > غاية «مداد» هي الخصوصية. يعمل مع أي نموذج ذكاء اصطناعي على جهاز المستخدم نفسه، عبر Ollama أو LM Studio أو خادم محلي مماثل، فتبقى المستندات والمحادثات على الجهاز. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام. في Word تصل تعديلاته تغييراتٍ متعقَّبة تُقبَل أو تُرفَض، وفي Excel يشرح المعادلات ويتتبّع كل رقم إلى خلاياه، وفي PowerPoint يبني الشرائح بقالب المستخدم نفسه. وواجهته عربية وإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار.
 >
-> وأذكر حدوده بوضوح: يعمل على Windows فقط؛ والتغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024؛ ومخططات PowerPoint غير ممكنة لأي إضافة؛ وليس متوفرًا في متجر Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد؛ وتغطيه اختبارات آلية لكنه لم يُشغَّل بعد داخل Office الحقيقي.
+> وأذكر حدوده بوضوح: يعمل على Windows فقط؛ والتغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024؛ ومخططات PowerPoint غير ممكنة لأي إضافة؛ وليس متوفرًا في متجر Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد؛ وجُرِّب داخل Word الحقيقي على جهاز واحد حتى الآن، أما Excel وPowerPoint فتغطيهما الاختبارات الآلية وحدها.
 >
 > الشيفرة المصدرية والتنزيل: https://github.com/abdkamal/LocalAI-Office
 > لقطات الشاشة: مجلد `docs/assets/screens` في المستودع.
@@ -651,6 +651,8 @@ These are steps only the owner can take.
 
 ### English
 
+- [ ] The repository is private. Nothing can be promoted until it is made public (Settings → General → Danger Zone → Change visibility). GitHub Pages on a private repository needs a paid plan; on a public one it is free.
+
 **Name and identity**
 
 - [ ] Have a trademark search run for "Midad" and «مداد» (and for "Phenix") in the countries where you plan to promote the product. No search has been done. Do this before any paid marketing.
@@ -670,7 +672,7 @@ These are steps only the owner can take.
 
 **Testing**
 
-- [ ] Test on 3 to 5 real PCs before announcing. Nothing has yet been run inside real Office, so this step decides whether the launch is ready. Include at least one PC with Microsoft 365 or Office 2024 and one with Office 2016, 2019 or 2021. On each, run the installer, the self-check, a tracked edit in Word, a traced formula in Excel and a slide in PowerPoint, then uninstall. Then update the testing sentence in every post with what you verified.
+- [ ] Test on 3 to 5 real PCs before announcing. One is done: Midad was installed and used inside real Word there (Windows 11, 32-bit Office). Excel, PowerPoint, tracked changes and comment replies have not been tried in the real applications, so they come first. Include at least one PC with Microsoft 365 or Office 2024 and one with Office 2016, 2019 or 2021. On each, run the installer, the self-check, a tracked edit in Word, a traced formula in Excel and a slide in PowerPoint, then uninstall. Then update the testing sentence in every post with what you verified.
 - [ ] Download the installer from the release page on a clean PC, so that you see exactly what a new user sees, including the SmartScreen warning.
 
 **Material**
@@ -688,6 +690,8 @@ These are steps only the owner can take.
 ### العربية
 
 هذه خطوات لا يقدر عليها إلا مالك المشروع.
+
+- [ ] المستودع خاص حاليًّا. لا يمكن الترويج لشيء قبل جعله عامًّا (Settings → General → Danger Zone → Change visibility). وخدمة GitHub Pages على مستودع خاص تتطلب خطة مدفوعة، وهي مجانية على المستودع العام.
 
 **الاسم والهوية**
 
@@ -708,7 +712,7 @@ These are steps only the owner can take.
 
 **الاختبار**
 
-- [ ] الاختبار على 3 إلى 5 أجهزة حقيقية قبل الإعلان. لم يُشغَّل شيء بعد داخل Office الحقيقي، فهذه الخطوة تحسم جاهزية الإطلاق. يكون بينها جهاز عليه Microsoft 365 أو Office 2024 وجهاز عليه Office 2016 أو 2019 أو 2021. على كل جهاز: التثبيت، فالفحص الذاتي، فتعديل متعقَّب في Word، وتتبّع معادلة في Excel، وشريحة في PowerPoint، ثم إزالة التثبيت. ثم تُحدَّث جملة الاختبار في كل منشور بما تحقّقتَ منه.
+- [ ] الاختبار على 3 إلى 5 أجهزة حقيقية قبل الإعلان. أُنجز جهاز واحد: ثُبِّت «مداد» واستُعمل عليه داخل Word الحقيقي (Windows 11 مع Office بنسخة 32 بت). أما Excel وPowerPoint والتغييرات المتعقَّبة والرد على التعليقات فلم تُجرَّب في التطبيقات الحقيقية، فلها الأولوية. يكون بين الأجهزة جهاز عليه Microsoft 365 أو Office 2024 وجهاز عليه Office 2016 أو 2019 أو 2021. على كل جهاز: التثبيت، فالفحص الذاتي، فتعديل متعقَّب في Word، وتتبّع معادلة في Excel، وشريحة في PowerPoint، ثم إزالة التثبيت. ثم تُحدَّث جملة الاختبار في كل منشور بما تحقّقتَ منه.
 - [ ] تنزيل برنامج التثبيت من صفحة الإصدار على جهاز نظيف، لترى ما يراه المستخدم الجديد تمامًا، ومنه تحذير SmartScreen.
 
 **المواد**
@@ -747,7 +751,7 @@ Any model on your PC. Midad lists every model of every running model server: Oll
 It collects nothing. There is no account, no telemetry, no crash reporting and no update check, and Phenix receives no data. The conversation is saved on your own PC, under your Windows user, so that it is still there when you reopen Office. It is never uploaded. The **+** button (New conversation) erases it, a setting turns saving off, and uninstalling deletes it. Midad uses the internet only when you ask it to, for example when "Get an AI model" downloads Ollama and a model. One case to be aware of: if you configure a model server on another machine, your text goes to that machine, and the pane marks it.
 
 **Which version of Office do I need?**
-Windows 10 or 11 with Office 2016 or later. Questions, quick actions, Word formatting and the Excel commands work from Office 2016; PivotTables need Excel 2019 or later. Tracked changes, comment threads and the PowerPoint slide commands need Microsoft 365 or Office 2024, and native PowerPoint tables need a recent Microsoft 365. On older versions those commands are not offered, and Word edits are applied directly. The self-check lists exactly which commands your Office offers. All of this is covered by automated tests, but it has not yet been run inside real Office.
+Windows 10 or 11 with Office 2016 or later. Questions, quick actions, Word formatting and the Excel commands work from Office 2016; PivotTables need Excel 2019 or later. Tracked changes, comment threads and the PowerPoint slide commands need Microsoft 365 or Office 2024, and native PowerPoint tables need a recent Microsoft 365. On older versions those commands are not offered, and Word edits are applied directly. The self-check lists exactly which commands your Office offers. So far Midad has been used inside real Word on one PC; Excel, PowerPoint, tracked changes and comment replies are covered by automated tests but have not been tried in the real applications.
 
 **Can it make charts in PowerPoint?**
 No. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can. Midad puts the numbers on the slide as a native table. For a chart, have Midad make it in Excel, then paste it.
@@ -777,7 +781,7 @@ No. It is Windows only for now.
 لا يجمع شيئًا. لا حساب ولا جمع لبيانات الاستخدام ولا تقارير أعطال ولا فحص للتحديثات، ولا تتلقى «فينكس» أي بيانات. تُحفَظ المحادثة على جهازك أنت، ضمن حساب مستخدم Windows، لتجدها حين تعيد فتح Office، ولا تُرفَع إلى أي مكان. زر **+** (محادثة جديدة) يمحوها، وفي الإعدادات خيار يوقف الحفظ، وإزالة التثبيت تحذفها. ولا يستعمل «مداد» الإنترنت إلا بطلب منك، كأن ينزّل خيار "Get an AI model" برنامج Ollama ونموذجًا. وهناك حالة ينبغي الانتباه لها: إذا أعددتَ خادم نماذج على جهاز آخر، ذهب نصّك إلى ذلك الجهاز، واللوحة تشير إلى ذلك.
 
 **أي إصدار من Office أحتاج؟**
-Windows 10 أو 11 مع Office 2016 أو أحدث. الأسئلة والإجراءات السريعة وتنسيق Word وأوامر Excel تعمل ابتداءً من Office 2016، وجداول PivotTable تتطلب Excel 2019 أو أحدث. أما التغييرات المتعقَّبة وسلاسل التعليقات وأوامر الشرائح في PowerPoint فتتطلب Microsoft 365 أو Office 2024، والجداول الأصلية في PowerPoint تتطلب إصدارًا حديثًا من Microsoft 365. وفي الإصدارات الأقدم لا تُعرَض تلك الأوامر، وتُنفَّذ تعديلات Word مباشرة. والفحص الذاتي يسرد بدقة الأوامر التي يتيحها Office عندك. كل ذلك تغطيه اختبارات آلية، لكنه لم يُشغَّل بعد داخل Office الحقيقي.
+Windows 10 أو 11 مع Office 2016 أو أحدث. الأسئلة والإجراءات السريعة وتنسيق Word وأوامر Excel تعمل ابتداءً من Office 2016، وجداول PivotTable تتطلب Excel 2019 أو أحدث. أما التغييرات المتعقَّبة وسلاسل التعليقات وأوامر الشرائح في PowerPoint فتتطلب Microsoft 365 أو Office 2024، والجداول الأصلية في PowerPoint تتطلب إصدارًا حديثًا من Microsoft 365. وفي الإصدارات الأقدم لا تُعرَض تلك الأوامر، وتُنفَّذ تعديلات Word مباشرة. والفحص الذاتي يسرد بدقة الأوامر التي يتيحها Office عندك. وقد استُعمل «مداد» حتى الآن داخل Word الحقيقي على جهاز واحد. أما Excel وPowerPoint والتغييرات المتعقَّبة والرد على التعليقات فتغطيها الاختبارات الآلية، ولم تُجرَّب في التطبيقات الحقيقية.
 
 **هل ينشئ مخططات في PowerPoint؟**
 لا. واجهة الإضافات التي توفّرها Microsoft لـ PowerPoint ليس فيها أوامر للمخططات، فلا تستطيع ذلك أي إضافة. يضع «مداد» الأرقام على الشريحة في جدول أصلي. وإن أردت مخططًا فاطلب من «مداد» إنشاءه في Excel ثم الصقه.

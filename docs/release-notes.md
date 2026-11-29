@@ -8,7 +8,15 @@ with Ollama, LM Studio or any local model server: no cloud, no account, no telem
 3. Leave **Get an AI model now** ticked on the last page.
 4. Open Word, Excel or PowerPoint and click **Midad** on the Home tab.
 
-Needs Windows 10/11 and Office 2016 or later. Midad does not start with Windows.
+Needs Windows 10/11 and Office 2016 or later. Midad does not start with Windows. It works with any
+model you have in Ollama, LM Studio, llama.cpp or Jan; how well it edits depends on the model's size.
+
+### Please read
+This is the first public release. Inside real Office it has so far been used in **Word on one PC**;
+Excel, PowerPoint and the newest Word features (tracked changes, comment replies) are covered by
+automated tests but have not yet been tried in the real applications. If something does not work,
+*Settings → Run a self-check → Copy report* and [open an issue](https://github.com/abdkamal/LocalAI-Office/issues/new/choose):
+that report is exactly what is needed to fix it.
 
 ### Check your download
 SHA-256 checksums are in the `.sha256` files next to each download.
