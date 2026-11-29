@@ -104,7 +104,7 @@ const MIME = {
 };
 const MAX_BODY = 16 * 1024 * 1024;       // a long document plus the conversation fits many times over
 const PROBE_TIMEOUT = 2500;              // ms, per model server, when checking which ones are running
-const CONNECT_TIMEOUT = 15000;           // ms to reach a model server
+const CONNECT_TIMEOUT = Number(arg('connect-timeout', 15000));   // ms to reach a model server (tests shorten it)
 const IDLE_TIMEOUT = 15 * 60 * 1000;     // ms without a single byte from the model (big models load slowly)
 // Only these upstream paths are ever forwarded.
 const ALLOWED = [/^\/v1\/(models|chat\/completions)$/, /^\/api\/(tags|version)$/];
@@ -229,7 +229,12 @@ function proxy(req, res, backendName, upstreamPath) {
     ur.on('error', () => res.destroy());                // model server dropped mid-stream
     ur.pipe(res);
   });
-  up.setTimeout(CONNECT_TIMEOUT, () => { fail(504, 'timeout'); up.destroy(); });
+  // Two different waits. Reaching the model server must be quick. Its first byte may take minutes:
+  // it answers only after the model is loaded into memory and has produced its first word.
+  const connectTimer = setTimeout(() => { fail(504, 'model_server_timeout', 'no connection'); up.destroy(); }, CONNECT_TIMEOUT);
+  up.on('socket', s => { if (s.connecting) s.once('connect', () => clearTimeout(connectTimer)); else clearTimeout(connectTimer); });
+  up.on('close', () => clearTimeout(connectTimer));
+  up.setTimeout(IDLE_TIMEOUT, () => { fail(504, 'model_server_timeout', 'no answer'); up.destroy(); });
   up.on('error', e => fail(502, 'unreachable', e.code || e.message));
   res.on('close', () => up.destroy());                  // the user pressed Stop: stop generating too
   req.on('data', c => { sent += c.length; if (sent > MAX_BODY) { fail(413, 'too_large'); up.destroy(); } });

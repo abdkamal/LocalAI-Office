@@ -3,6 +3,7 @@
 //   reply: 'text'                      -> streamed in small pieces
 //          { text, reasoning }         -> "reasoning" deltas first (a thinking model)
 //          { status, body }            -> an HTTP error
+//          { text, wait: ms }          -> answers only after a pause (a model being loaded)
 //          { text, hang: true }        -> streams the text, then never finishes (to test Stop)
 //          function (requestBody)      -> any of the above, computed from the request
 'use strict';
@@ -31,6 +32,7 @@ function start(opts) {
       let r = state.queue.length ? state.queue.shift() : 'OK';
       if (typeof r === 'function') r = r(body);
       if (typeof r === 'string') r = { text: r };
+      if (r.wait) await new Promise(ok => setTimeout(ok, r.wait));     // a model being loaded: no byte for a while
       if (r.status) { res.writeHead(r.status, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify(r.body || { error: { message: 'mock error' } })); }
       res.writeHead(200, { 'Content-Type': 'text/event-stream' });       // no charset, like real servers
       state.open.add(res);

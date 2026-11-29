@@ -218,7 +218,7 @@
    label: إضافة مخطط (radar)
    -> Error: Unknown chart type "radar".
 
-[snapshot] {"summary":"Open Excel workbook. Active sheet: \"Table1\". Used range: Sheet1!A1:C3 (3 rows × 3 columns). Selected cells: Sheet1!A1:C3.","label":"Top of the used range (tab-separated; first row = column letters, first column = row numbers)","text":"\tA\tB\tC\n1\tالمنتج\tالسعر\tالكمية\n2\tقلم\t2.5\t10\n3\tدفتر\t7\t4","truncated":false}
+[snapshot] {"summary":"Open Excel workbook. Active sheet: \"Table1\". Used range: Sheet1!A1:C3 (3 rows × 3 columns). Its first row (usually the headers) is A1:C1. The first empty column is D. Selected cells: Sheet1!A1:C3.","label":"Top of the used range (tab-separated; first row = column letters, first column = row numbers)","text":"\tA\tB\tC\n1\tالمنتج\tالسعر\tالكمية\n2\tقلم\t2.5\t10\n3\tدفتر\t7\t4","truncated":false}
    op: excel.workbook.worksheets.getActiveWorksheet()
    op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange()
    op: excel.workbook.getSelectedRange()

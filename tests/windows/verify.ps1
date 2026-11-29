@@ -60,7 +60,7 @@ if ($Phase -eq 'installed') {
         if (Test-Path (Join-Path ([Environment]::GetFolderPath('Startup')) 'Midad.lnk')) { throw 'Startup shortcut' }
         if ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).Midad) { throw 'Run entry' }
         $t = Get-ScheduledTask -TaskName $taskName
-        @($t.Triggers).Count -eq 0
+        @($t.Triggers | Where-Object { $_ }).Count -eq 0
     }
     Check 'Office starter add-in is registered for Word, Excel and PowerPoint' {
         foreach ($a in 'Word', 'Excel', 'PowerPoint') { if ((Get-ItemProperty "HKCU:\Software\Microsoft\Office\$a\Addins\Midad.Starter").LoadBehavior -ne 3) { throw $a } }
@@ -76,18 +76,28 @@ if ($Phase -eq 'installed') {
         (Wait-Until { -not (Test-Service) -and (Get-ServiceProcs).Count -eq 0 } 15)
     }
     $poke = Join-Path $PSScriptRoot 'poke-starter.ps1'
+    # Windows ignores per-user COM registrations in ELEVATED programs, and CI runs elevated (real users'
+    # Office does not). So that the registration can still be exercised here, mirror it machine-wide for
+    # the two checks below, with exactly the values Setup wrote, and remove the mirror afterwards.
+    $elevated = (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    $mirror = @("Software\Classes\Midad.Starter", "Software\Classes\CLSID\$clsid", "Software\Classes\Wow6432Node\CLSID\$clsid")
+    if ($elevated) { foreach ($k in $mirror) { & reg.exe copy "HKCU\$k" "HKLM\$k" /s /f | Out-Null } }
+    function Invoke-Poke([string]$PowerShellExe) {
+        $out = & $PowerShellExe -NoProfile -ExecutionPolicy Bypass -File $poke 2>&1 | Out-String
+        if ($LASTEXITCODE -ne 0) { throw ("exit code $LASTEXITCODE`n" + $out) }
+        Write-Host ('       ' + $out.Trim())
+    }
     Check 'the starter add-in, loaded the way Office loads it (COM, 64-bit), starts the service' {
-        $p = Start-Process (Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $poke -Wait -PassThru
-        if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+        Invoke-Poke (Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe')
         (Wait-Until { Test-Service } 30)
     }
     Check 'the starter add-in also loads in 32-bit programs (32-bit Office)' {
         Start-Process "$root\app\Midad.exe" -ArgumentList 'stop' -Wait
         [void](Wait-Until { -not (Test-Service) } 15)
-        $p = Start-Process (Join-Path $env:WINDIR 'SysWOW64\WindowsPowerShell\v1.0\powershell.exe') -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $poke -Wait -PassThru
-        if ($p.ExitCode -ne 0) { throw "exit code $($p.ExitCode)" }
+        Invoke-Poke (Join-Path $env:WINDIR 'SysWOW64\WindowsPowerShell\v1.0\powershell.exe')
         (Wait-Until { Test-Service } 30)
     }
+    if ($elevated) { foreach ($k in $mirror) { & reg.exe delete "HKLM\$k" /f | Out-Null } }
     Check 'the service stops by itself when Office is closed and nobody uses it' {
         Start-Process "$root\app\Midad.exe" -ArgumentList 'stop' -Wait
         [void](Wait-Until { -not (Test-Service) } 15)

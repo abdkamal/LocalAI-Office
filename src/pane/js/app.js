@@ -288,8 +288,8 @@
 
   function friendlyError(e) {
     var info = backendInfo(backendId()), label = info ? info.label : backendId(), text = (e && (e.body || e.message)) || String(e);
-    if (e && (e.code === 'network' || e.code === 'timeout')) return t('err.addinServer');
-    if (e && (e.code === 'unreachable' || e.status === 502 || e.status === 504)) return t('err.backendDown', label);
+    if (e && !e.status && (e.code === 'network' || e.code === 'timeout')) return t('err.addinServer');
+    if (e && (e.code === 'unreachable' || e.code === 'model_server_timeout' || e.status === 502 || e.status === 504)) return t('err.backendDown', label);
     if (e && e.status === 404 && /model/i.test(text)) return t('err.modelMissing', modelId());
     if (/context|too long|maximum.*tokens|exceed/i.test(text)) return t('err.context');
     if (/memory|out of memory|oom|requires more system memory/i.test(text)) return t('err.memory', modelId());

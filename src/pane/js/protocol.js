@@ -228,7 +228,7 @@
     for (var i = 0; i < results.length; i++) lines.push((i + 1) + '. ' + results[i].name + ' -> ' + results[i].text);
     for (var e = 0; e < (errors || []).length; e++) lines.push('Error: ' + errors[e]);
     lines.push('');
-    lines.push(more || 'If the user\'s request is now fully done, reply with one short sentence in the user\'s language and no command. Otherwise run the next command.');
+    lines.push(more || 'If the user\'s request is now fully done, reply with one short sentence, in the language the user wrote their request in, and no command. Otherwise run the next command.');
     return lines.join('\n');
   }
 
@@ -245,7 +245,9 @@
     if (snap && snap.text && (!sel.replace(/\s+/g, '') || sel.length < 400)) {
       out.push((snap.label || 'Beginning of the document') + (snap.truncated ? ' (truncated)' : '') + ':\n"""\n' + snap.text + '\n"""');
     }
-    return out.length > 1 ? out.join('\n') : '';
+    if (out.length < 2) return '';
+    out.push('(Answer in the language of the user\'s message above, even if the ' + ((snap && snap.kind) || 'document') + ' is in another language.)');
+    return out.join('\n');
   }
 
   // Keep the newest messages that fit the character budget; always keep the last one.

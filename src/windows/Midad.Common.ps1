@@ -93,17 +93,20 @@ function Get-StarterClassKeys {
 
 # Who is listening on a local TCP port? Returns the process, or $null when the port is free.
 function Get-PortOwner([int]$Port) {
-    try {
-        $c = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction Stop | Select-Object -First 1
-        if ($c) { return (Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue) }
-    } catch {
-        # Get-NetTCPConnection is missing on some stripped-down systems: just try to bind.
-        try {
-            $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, $Port)
-            $l.Start(); $l.Stop()
-        } catch { return 'unknown' }
+    if (Get-Command Get-NetTCPConnection -ErrorAction SilentlyContinue) {
+        $c = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($c) {
+            $p = Get-Process -Id $c.OwningProcess -ErrorAction SilentlyContinue
+            if ($p) { return $p } else { return 'unknown' }
+        }
+        return $null
     }
-    return $null
+    # Stripped-down systems without that command: just try to bind.
+    try {
+        $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, $Port)
+        $l.Start(); $l.Stop()
+        return $null
+    } catch { return 'unknown' }
 }
 
 function New-RandomSecret([int]$Bytes = 32) {

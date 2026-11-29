@@ -471,11 +471,11 @@ Use these descriptions as they are. Do not add claims to them.
 
 ### 25 words · 25 كلمة
 
-> Midad is a free, open-source add-in that puts private AI inside Word, Excel and PowerPoint on Windows. It runs on your PC; documents never leave it.
+> Midad is a free, open-source add-in that puts private AI inside Word, Excel and PowerPoint on Windows. It runs on your PC; documents stay there.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. يعمل على جهازك أنت، فلا تغادره مستنداتك.
+> «مداد» إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. يعمل كليًّا على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك.
 
 </div>
 
@@ -485,17 +485,17 @@ Use these descriptions as they are. Do not add claims to them.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» إضافة مجانية مفتوحة المصدر لبرامج Word وExcel وPowerPoint على Windows. يجيب عن أسئلتك حول المستند المفتوح، ويعيد الصياغة ويدقّق ويترجم ويلخّص، ويعدّل المستند بطلب منك بعد أن يستأذنك. نموذج الذكاء الاصطناعي يعمل على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك، ولا حاجة إلى حساب ولا اشتراك.
+> «مداد» إضافة مجانية مفتوحة المصدر لبرامج Word وExcel وPowerPoint على Windows. يجيب عن أسئلتك حول المستند المفتوح، ويعيد صياغة النص ويدقّقه ويترجمه ويلخّصه، ويعدّل المستند بطلب منك بعد أن يستأذنك. نموذج الذكاء الاصطناعي يعمل على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك، ولا حاجة إلى حساب ولا اشتراك ولا سحابة.
 
 </div>
 
 ### 100 words · 100 كلمة
 
-> Midad (Arabic for "ink") is a free, open-source add-in for Microsoft Word, Excel and PowerPoint on Windows, made by Phenix. It chats, answers questions about the open document, rewrites, proofreads, translates and summarises selected text, and can edit the document directly, asking before each change by default. It uses AI models that run on your own PC through Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server, and works offline once a model is downloaded. There is no account, no subscription, no telemetry and no cloud. The interface comes in Arabic and English with full right-to-left support. Midad is not affiliated with Microsoft.
+> Midad (Arabic for "ink") is a free, open-source add-in for Microsoft Word, Excel and PowerPoint on Windows, made by Phenix. It chats, answers questions about the open document, rewrites, proofreads, translates and summarises selected text, and can edit the document directly, asking before each change by default. It uses AI models that run on your own PC through Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server, and works offline once a model is downloaded. No account, no subscription, no telemetry, no cloud. The interface comes in Arabic and English with full right-to-left support. Midad is not affiliated with Microsoft.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» إضافة مجانية مفتوحة المصدر من «فينكس» لبرامج Word وExcel وPowerPoint على Windows. يحاورك ويجيب عن أسئلتك حول المستند المفتوح، ويعيد صياغة النص المحدَّد ويدقّقه ويترجمه ويلخّصه، ويستطيع تعديل المستند مباشرة، ويستأذنك قبل كل تعديل في الوضع الافتراضي. يعتمد على نماذج ذكاء اصطناعي تعمل على جهازك أنت عبر Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع واجهة OpenAI، ويعمل دون إنترنت بعد تنزيل النموذج. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. واجهته بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار. و«مداد» منتج مستقل لا يتبع شركة Microsoft.
+> «مداد» (ومعناه الحبر) إضافة مجانية مفتوحة المصدر من «فينكس» لبرامج Word وExcel وPowerPoint على Windows. يحاورك ويجيب عن أسئلتك حول المستند المفتوح، ويعيد صياغة النص المحدَّد ويدقّقه ويترجمه ويلخّصه، ويستطيع تعديل المستند مباشرة، ويستأذنك قبل كل تعديل في الوضع الافتراضي. يعتمد على نماذج ذكاء اصطناعي تعمل على جهازك أنت عبر Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع واجهة OpenAI، ويعمل دون إنترنت بعد تنزيل النموذج. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. وواجهته متاحة بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار. و«مداد» منتج مستقل لا يتبع شركة Microsoft.
 
 </div>
 

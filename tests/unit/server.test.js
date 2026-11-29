@@ -26,10 +26,11 @@ test.before(async () => {
       up: { label: 'Mock', url: llm.url, apiKey: 'sk-test-SECRET' },
       down: { label: 'Down', url: 'http://127.0.0.1:' + deadPort },
       lan: { label: 'LAN box', url: 'http://192.168.77.77:11434', enabled: false },
+      blackhole: { label: 'Black hole', url: 'http://10.255.255.1:9' },
       'bad id!': { url: 'http://127.0.0.1:1' },
       ftp: { url: 'ftp://127.0.0.1/' }
     }
-  });
+  }, ['--connect-timeout', '400']);
 });
 test.after(async () => { srv.stop(); await llm.close(); });
 
@@ -39,12 +40,12 @@ test('health, config and status', async () => {
   assert.strictEqual(JSON.parse(r.body).ok, true);
   r = await get(srv.base + '/api/config');
   const cfg = JSON.parse(r.body);
-  assert.deepStrictEqual(Object.keys(cfg.backends), ['up', 'down'], 'disabled and invalid model servers are dropped');
+  assert.deepStrictEqual(Object.keys(cfg.backends), ['up', 'down', 'blackhole'], 'disabled and invalid model servers are dropped');
   assert.ok(!r.body.includes('SECRET'), 'API keys never reach the pane');
   r = await get(srv.base + '/api/status');
   const st = JSON.parse(r.body);
   assert.ok(!r.body.includes('SECRET'));
-  assert.deepStrictEqual(st.status.map(b => [b.id, b.ok, b.models.length]), [['up', true, 2], ['down', false, 0]]);
+  assert.deepStrictEqual(st.status.map(b => [b.id, b.ok, b.models.length]), [['up', true, 2], ['down', false, 0], ['blackhole', false, 0]]);
   assert.strictEqual(st.status[0].kind, 'openai', 'a server without /api/version is not Ollama');
   assert.match(st.version, /^\d+\.\d+\.\d+/);
 });
@@ -102,6 +103,17 @@ test('proxy: only the model API, to configured servers, with the key added on th
   assert.strictEqual(JSON.parse(r.body).error.code, 'unreachable');
   r = await request('POST', '/llm/up/v1/chat/completions', { headers: { 'Content-Type': 'application/json', 'Content-Length': String(17 * 1024 * 1024) } });
   assert.strictEqual(r.status, 413);
+});
+
+test('a model that takes long to load is waited for; only an unreachable server times out', async () => {
+  // the test server is started with --connect-timeout 400
+  llm.queue.push({ text: 'loaded at last', wait: 1500 });
+  const r = await json('POST', '/llm/up/v1/chat/completions', { model: 'm', messages: [], stream: true });
+  assert.strictEqual(r.status, 200);
+  assert.match(r.body, /loaded at last|"content":"loaded/);
+  const slow = await get(srv.base + '/llm/blackhole/v1/models');       // an address that never answers the connection
+  assert.ok([502, 504].includes(slow.status), 'status ' + slow.status);
+  assert.match(JSON.parse(slow.body).error.code, /model_server_timeout|unreachable/);
 });
 
 test('privacy: nothing the user sends or receives is written to the log', async () => {

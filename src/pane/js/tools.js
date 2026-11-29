@@ -525,8 +525,11 @@
         return ctx.sync().then(function () {
           var text = tsv(used, part.values);
           var empty = used.rowCount === 1 && used.columnCount === 1 && !has(part.values[0][0]);
+          // Small models miscount ranges: hand them the first row and the next free column ready-made.
+          var top = used.rowIndex + 1, lastCol = used.columnIndex + used.columnCount - 1;
+          var firstRow = colName(used.columnIndex) + top + ':' + colName(lastCol) + top;
           return {
-            summary: 'Open Excel workbook. Active sheet: "' + sheet.name + '". Used range: ' + (empty ? 'none (the sheet is empty)' : used.address + ' (' + used.rowCount + ' rows × ' + used.columnCount + ' columns)') + '. Selected cells: ' + sel.address + '.',
+            summary: 'Open Excel workbook. Active sheet: "' + sheet.name + '". Used range: ' + (empty ? 'none (the sheet is empty)' : used.address + ' (' + used.rowCount + ' rows × ' + used.columnCount + ' columns). Its first row (usually the headers) is ' + firstRow + '. The first empty column is ' + colName(lastCol + 1)) + '. Selected cells: ' + sel.address + '.',
             label: 'Top of the used range (tab-separated; first row = column letters, first column = row numbers)',
             text: empty ? '' : text.slice(0, limit),
             truncated: text.length > limit || rows < used.rowCount || cols < used.columnCount
