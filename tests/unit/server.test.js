@@ -45,6 +45,7 @@ test('health, config and status', async () => {
   const st = JSON.parse(r.body);
   assert.ok(!r.body.includes('SECRET'));
   assert.deepStrictEqual(st.status.map(b => [b.id, b.ok, b.models.length]), [['up', true, 2], ['down', false, 0]]);
+  assert.strictEqual(st.status[0].kind, 'openai', 'a server without /api/version is not Ollama');
   assert.match(st.version, /^\d+\.\d+\.\d+/);
 });
 

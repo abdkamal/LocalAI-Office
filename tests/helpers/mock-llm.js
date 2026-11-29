@@ -18,6 +18,10 @@ function start(opts) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ object: 'list', data: state.models.map(id => ({ id, object: 'model' })) }));
     }
+    if (url === '/api/version' && opts.ollama) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ version: '0.40.19' }));
+    }
     if (url !== '/v1/chat/completions') { res.writeHead(404); return res.end('nope'); }
     const chunks = [];
     req.on('data', c => chunks.push(c));

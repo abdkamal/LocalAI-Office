@@ -20,6 +20,11 @@ $officeKey = 'HKCU:\Software\Microsoft\Office\16.0\WEF\Developer'
 $ids = 'd24de1a6-cce6-4175-abde-b9215579b21f', 'f31122b1-dd81-418a-8e8a-41cdd71a28ad', 'a328664c-2a5f-4db1-bf4c-9f7c781a13e1'
 $taskName = 'Midad ({0})' -f $env:USERNAME
 function Test-Service { try { return ((Invoke-WebRequest "$script:base/api/health" -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) } catch { return $false } }
+# Start a program detached, the way Task Scheduler or Office would: not as a child that holds this script's output pipe.
+function Start-Detached([string]$CommandLine) {
+    $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $CommandLine }
+    if ($r.ReturnValue -ne 0) { throw "could not start: $CommandLine" }
+}
 function Get-ServiceProcs { @(Get-Process -Name node, Midad -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($root, [StringComparison]::OrdinalIgnoreCase) }) }
 
 if ($Phase -eq 'installed') {
@@ -86,9 +91,7 @@ if ($Phase -eq 'installed') {
     Check 'the service stops by itself when Office is closed and nobody uses it' {
         Start-Process "$root\app\Midad.exe" -ArgumentList 'stop' -Wait
         [void](Wait-Until { -not (Test-Service) } 15)
-        $env:MIDAD_IDLE_SECONDS = '8'
-        Start-Process "$root\app\Midad.exe" -ArgumentList 'start'
-        $env:MIDAD_IDLE_SECONDS = $null
+        Start-Detached ('"{0}\app\Midad.exe" start --idle 8' -f $root)
         if (-not (Wait-Until { Test-Service } 30)) { throw 'did not start' }
         (Wait-Until { (Get-ServiceProcs).Count -eq 0 } 60)
     }
@@ -97,8 +100,10 @@ if ($Phase -eq 'installed') {
         if ($log -match 'ERROR|FATAL') { throw $log }
         $true
     }
-    Start-Process "$root\app\Midad.exe" -ArgumentList 'start'          # leave it running for the next step
-    [void](Wait-Until { Test-Service } 30)
+    Check 'the on-demand task starts the service (and it is left running for the next step)' {
+        Start-ScheduledTask -TaskName $taskName
+        (Wait-Until { Test-Service } 30)
+    }
 } else {
     Start-Sleep -Seconds 4
     Check 'files are gone' { -not (Test-Path $root) }

@@ -2,7 +2,7 @@
 // server (Ollama / LM Studio / ...) on this machine, against a fake Office host that records what the
 // model's commands would have changed. This is how to answer "does model X work with Midad?".
 //
-//   node tests/eval/run.js --model qwen3:4b [--backend http://127.0.0.1:11434] [--only wd-] [--think] [--json out.json]
+//   node tests/eval/run.js --model qwen3:4b [--backend http://127.0.0.1:11434] [--only wd-] [--ids a,b] [--think] [--timeout 300] [--json out.json]
 //
 // Needs Playwright (a dev tool, not part of the add-in): npm i --no-save playwright && npx playwright install chromium
 'use strict';
@@ -14,7 +14,8 @@ function arg(name, dflt) { const i = process.argv.indexOf('--' + name); return i
 (async () => {
   const model = arg('model'), backendUrl = arg('backend', 'http://127.0.0.1:11434'), only = arg('only', '');
   if (!model) { console.error('usage: node tests/eval/run.js --model <name> [--backend url] [--only id-prefix] [--think] [--json file]'); process.exit(2); }
-  const scenarios = JSON.parse(fs.readFileSync(path.join(__dirname, 'scenarios.json'), 'utf8')).filter(s => s.id.startsWith(only));
+  const scenarios = JSON.parse(fs.readFileSync(path.join(__dirname, 'scenarios.json'), 'utf8')).filter(s => s.id.startsWith(only))
+    .filter(s => !arg('ids') || String(arg('ids')).split(',').includes(s.id));
   const srv = await startServer({ defaultBackend: 'eval', backends: { eval: { label: 'Model server', url: backendUrl } } });
   const browser = await require('playwright').chromium.launch();
   const results = [];

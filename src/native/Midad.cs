@@ -51,9 +51,11 @@ namespace Midad
 
             if (verb == "stop") return Stop();
 
-            // Tests shorten the waiting times: MIDAD_IDLE_SECONDS=20
-            int secs;
-            if (int.TryParse(Environment.GetEnvironmentVariable("MIDAD_IDLE_SECONDS"), out secs) && secs > 0)
+            // Tests shorten the waiting times:  Midad.exe start --idle 20
+            int secs = 0;
+            int at = Array.IndexOf(args, "--idle");
+            if (at >= 0 && at + 1 < args.Length) int.TryParse(args[at + 1], out secs);
+            if (secs > 0)
             {
                 OfficeGrace = IdleGrace = TimeSpan.FromSeconds(secs);
                 Tick = TimeSpan.FromSeconds(Math.Max(1, Math.Min(15, secs / 4)));

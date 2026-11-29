@@ -11,11 +11,12 @@ function browser() {
 }
 async function closeBrowser() { if (browserPromise) { (await browserPromise).close(); browserPromise = null; } }
 
-/* opts: { host: 'Word'|'Excel'|'PowerPoint'|'none', lang, old (Office with only the 1.1 APIs), models, noBackend,
+/* opts.ollama: the scripted model server identifies itself as Ollama.
+   opts: { host: 'Word'|'Excel'|'PowerPoint'|'none', lang, old (Office with only the 1.1 APIs), models, noBackend,
            width, height, scale, storage: { key: value } (saved settings), selection, theme } */
 async function openPane(opts) {
   opts = opts || {};
-  const llm = await mockLlm.start({ models: opts.models });
+  const llm = await mockLlm.start({ models: opts.models, ollama: opts.ollama });
   const dead = await freePort();
   const backends = { ollama: { label: 'Ollama', url: opts.noBackend ? 'http://127.0.0.1:' + dead : llm.url }, lmstudio: { label: 'LM Studio', url: 'http://127.0.0.1:' + dead } };
   const srv = await startServer({ defaultBackend: 'ollama', backends });

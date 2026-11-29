@@ -113,7 +113,7 @@ html[dir=rtl] .chk input{margin:0 0 0 5px}
 .panel-body .chk input{margin-top:4px}
 .note{margin:-4px 0 10px;padding:6px 9px;border-radius:7px;background:#fbf1d9;color:#6b4800;font-size:12.5px}
 p.note{margin:0 0 10px;background:#f4f5fd;color:#33374d}
-button.primary,button.wide,.panel-body .row > button{padding:6px 14px;border:1px solid #c9c6bb;border-radius:8px;background:#f7f6f3}
+button.primary,button.wide,.panel-body .row > button,.msg.ask .row > button{padding:6px 14px;border:1px solid #c9c6bb;border-radius:8px;background:#f7f6f3}
 button.primary{background:#26318f;border-color:#26318f;color:#fff}
 button.primary:hover{background:#141a44}
 button.primary:disabled{opacity:.55;cursor:default}
@@ -154,7 +154,7 @@ html[data-theme=dark] .status.err{color:#ff9d96}
 html[data-theme=dark] #composer{background:#1f2028;border-color:#3b3d4c}
 html[data-theme=dark] .actions,html[data-theme=dark] .panel-head,html[data-theme=dark] .about,html[data-theme=dark] .check{border-color:#3b3d4c}
 html[data-theme=dark] #prompt,html[data-theme=dark] .field select,html[data-theme=dark] .field textarea,html[data-theme=dark] .field input[type=text]{background:#2a2b36;border-color:#4a4c5e;color:#ececf1}
-html[data-theme=dark] button.chip,html[data-theme=dark] button.example,html[data-theme=dark] button.mini,html[data-theme=dark] button.wide,html[data-theme=dark] .panel-body .row > button{background:#2a2b36;border-color:#4a4c5e;color:#d5d9ff}
+html[data-theme=dark] button.chip,html[data-theme=dark] button.example,html[data-theme=dark] button.mini,html[data-theme=dark] button.wide,html[data-theme=dark] .panel-body .row > button,html[data-theme=dark] .msg.ask .row > button{background:#2a2b36;border-color:#4a4c5e;color:#d5d9ff}
 html[data-theme=dark] button.chip:hover,html[data-theme=dark] button.example:hover,html[data-theme=dark] button.mini:hover{background:#343a78;border-color:#5560c9;color:#fff}
 html[data-theme=dark] button.primary,html[data-theme=dark] button.send{background:#4756d6;border-color:#4756d6;color:#fff}
 html[data-theme=dark] button.send.stop{background:#c4443c}

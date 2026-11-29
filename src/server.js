@@ -236,10 +236,35 @@ function proxy(req, res, backendName, upstreamPath) {
   req.pipe(up);
 }
 
+// Is this model server Ollama? Only Ollama answers /api/version. The pane needs to know because Ollama
+// switches a model's "thinking" off with its own request field.
+function isOllama(b) {
+  return new Promise(resolve => {
+    const { lib, opts } = upstreamOptions(b, '/api/version', 'GET', { Accept: 'application/json' });
+    const r = lib.request(opts, ur => {
+      const chunks = [];
+      ur.on('data', c => { if (chunks.length < 8) chunks.push(c); });
+      ur.on('end', () => {
+        try { resolve(ur.statusCode === 200 && typeof JSON.parse(Buffer.concat(chunks).toString('utf8')).version === 'string'); } catch (e) { resolve(false); }
+      });
+      ur.on('error', () => resolve(false));
+    });
+    r.setTimeout(PROBE_TIMEOUT, () => { r.destroy(); resolve(false); });
+    r.on('error', () => resolve(false));
+    r.end();
+  });
+}
+
 // Ask one model server which models it has. Always resolves.
 function probe(id) {
   const b = cfg.backends[id];
   const out = { id, label: b.label, remote: b.remote, ok: false, models: [] };
+  return probeModels(b, out).then(o => {
+    if (!o.ok) return o;
+    return isOllama(b).then(yes => { o.kind = yes ? 'ollama' : 'openai'; return o; });
+  });
+}
+function probeModels(b, out) {
   return new Promise(resolve => {
     const { lib, opts } = upstreamOptions(b, '/v1/models', 'GET', { Accept: 'application/json' });
     const t0 = Date.now();

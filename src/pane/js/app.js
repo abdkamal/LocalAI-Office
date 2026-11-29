@@ -252,9 +252,7 @@
   function chatOnce(messages, box, state) {
     var key = backendId() + '|' + modelId();
     var body = { model: modelId(), messages: messages, stream: true, temperature: Number($('temp').value) };
-    // Thinking models answer several times faster with thinking off; servers that do not know the field reject it once.
-    var fast = !$('think').checked && !S.noEffort[key];
-    if (fast) body.reasoning_effort = 'none';
+    var fast = fastMode(body, key);
     var h = M.net.chat('/llm/' + backendId() + '/v1/chat/completions', body, {
       text: function (_, all) {
         state.content = all;
@@ -268,12 +266,24 @@
       state.content = r.content;
       return r;
     }, function (e) {
-      if (fast && e.status === 400 && /reasoning|effort|think/i.test(e.body || e.message || '')) {
+      if (fast && e.status === 400 && /reasoning|effort|think|unknown field|unrecognized/i.test(e.body || e.message || '')) {
         S.noEffort[key] = true;
         return chatOnce(messages, box, state);
       }
       throw e;
     });
+  }
+
+  // Thinking models answer several times faster with thinking off. Each server has its own switch:
+  // Ollama takes "think": false (its "reasoning_effort": "none" leaks the thinking into the answer with
+  // some models); other OpenAI-compatible servers take "reasoning_effort", and one that does not know
+  // the field rejects it once and is remembered. Returns true when a field was added.
+  function fastMode(body, key) {
+    if ($('think').checked || S.noEffort[key]) return false;
+    var info = backendInfo(backendId());
+    if (info && info.kind === 'ollama') body.think = false;
+    else body.reasoning_effort = 'none';
+    return true;
   }
 
   function friendlyError(e) {
@@ -536,10 +546,10 @@
           { role: 'user', content: 'Store the number 42.' }
         ]
       };
-      if (!$('think').checked && !S.noEffort[backend + '|' + model]) body.reasoning_effort = 'none';
+      var fast = fastMode(body, backend + '|' + model);
       function ask() { var h = M.net.chat('/llm/' + backend + '/v1/chat/completions', body, {}); S.stream = h; return h.promise; }
       return ask().then(null, function (e) {
-        if (body.reasoning_effort && e.status === 400) { S.noEffort[backend + '|' + model] = true; delete body.reasoning_effort; return ask(); }
+        if (fast && e.status === 400) { S.noEffort[backend + '|' + model] = true; delete body.reasoning_effort; delete body.think; return ask(); }
         throw e;
       }).then(function (r) {
         drop(p5);

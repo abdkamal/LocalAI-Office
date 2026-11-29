@@ -354,7 +354,7 @@ try {
         else { New-Shortcut (Join-Path $paths.MenuDir 'Uninstall Midad.lnk') $ps ($run -f (Join-Path $paths.App 'windows\Uninstall.ps1')) $icon }
     } catch {}
     # Start it now so the first click on the Midad button works (it stops by itself when not used).
-    Start-Process -FilePath $paths.Exe -ArgumentList 'start'
+    [void](Start-MidadService $paths)
 
     # "Apps & features" entry, so Midad can be removed like any other program.
     New-Item -Path $script:UninstallKey -Force | Out-Null

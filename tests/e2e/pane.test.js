@@ -349,3 +349,23 @@ test('settings persist: model choice, thinking, context size and standing instru
     assert.strictEqual(await p.page.inputValue('#ctx'), 'large');
   } finally { await p.close(); }
 });
+
+test('Ollama gets "think": false instead of "reasoning_effort" (which leaks thinking into answers there)', async () => {
+  const p = await openPane({ host: 'Word', ollama: true });
+  try {
+    p.llm.queue.push({ reasoning: 'First, the user asked...', text: '42' });
+    await p.ask('17+25?');
+    await p.idle();
+    const req = p.lastRequest();
+    assert.strictEqual(req.think, false);
+    assert.strictEqual(req.reasoning_effort, undefined);
+    assert.deepStrictEqual(await texts(p.page, '.msg.ai p'), ['42'], 'reasoning is never shown as the answer');
+    await p.page.click('#btnSettings');
+    await p.page.check('#think');
+    await p.page.click('[data-back]');
+    p.llm.queue.push('ok');
+    await p.ask('again');
+    await p.idle();
+    assert.strictEqual(p.lastRequest().think, undefined, 'deep thinking on: the model decides');
+  } finally { await p.close(); }
+});

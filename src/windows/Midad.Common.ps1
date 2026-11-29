@@ -71,6 +71,18 @@ function Stop-MidadServer($Paths) {
     }
 }
 
+# Starts the service detached from this script. Not with Start-Process: a program started that way inherits
+# this script's output pipe, and Setup - which reads that pipe - would wait until the service ends.
+function Start-MidadService($Paths) {
+    try { Start-ScheduledTask -TaskName $Paths.TaskName -ErrorAction Stop; return 'task' } catch {}
+    try {
+        $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = ('"{0}" start' -f $Paths.Exe) } -ErrorAction Stop
+        if ($r.ReturnValue -eq 0) { return 'wmi' }
+    } catch {}
+    Start-Process -FilePath $Paths.Exe -ArgumentList 'start'
+    return 'direct'
+}
+
 # The Office add-in that starts the service when Word, Excel or PowerPoint opens (see src/native/Starter.cs).
 # Everything is under HKEY_CURRENT_USER. 32-bit Office on 64-bit Windows reads the Wow6432Node copy.
 $script:OfficeAddinKeys = @('Word', 'Excel', 'PowerPoint') | ForEach-Object { 'HKCU:\Software\Microsoft\Office\{0}\Addins\Midad.Starter' -f $_ }
