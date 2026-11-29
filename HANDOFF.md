@@ -55,6 +55,15 @@ Two bugs were found only by running real software, both fixed and now covered by
    `think: false`.
 2. The service cut a request off when a model took more than 15 s to load.
 
+## First run on a real PC (2026-11-29)
+
+The owner ran `Midad-Setup-1.0.0.exe` on Windows 11 (build 26300) with Office Click-to-Run 16.0.20625 x86
+and WebView2 158. Steps 1-3 worked; step 4 failed with `Import-Certificate: UI is not allowed in this
+operation`, because Setup ran PowerShell with `-NonInteractive`. CI had not caught it: it only covered
+`/MACHINETRUST`, which shows no question. Fixed (certificate added through the Windows store API,
+PowerShell no longer non-interactive, Setup closes after an error), and CI now also installs per user
+with a test helper pressing "Yes" in Windows' own dialog. **Not yet confirmed by the owner on that PC.**
+
 ## NOT verified — do this before announcing
 
 0. **The newest commands call Office interfaces that were written from documentation and exercised only
