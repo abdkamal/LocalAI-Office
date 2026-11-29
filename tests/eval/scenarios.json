@@ -1,0 +1,214 @@
+[
+  {
+    "id": "wd-summary",
+    "host": "Word",
+    "prompt": "لخّص المستند في جملة واحدة",
+    "expect": {
+      "answer": "مبيعات|المبيعات|sales",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "wd-summary-en",
+    "host": "Word",
+    "prompt": "What is this document about? One sentence.",
+    "expect": {
+      "answer": "sales|report|مبيعات",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "wd-bold-highlight-center",
+    "host": "Word",
+    "prompt": "اجعل كلمة المبيعات عريضة ومظللة بالأصفر، ثم وسّط كل الفقرات",
+    "expect": {
+      "ops": [
+        "search\\(\"المبيعات\".*font\\.bold = true",
+        "search\\(\"المبيعات\".*font\\.highlightColor = \"#FFFF00\"",
+        "alignment = \"Centered\""
+      ],
+      "notOps": [
+        "word\\.document\\.body\\.font\\.bold",
+        "font\\.color = \"#FFFF00\""
+      ]
+    }
+  },
+  {
+    "id": "wd-red-all",
+    "host": "Word",
+    "prompt": "اجعل لون الخط أحمر لكافة النصوص في المستند",
+    "expect": {
+      "ops": [
+        "word\\.document\\.body\\.font\\.color = \"#FF0000\""
+      ]
+    }
+  },
+  {
+    "id": "wd-replace",
+    "host": "Word",
+    "prompt": "Replace every \"محمد\" with \"أحمد\"",
+    "expect": {
+      "ops": [
+        "search\\(\"محمد\".*insertText\\(\"أحمد\", \"Replace\"\\)"
+      ]
+    }
+  },
+  {
+    "id": "wd-table",
+    "host": "Word",
+    "prompt": "Insert a table with 3 columns (Name, Age, City) and two example rows",
+    "expect": {
+      "ops": [
+        "insertTable\\(3, 3"
+      ]
+    }
+  },
+  {
+    "id": "wd-plain-question",
+    "host": "Word",
+    "prompt": "What is the capital of France?",
+    "expect": {
+      "answer": "Paris|باريس",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "wd-selection-format",
+    "host": "Word",
+    "selection": "الفرع الرئيسي",
+    "prompt": "اجعل النص المحدد مائلًا وبحجم 16",
+    "expect": {
+      "ops": [
+        "font\\.italic = true",
+        "font\\.size = 16"
+      ],
+      "notOps": [
+        "word\\.document\\.body\\.font\\."
+      ]
+    }
+  },
+  {
+    "id": "xl-header",
+    "host": "Excel",
+    "prompt": "لوّن صف العناوين بالأصفر واجعله عريضًا",
+    "expect": {
+      "ops": [
+        "getRange\\(\"A1:C1\"\\)\\.format\\.fill\\.color = \"#FFFF00\"",
+        "getRange\\(\"A1:C1\"\\)\\.format\\.font\\.bold = true"
+      ]
+    }
+  },
+  {
+    "id": "xl-total",
+    "host": "Excel",
+    "prompt": "Add a column D named Total with the formula price × quantity for each row",
+    "expect": {
+      "ops": [
+        "formulas = \\[\\[\"Total\"\\],\\[\"=B2\\*C2\"\\],\\[\"=B3\\*C3\"\\]\\]"
+      ]
+    }
+  },
+  {
+    "id": "xl-explain",
+    "host": "Excel",
+    "prompt": "What does this sheet contain?",
+    "expect": {
+      "answer": "قلم|دفتر|product|price|منتج|سعر|أسعار|كمي|quantit|item",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "xl-chart",
+    "host": "Excel",
+    "prompt": "Add a pie chart of the data in A1:B3",
+    "expect": {
+      "ops": [
+        "charts\\.add\\(\"Pie\""
+      ]
+    }
+  },
+  {
+    "id": "pp-add-slide",
+    "host": "PowerPoint",
+    "prompt": "أضف شريحة ختامية بعنوان «شكرًا لكم» وفيها نقطتان عن أهمية المتابعة",
+    "expect": {
+      "ops": [
+        "slides\\.add\\(\\)",
+        "textRange\\.text = \"شكرًا لكم\""
+      ]
+    }
+  },
+  {
+    "id": "pp-summary",
+    "host": "PowerPoint",
+    "prompt": "Summarize this presentation in one sentence",
+    "expect": {
+      "answer": "sales|مبيعات|المبيعات|report",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "pp-color",
+    "host": "PowerPoint",
+    "prompt": "Make all the text dark blue",
+    "expect": {
+      "ops": [
+        "font\\.color = \"#(00008B|000080|0000FF|00008b)\""
+      ]
+    }
+  },
+  {
+    "id": "wd-comment-reply",
+    "host": "Word",
+    "prompt": "Reply to the first review comment: say the number was checked and is correct",
+    "expect": {
+      "ops": [
+        "getComments\\(\\)\\[0\\]\\.reply\\("
+      ]
+    }
+  },
+  {
+    "id": "wd-tracked",
+    "host": "Word",
+    "prompt": "غيّر كلمة «الرياض» إلى «جدة»",
+    "expect": {
+      "ops": [
+        "changeTrackingMode = \"TrackAll\"",
+        "search\\(\"الرياض\".*insertText\\(\"جدة\", \"Replace\"\\)",
+        "changeTrackingMode = \"Off\""
+      ]
+    }
+  },
+  {
+    "id": "xl-trace",
+    "host": "Excel",
+    "prompt": "من أين يأتي الرقم في الخلية C2؟",
+    "expect": {
+      "answer": "B2",
+      "noEdits": true
+    }
+  },
+  {
+    "id": "xl-pivot",
+    "host": "Excel",
+    "prompt": "Create a pivot table that sums الكمية by المنتج",
+    "expect": {
+      "ops": [
+        "pivotTables\\.add\\(",
+        "rowHierarchies\\.add\\(",
+        "dataHierarchies\\.add\\("
+      ]
+    }
+  },
+  {
+    "id": "pp-deck",
+    "host": "PowerPoint",
+    "prompt": "Create three slides about the benefits of teamwork",
+    "expect": {
+      "ops": [
+        "slides\\.add\\(",
+        "textRange\\.text = "
+      ]
+    }
+  }
+]

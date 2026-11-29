@@ -1,0 +1,32 @@
+name: Release
+
+# Push a tag like v1.0.0 to publish a release with the installer attached.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools (installer compiler, C# compiler)
+        run: sudo apt-get update && sudo apt-get install -y nsis mono-mcs
+      - name: The tag must match the version in package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Unit tests
+        run: npm test
+      - name: Build the release files
+        run: npm run release
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --title "Midad ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md \
+            dist/Midad-Setup-*.exe dist/Midad-Setup-*.exe.sha256 dist/Midad-*-win-x64.zip dist/Midad-*-win-x64.zip.sha256

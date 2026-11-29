@@ -1,0 +1,19 @@
+{
+  "_comment": "Third-party runtimes shipped inside the release package. `npm run fetch` downloads them into vendor/ and refuses anything whose checksum differs from the one pinned here. To upgrade: change the version, replace the checksums from the publisher's own list, run the Windows CI.",
+  "node": {
+    "version": "22.23.5",
+    "url": "https://nodejs.org/dist/v{version}/node-v{version}-win-{arch}.zip",
+    "sha256": {
+      "x64": "4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3",
+      "x86": "9c01245683c87e3f81eedfbad82c1665611749627cd1b0b5a42921db9361b4a6",
+      "arm64": "c1856817f611738c77534efbff8a5a17990593eab24046bc8d2c23a77a160d13"
+    },
+    "licence": "MIT and others (LICENSE inside the zip)"
+  },
+  "officeJs": {
+    "version": "1.1.110",
+    "url": "https://registry.npmjs.org/@microsoft/office-js/-/office-js-{version}.tgz",
+    "integrity": "sha512-80nZ3gGUq6Fb22sX8tBdktfulM7uYnrdQu32bpsb3waTeKoakc+j6H6+L21xRV4plDBrufnRMVH3ULMt/06Jwg==",
+    "licence": "Microsoft Software License Terms - Office JavaScript API library (LICENSE.md inside the package)"
+  }
+}

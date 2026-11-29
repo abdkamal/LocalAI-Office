@@ -1,5 +1,7 @@
-# Secrets and per-PC files: never commit
+# Per-PC files and secrets: never commit
 config.json
+data/
+.dev/
 cert/
 *.pfx
 *.cer
@@ -7,11 +9,15 @@ cert/
 *.key
 *.log
 
-# Third-party binaries (83 MB each): fetched at build/install time, not stored in git
-node/
-lib/office/
+# Third-party runtimes, downloaded by `npm run fetch` (see build/deps.json)
+vendor/
+
+# Build output
+dist/
+node_modules/
 
 # Editor / OS
 .claude/
+.vscode/
 Thumbs.db
 .DS_Store

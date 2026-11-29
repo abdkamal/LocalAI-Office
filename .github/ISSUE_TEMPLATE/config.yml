@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Help and common problems
+    url: https://github.com/abdkamal/LocalAI-Office/blob/main/docs/troubleshooting.md
+    about: The Midad button is missing, no model is found, answers are slow, "the model ran out of room".
+  - name: Report a security problem privately
+    url: https://github.com/abdkamal/LocalAI-Office/security/advisories/new
+    about: Please do not open a public issue for something that could put users at risk.

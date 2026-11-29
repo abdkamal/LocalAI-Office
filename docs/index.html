@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midad — Private AI inside Word, Excel and PowerPoint</title>
+<meta name="description" content="Midad is a free, open-source add-in that brings private AI into Word, Excel and PowerPoint on Windows. It runs entirely on your PC: no cloud, no account, no telemetry.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#141A44">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Midad">
+<meta property="og:title" content="Midad — Private AI inside Word, Excel and PowerPoint">
+<meta property="og:description" content="Runs entirely on your PC. No cloud, no account, no telemetry. Free and open source.">
+<meta property="og:image" content="https://abdkamal.github.io/LocalAI-Office/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Midad: private AI inside Word, Excel and PowerPoint">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Midad — Private AI inside Word, Excel and PowerPoint">
+<meta name="twitter:description" content="Runs entirely on your PC. No cloud, no account, no telemetry. Free and open source.">
+<meta name="twitter:image" content="https://abdkamal.github.io/LocalAI-Office/assets/social-preview.png">
+<script>
+/* Pick the language before first paint: ?lang= wins, then the saved choice, then the browser. */
+(function () {
+  var lang = null;
+  try { var m = /[?&]lang=(ar|en)(?:&|$)/.exec(location.search); if (m) lang = m[1]; } catch (e) {}
+  if (!lang) { try { var s = localStorage.getItem('midad-lang'); if (s === 'ar' || s === 'en') lang = s; } catch (e) {} }
+  if (!lang) lang = String(navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+  var root = document.documentElement;
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+})();
+</script>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:"IBM Plex Sans Arabic";font-style:normal;font-weight:700;font-display:swap;src:url("assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+
+:root{
+  /* Brand palette */
+  --ink-900:#141A44; --ink-700:#26318F; --ink-500:#3442B5; --ink-100:#E8EAFB;
+  --gold-500:#D99A1F; --gold-300:#F3CE7A; --gold-100:#FBF1D9;
+  --paper:#FFFFFF; --paper-2:#F7F6F3; --line:#E3E1DA;
+  --text:#1B1C24; --muted:#666A7D; --warn:#9A6400;
+  /* Roles */
+  --bg:var(--paper-2); --surface:var(--paper); --rule:var(--line);
+  --fg:var(--text); --fg-2:var(--muted); --heading:var(--ink-900);
+  --link:var(--ink-700); --accent:var(--gold-500); --accent-ink:var(--ink-700);
+  --btn-bg:var(--ink-700); --btn-bg-hover:var(--ink-500); --btn-fg:#FFFFFF;
+  --btn2-border:var(--ink-700); --btn2-fg:var(--ink-700);
+  --desk:var(--ink-100); --band:var(--ink-900);
+  --note-bg:var(--gold-100); --note-border:var(--gold-300); --note-rule:var(--gold-300);
+  --focus:var(--ink-500);
+  --shadow:0 1px 2px rgba(20,26,68,.06),0 18px 40px -18px rgba(20,26,68,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#141A44; --surface:#1B2257; --rule:#303A7C;
+    --fg:#E8EAFB; --fg-2:#B7BBDA; --heading:#FFFFFF;
+    --link:#F3CE7A; --accent:#D99A1F; --accent-ink:#F3CE7A;
+    --btn-bg:#F3CE7A; --btn-bg-hover:#FBF1D9; --btn-fg:#141A44;
+    --btn2-border:#8E96D6; --btn2-fg:#E8EAFB;
+    --desk:#0D1132; --band:#0D1132;
+    --note-bg:#1B2257; --note-border:#D99A1F; --note-rule:#3A4590;
+    --focus:#F3CE7A;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.6);
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.6;overflow-wrap:break-word}
+html[lang="ar"] body{line-height:1.85}
+img{max-inline-size:100%;block-size:auto}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{color:var(--heading);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+html[lang="ar"] :is(h1,h2,h3){line-height:1.4;letter-spacing:0}
+bdi{unicode-bidi:isolate}
+.nw{white-space:nowrap}
+
+/* Language blocks: English shows unless <html lang="ar"> */
+html:not([lang="ar"]) .ar{display:none!important}
+html[lang="ar"] .en{display:none!important}
+
+.wrap{max-inline-size:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.skip{position:absolute;inset-inline-start:16px;inset-block-start:-80px;z-index:50;background:var(--btn-bg);color:var(--btn-fg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{inset-block-start:12px}
+
+/* Four-point spark, taken from the logo */
+.spark,.marked>li::before,.sec-mark::before{content:"";display:inline-block;flex:none;background:var(--accent);
+  clip-path:polygon(50% 0,62.4% 37.6%,100% 50%,62.4% 62.4%,50% 100%,37.6% 62.4%,0 50%,37.6% 37.6%)}
+
+/* Header */
+.site-header{position:sticky;inset-block-start:0;z-index:20;background:var(--bg);border-block-end:1px solid var(--rule)}
+.site-header .wrap{display:flex;align-items:center;gap:24px;min-block-size:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--heading);text-decoration:none;font-weight:700;font-size:1.1875rem;line-height:1}
+.brand img{display:block;inline-size:32px;block-size:32px}
+.brand small{font-size:.9375rem;font-weight:600;color:var(--fg-2);margin-inline-start:6px}
+.nav{display:flex;gap:clamp(14px,2vw,26px);margin-inline-start:auto}
+.nav a{color:var(--fg);text-decoration:none;font-size:.9375rem;padding-block:6px}
+.nav a:hover{color:var(--link);text-decoration:underline}
+.tools{display:flex;align-items:center;gap:16px}
+.lang{display:inline-flex;padding:2px;border:1px solid var(--rule);border-radius:999px;background:var(--surface)}
+.lang a{padding:4px 12px;border-radius:999px;font-size:.875rem;line-height:1.5;color:var(--fg-2);text-decoration:none;font-weight:600}
+.lang a[aria-current="true"]{background:var(--btn-bg);color:var(--btn-fg)}
+.gh{font-size:.9375rem;font-weight:600;text-decoration:none}
+.gh:hover{text-decoration:underline}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-block-size:50px;padding:12px 22px;border-radius:10px;
+  font:inherit;font-weight:600;line-height:1.25;text-decoration:none;border:1.5px solid transparent;transition:background-color .15s ease,border-color .15s ease}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-bg-hover)}
+.btn-ghost{border-color:var(--btn2-border);color:var(--btn2-fg)}
+.btn-ghost:hover{background:var(--surface)}
+.btn svg{flex:none}
+
+/* Hero */
+.hero{padding-block:clamp(40px,7vw,96px) clamp(48px,8vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(32px,5vw,72px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--fg-2);font-size:.9375rem;margin-block-end:20px}
+.eyebrow .spark{inline-size:14px;block-size:14px}
+.hero h1{font-size:clamp(2.125rem,4.5vw,3.5rem);line-height:1.08}
+html[lang="ar"] .hero h1{font-size:clamp(2rem,4.1vw,3.125rem);line-height:1.35}
+.hero h1 em{font-style:normal;color:var(--accent-ink);display:block}
+.hero .sub{font-size:clamp(1.0625rem,1.6vw,1.25rem);color:var(--fg);max-inline-size:34em;margin-block-start:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:32px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 0;margin-block-start:18px;color:var(--fg-2);font-size:.9375rem}
+.facts li:not(:last-child)::after{content:"·";margin-inline:10px;color:var(--accent);font-weight:700}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 46%;border:1px solid var(--rule);border-radius:18px;overflow:hidden;background:var(--desk);box-shadow:var(--shadow)}
+.desk{container-type:inline-size;padding:7% 7% 0;min-inline-size:0;display:flex}
+.sheet{flex:1;min-inline-size:0;background:#FFFFFF;color:#1B1C24;border-radius:.5em .5em 0 0;padding:2.4em 2em 0;
+  font-size:11px;font-size:clamp(5.5px,3.7cqi,11.5px);line-height:1.65;box-shadow:0 1px 2px rgba(20,26,68,.08),0 10px 26px -12px rgba(20,26,68,.3);overflow:hidden}
+.s-h{font-size:1.55em;font-weight:700;color:#141A44;line-height:1.3}
+.s-rule{block-size:.18em;inline-size:3.2em;background:#D99A1F;margin-block:.9em 1.2em}
+.s-p{margin-block-end:1.1em}
+.sheet mark{background:#F3CE7A;color:#141A44;font-weight:700;padding-inline:.15em}
+.s-table{border:1px solid #E3E1DA;margin-block-end:1.3em}
+.s-table div{display:grid;grid-template-columns:1fr 1fr}
+.s-table div+div{border-block-start:1px solid #E3E1DA}
+.s-table span{padding:.35em .7em}
+.s-table div:first-child{background:#F7F6F3;font-weight:700;color:#141A44}
+.s-table span+span{border-inline-start:1px solid #E3E1DA}
+.bar{display:block;block-size:.62em;border-radius:.3em;background:#E3E1DA;margin-block-end:.95em;inline-size:var(--w,100%)}
+.sheet .center{text-align:center}
+.sheet .center .bar,.sheet .center .s-rule{margin-inline:auto}
+.pane{border-inline-start:1px solid var(--rule);background:#FFFFFF}
+.pane img{display:block;inline-size:100%;block-size:auto;aspect-ratio:1/2}
+.hero figcaption{margin-block-start:12px;font-size:.8125rem;color:var(--fg-2);text-align:center}
+
+/* Sections */
+.section{padding-block:clamp(56px,8.5vw,112px)}
+.section+.section{border-block-start:1px solid var(--rule)}
+.sec-mark{display:flex;align-items:center;gap:12px;margin-block-end:18px}
+.sec-mark::before{inline-size:16px;block-size:16px}
+.sec-mark::after{content:"";inline-size:44px;block-size:1px;background:var(--accent)}
+.section h2{font-size:clamp(1.75rem,3.3vw,2.625rem)}
+.lead{font-size:clamp(1.0625rem,1.5vw,1.1875rem);color:var(--fg-2);max-inline-size:40em;margin-block-start:16px}
+.head{margin-block-end:clamp(32px,4.5vw,56px)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:start}
+.split .head{margin-block-end:0}
+h3{font-size:1.1875rem}
+
+/* Privacy band */
+.band{background:var(--band);color:#E8EAFB;border:0!important}
+.band+.section{border-block-start:0}
+.band h2,.band h3{color:#FFFFFF}
+.band .lead{color:#E8EAFB}
+.band :focus-visible{outline-color:#F3CE7A}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px)}
+.four li{border-block-start:1px solid rgba(232,234,251,.28);padding-block-start:20px}
+.four .spark{inline-size:18px;block-size:18px;background:#D99A1F;margin-block-end:14px;display:block}
+.four p{margin-block-start:8px;font-size:1rem}
+.aside{margin-block-start:clamp(28px,4vw,44px);padding:16px 20px;border:1px solid rgba(232,234,251,.28);border-radius:12px;font-size:1rem;max-inline-size:60em}
+.aside strong{color:#F3CE7A}
+.asides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block-start:clamp(28px,4vw,44px)}
+.asides .aside{margin:0;max-inline-size:none}
+
+/* What it does */
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:clamp(32px,4.5vw,52px)}
+.chips .label{font-weight:600;color:var(--heading);margin-inline-end:8px}
+.chips li:not(.label){border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:.9375rem}
+.apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3.2vw,44px)}
+.app{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+.shot{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:var(--shadow)}
+.shot img{display:block;inline-size:100%;block-size:auto;aspect-ratio:9/10;object-fit:cover;object-position:top}
+.app figcaption{margin-block-start:10px;font-size:.875rem;color:var(--fg-2)}
+.app h3{font-size:1.5rem;margin-block:22px 12px}
+.marked>li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+.marked>li+li{margin-block-start:10px}
+.marked>li::before{inline-size:11px;block-size:11px;margin-block-start:.5em}
+html[lang="ar"] .marked>li::before{margin-block-start:.72em}
+.needs{margin-block-start:14px;font-size:.875rem;color:var(--fg-2)}
+.after{margin-block-start:clamp(32px,4.5vw,52px);padding-block-start:22px;border-block-start:1px solid var(--rule);color:var(--fg-2);max-inline-size:52em}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.2vw,44px)}
+.steps li{border-block-start:2px solid var(--accent);padding-block-start:18px}
+.num{display:block;font-size:3.25rem;line-height:1;font-weight:300;color:var(--accent-ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:lining-nums}
+.steps h3{margin-block:14px 8px;font-size:1.3125rem}
+.steps p+p{margin-block-start:10px}
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-block-start:clamp(32px,4.5vw,52px);padding:18px 22px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;max-inline-size:56em}
+.callout .spark{inline-size:16px;block-size:16px;margin-block-start:.4em}
+.callout strong{color:var(--heading)}
+
+/* Control */
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(24px,3.5vw,48px)}
+.pairs li{border-block-start:1px solid var(--rule);padding-block-start:18px}
+.pairs p{margin-block-start:8px;font-size:1rem}
+
+/* Models */
+.models li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 24px;align-items:baseline;padding-block:16px;border-block-start:1px solid var(--rule)}
+.models li:last-child{border-block-end:1px solid var(--rule)}
+.models .name{font-size:1.25rem;font-weight:600;color:var(--heading)}
+.models .what{color:var(--fg-2);font-size:1rem}
+.small-notes{margin-block-start:24px;color:var(--fg-2);font-size:1rem}
+.small-notes p+p{margin-block-start:10px}
+
+/* Honest notes */
+.honest{background:var(--note-bg);border:1px solid var(--note-border);border-radius:20px;padding:clamp(24px,5vw,56px)}
+.honest .lead{color:var(--fg)}
+.honest-list li{padding-block:18px;border-block-start:1px solid var(--note-rule)}
+.honest-list li:first-child{border-block-start:0;padding-block-start:0}
+.honest-list li:last-child{padding-block-end:0}
+.honest-list h3{font-size:1.1875rem}
+.honest-list p{margin-block-start:6px}
+
+/* FAQ */
+.faq details{border-block-start:1px solid var(--rule)}
+.faq details:last-child{border-block-end:1px solid var(--rule)}
+.faq summary{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding-block:18px;cursor:pointer;font-weight:600;font-size:1.125rem;color:var(--heading);list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-weight:400;font-size:1.5rem;line-height:1;color:var(--accent-ink);font-family:"Segoe UI",system-ui,sans-serif}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>p{padding-block-end:22px;max-inline-size:40em}
+
+/* Footer */
+.site-footer{border-block-start:1px solid var(--rule);padding-block:clamp(40px,6vw,64px);font-size:.9375rem;color:var(--fg-2)}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.foot-brand{display:flex;align-items:center;gap:14px}
+.foot-brand img{inline-size:40px;block-size:40px;display:block}
+.foot-brand strong{display:block;color:var(--heading);font-size:1.0625rem}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+.legal{margin-block-start:28px;padding-block-start:22px;border-block-start:1px solid var(--rule);max-inline-size:62em}
+.legal p+p{margin-block-start:8px}
+
+/* Responsive */
+@media (max-width:1000px){
+  .nav{display:none}
+  .tools{margin-inline-start:auto}
+  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero figure{max-inline-size:600px;inline-size:100%;margin-inline:auto}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .asides{grid-template-columns:minmax(0,1fr)}
+  .apps{grid-template-columns:minmax(0,1fr);gap:48px}
+  .app{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
+  .app h3{margin-block-start:0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{font-size:1rem}
+  .site-header .wrap{gap:12px;min-block-size:58px}
+  .brand small{display:none}
+  .tools{gap:12px}
+  .lang a{padding:3px 9px;font-size:.8125rem}
+  .gh{font-size:.875rem}
+  .stage{grid-template-columns:minmax(0,1fr) 56%}
+  .four,.pairs{grid-template-columns:minmax(0,1fr)}
+  .app{display:block}
+  .app h3{margin-block-start:22px}
+  .shot{max-inline-size:400px}
+  .models li{grid-template-columns:minmax(0,1fr)}
+  .btn{flex:1 1 220px}
+  .honest{border-radius:16px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<noscript><style>.lang{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" data-aria-en="Midad, home" data-aria-ar="مداد، الصفحة الرئيسية" aria-label="Midad, home">
+      <img src="assets/logo.svg" width="32" height="32" alt="">
+      <span class="en">Midad<small lang="ar">مداد</small></span>
+      <span class="ar">مداد<small lang="en">Midad</small></span>
+    </a>
+    <nav class="nav" aria-label="Sections" data-aria-en="Sections" data-aria-ar="أقسام الصفحة">
+      <a href="#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a>
+      <a href="#features"><span class="en">What it does</span><span class="ar">ما يفعله</span></a>
+      <a href="#how"><span class="en">How it works</span><span class="ar">طريقة العمل</span></a>
+      <a href="#models"><span class="en">Models</span><span class="ar">النماذج</span></a>
+      <a href="#honest"><span class="en">Honest notes</span><span class="ar">بصراحة</span></a>
+      <a href="#faq"><span class="en">FAQ</span><span class="ar">أسئلة شائعة</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language" data-aria-en="Language" data-aria-ar="اللغة">
+        <a href="?lang=en" data-lang="en" lang="en" hreflang="en" aria-current="true">English</a>
+        <a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar">العربية</a>
+      </div>
+      <a class="gh" href="https://github.com/abdkamal/LocalAI-Office">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 2. Hero -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><i class="spark" aria-hidden="true"></i>
+        <span class="en">Midad is Arabic for “ink”, the ink of scribes and scholars.</span>
+        <span class="ar">مداد: حبر النُّسّاخ والعلماء.</span>
+      </p>
+      <h1>
+        <span class="en">Private AI inside Word, Excel and PowerPoint. <em>Runs entirely on your PC.</em></span>
+        <span class="ar">ذكاء اصطناعي خاص داخل Word وExcel وPowerPoint، <em>يعمل كليًّا على جهازك.</em></span>
+      </h1>
+      <p class="sub">
+        <span class="en">Ask about the open document, rewrite or translate what you have selected, and have edits made for you, all by an AI model running on your own computer.</span>
+        <span class="ar">اسأل عن المستند المفتوح، وأعد صياغة ما حدّدته أو ترجمه، واطلب التعديل بعبارة عادية؛ والنموذج الذي ينجز ذلك كلَّه يعمل على حاسوبك أنت.</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/abdkamal/LocalAI-Office/releases/latest">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v9.5M4.8 7.6 9 11.8l4.2-4.2M3 15.5h12"/></svg>
+          <span class="en">Download for Windows</span><span class="ar">تنزيل لنظام Windows</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/abdkamal/LocalAI-Office">
+          <span class="en">View source</span><span class="ar">عرض الشيفرة المصدرية</span>
+        </a>
+      </div>
+      <ul class="facts">
+        <li><span class="en">Free</span><span class="ar">مجاني</span></li>
+        <li><span class="en">Open source</span><span class="ar">مفتوح المصدر</span></li>
+        <li>Windows 10/11</li>
+        <li><span class="en">Office 2016+</span><span class="ar">Office 2016 أو أحدث</span></li>
+      </ul>
+    </div>
+
+    <figure>
+      <div class="stage">
+        <div class="desk" aria-hidden="true">
+          <div class="sheet">
+            <div class="en">
+              <div class="s-h">Quarterly sales report</div>
+              <div class="s-rule"></div>
+              <p class="s-p">Sales grew from 120k in the first quarter to 150k in the second, after a visit to the main branch in Riyadh.</p>
+              <div class="s-table">
+                <div><span>Quarter</span><span>Sales</span></div>
+                <div><span>Q1</span><span>120,000</span></div>
+                <div><span>Q2</span><span>150,000</span></div>
+              </div>
+              <i class="bar"></i><i class="bar" style="--w:92%"></i><i class="bar" style="--w:97%"></i><i class="bar" style="--w:58%"></i>
+              <i class="bar" style="--w:0;margin-block-end:.6em"></i>
+              <i class="bar" style="--w:95%"></i><i class="bar"></i><i class="bar" style="--w:88%"></i><i class="bar" style="--w:96%"></i><i class="bar" style="--w:41%"></i>
+              <i class="bar" style="--w:0;margin-block-end:.6em"></i>
+              <i class="bar" style="--w:98%"></i><i class="bar" style="--w:90%"></i><i class="bar"></i><i class="bar" style="--w:94%"></i><i class="bar" style="--w:86%"></i><i class="bar"></i><i class="bar" style="--w:93%"></i><i class="bar" style="--w:97%"></i><i class="bar" style="--w:89%"></i><i class="bar"></i><i class="bar" style="--w:95%"></i><i class="bar" style="--w:91%"></i>
+            </div>
+            <div class="ar center">
+              <div class="s-h">تقرير المبيعات الفصلي</div>
+              <div class="s-rule"></div>
+              <p class="s-p">ارتفعت <mark>المبيعات</mark> من 120 ألفًا في الربع الأول إلى 150 ألفًا في الربع الثاني، بعد زيارة الفرع الرئيسي في الرياض.</p>
+              <i class="bar" style="--w:96%"></i><i class="bar" style="--w:88%"></i><i class="bar" style="--w:93%"></i><i class="bar" style="--w:52%"></i>
+              <i class="bar" style="--w:0;margin-block-end:.6em"></i>
+              <p class="s-p">ويُنتظر أن تواصل <mark>المبيعات</mark> نموّها في الربع الثالث.</p>
+              <i class="bar" style="--w:94%"></i><i class="bar" style="--w:98%"></i><i class="bar" style="--w:84%"></i><i class="bar" style="--w:90%"></i><i class="bar" style="--w:44%"></i>
+              <i class="bar" style="--w:0;margin-block-end:.6em"></i>
+              <i class="bar" style="--w:97%"></i><i class="bar" style="--w:89%"></i><i class="bar" style="--w:95%"></i><i class="bar" style="--w:92%"></i><i class="bar" style="--w:86%"></i><i class="bar" style="--w:96%"></i><i class="bar" style="--w:91%"></i><i class="bar" style="--w:94%"></i><i class="bar" style="--w:88%"></i><i class="bar" style="--w:97%"></i><i class="bar" style="--w:90%"></i>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <img class="en" src="assets/screens/answer-en.png" width="720" height="1440" alt="The Midad pane: the request “Summarize this document in three points” and the answer, with Insert and Copy buttons. The model named in the pane is only an example.">
+          <img class="ar" src="assets/screens/edit-ar.png" width="720" height="1440" loading="lazy" alt="لوحة مداد بالعربية: طلبٌ بجعل كلمة «المبيعات» عريضة ومظللة بالأصفر وتوسيط كل الفقرات، ثم تأكيد تنفيذ التعديلين.">
+        </div>
+      </div>
+      <figcaption>
+        <span class="en">A document drawn for illustration, beside a real screenshot of the Midad pane.</span>
+        <span class="ar">رسم توضيحي لمستند، وإلى جانبه لقطة حقيقية من لوحة مداد.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 3. Privacy -->
+<section class="section band" id="privacy" aria-labelledby="h-privacy">
+  <div class="wrap">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-privacy"><span class="en">Your documents stay yours</span><span class="ar">مستنداتك تبقى لك</span></h2>
+      <p class="lead">
+        <span class="en">Midad uses AI models that run on your own PC. Your documents and conversations stay on it, and nothing is uploaded.</span>
+        <span class="ar">يعتمد مداد على نماذج ذكاء اصطناعي تعمل على حاسوبك أنت، فتبقى عليه مستنداتك ومحادثاتك، ولا يُرفع شيء إلى أي مكان.</span>
+      </p>
+    </div>
+    <ul class="four">
+      <li><i class="spark" aria-hidden="true"></i>
+        <h3><span class="en">No cloud</span><span class="ar">بلا سحابة</span></h3>
+        <p><span class="en">The model runs on your PC through a local model server. Nothing is uploaded.</span><span class="ar">يعمل النموذج على جهازك عبر خادم نماذج محلي، ولا يُرفع شيء إلى أي مكان.</span></p>
+      </li>
+      <li><i class="spark" aria-hidden="true"></i>
+        <h3><span class="en">No account</span><span class="ar">بلا حساب</span></h3>
+        <p><span class="en">Nothing to sign up for and no subscription. Install it and use it.</span><span class="ar">لا تسجيل ولا اشتراك. ثبّته وابدأ العمل.</span></p>
+      </li>
+      <li><i class="spark" aria-hidden="true"></i>
+        <h3><span class="en">No telemetry</span><span class="ar">بلا تتبّع</span></h3>
+        <p><span class="en">Midad collects no usage data. Even its self-check report contains no document text.</span><span class="ar">لا يجمع مداد أي بيانات عن استخدامك، وحتى تقرير الفحص الذاتي خالٍ من نصوص مستنداتك.</span></p>
+      </li>
+      <li><i class="spark" aria-hidden="true"></i>
+        <h3><span class="en">Works offline</span><span class="ar">يعمل دون إنترنت</span></h3>
+        <p><span class="en">You need the internet once, to download a model. After that Midad works offline.</span><span class="ar">تحتاج إلى الإنترنت مرة واحدة لتنزيل النموذج، وبعدها يعمل مداد بلا اتصال.</span></p>
+      </li>
+    </ul>
+    <div class="asides">
+      <p class="aside">
+        <span class="en"><strong>Conversations are saved on your PC only.</strong> That is why a conversation is still there after you close Office. You can switch this off in Settings, and + erases the conversation. Nothing is uploaded.</span>
+        <span class="ar"><strong>تُحفظ المحادثات على حاسوبك فقط.</strong> ولهذا تجد محادثتك كما تركتها بعد إغلاق Office. يمكنك إيقاف هذا الحفظ من الإعدادات، وزر + يمحو المحادثة. ولا يُرفع شيء إلى أي مكان.</span>
+      </p>
+      <p class="aside">
+        <span class="en"><strong>One exception, and it is your choice.</strong> If you point Midad at a model server on another machine, your text goes to that machine. The pane tells you when that is the case.</span>
+        <span class="ar"><strong>استثناء واحد، وهو اختيارك أنت.</strong> إذا وجّهت مداد إلى خادم نماذج على جهاز آخر فسيذهب النص إلى ذلك الجهاز، واللوحة تنبّهك إلى ذلك.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. What it does -->
+<section class="section" id="features" aria-labelledby="h-features">
+  <div class="wrap">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-features"><span class="en">What it does</span><span class="ar">ما الذي يفعله مداد</span></h2>
+      <p class="lead">
+        <span class="en">A task pane in Word, Excel and PowerPoint. It chats, answers questions about the open document, works on what you select and can edit the document directly. A short snapshot of the document, sheet or slides is attached automatically, so you can simply ask.</span>
+        <span class="ar">لوحة جانبية داخل Word وExcel وPowerPoint: تحاوره فيجيب عن أسئلتك حول المستند المفتوح، ويعمل على ما حدّدته، ويعدّل المستند مباشرة إن طلبت. ويُرفق تلقائيًّا ملخّصًا قصيرًا للمستند أو الورقة أو الشرائح، فما عليك إلا أن تسأل.</span>
+      </p>
+    </div>
+
+    <ul class="chips">
+      <li class="label"><span class="en">On your selection:</span><span class="ar">على ما حدّدته:</span></li>
+      <li><span class="en">Summarize</span><span class="ar">تلخيص</span></li>
+      <li><span class="en">Rewrite</span><span class="ar">إعادة صياغة</span></li>
+      <li><span class="en">Proofread</span><span class="ar">تدقيق لغوي</span></li>
+      <li><span class="en">Shorten</span><span class="ar">اختصار</span></li>
+      <li><span class="en">Expand</span><span class="ar">توسيع</span></li>
+      <li><span class="en">Translate</span><span class="ar">ترجمة</span></li>
+      <li><span class="en">Key points</span><span class="ar">أهم النقاط</span></li>
+    </ul>
+
+    <div class="apps">
+      <article class="app">
+        <figure>
+          <div class="shot"><img src="assets/screens/confirm-en.png" width="720" height="1440" loading="lazy"
+            alt="Midad in Word. Request: make the word “sales” bold and highlight it in yellow. A card reads “Midad wants to: Format every ‘sales’ (as a tracked change)”, with Apply and Skip buttons."
+            data-alt-ar="مداد داخل Word. الطلب: جعل كلمة sales عريضة ومظللة بالأصفر. تظهر بطاقة تعرض التعديل المطلوب، كتغيير متعقَّب، مع زرَّي التنفيذ والتخطي."></div>
+          <figcaption><span class="en">Midad shows the change and waits for your answer.</span><span class="ar">يعرض مداد التعديل وينتظر قرارك.</span></figcaption>
+        </figure>
+        <div>
+          <h3>Word</h3>
+          <ul class="marked">
+            <li><span><span class="en">Edits arrive as tracked changes. Accept or reject each one on Word's Review tab.</span><span class="ar">تصلك التعديلات تغييراتٍ متعقَّبة، تقبلها أو ترفضها من تبويب «مراجعة» في Word.</span></span></li>
+            <li><span><span class="en">Replies in comment threads, saying what was changed and why.</span><span class="ar">يردّ داخل سلاسل التعليقات، مبيّنًا ما الذي غيّره ولماذا.</span></span></li>
+            <li><span><span class="en">Formatting, find and replace, inserting text and tables.</span><span class="ar">التنسيق، والبحث والاستبدال، وإدراج النصوص والجداول.</span></span></li>
+            <li><span><span class="en">Puts an answer into the document with one click. Markdown becomes real formatting.</span><span class="ar">إدراج الإجابة في المستند بنقرة واحدة، وتتحوّل رموز Markdown إلى تنسيق حقيقي.</span></span></li>
+          </ul>
+          <p class="needs"><span class="en">Tracked changes and comments need Microsoft 365 or Office 2024. On Word 2016, 2019 and 2021, edits are applied directly and Ctrl+Z undoes each one.</span><span class="ar">التغييرات المتعقَّبة والتعليقات تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>. وفي Word 2016 و2019 و2021 تُطبَّق التعديلات مباشرة، و<bdi dir="ltr">Ctrl+Z</bdi> يتراجع عن كل منها.</span></p>
+        </div>
+      </article>
+
+      <article class="app">
+        <figure>
+          <div class="shot"><img src="assets/screens/excel-en.png" width="720" height="1440" loading="lazy"
+            alt="Midad in Excel. Request: make the header row yellow and bold, then add a Total column. Two completed steps are listed, “Format cells A1:C1” and “Write into cells from D1”, followed by a short summary."
+            data-alt-ar="مداد داخل Excel. الطلب: جعل صف العناوين أصفر وعريضًا ثم إضافة عمود للمجموع. تظهر خطوتان منفَّذتان: تنسيق الخلايا A1:C1 والكتابة في الخلايا بدءًا من D1، ثم ملخّص قصير."></div>
+          <figcaption><span class="en">Two edits applied, then a plain account of what changed.</span><span class="ar">تعديلان منفَّذان، ثم بيان موجز بما تغيّر.</span></figcaption>
+        </figure>
+        <div>
+          <h3>Excel</h3>
+          <ul class="marked">
+            <li><span><span class="en">Explains a formula and traces where a number comes from. Cell references in the answer are clickable: a click selects the cell.</span><span class="ar">يشرح الصيغة ويتتبّع مصدر الرقم، ومراجع الخلايا في إجابته قابلة للنقر: نقرة تحدّد الخلية في الورقة.</span></span></li>
+            <li><span><span class="en">Changes assumptions without breaking formulas: it changes the input cell rather than putting a plain value over a formula.</span><span class="ar">يغيّر الافتراضات دون أن يكسر الصيغ: يعدّل خلية الإدخال ولا يضع قيمة ثابتة فوق صيغة.</span></span></li>
+            <li><span><span class="en">Finds cells showing errors such as #DIV/0! or #REF!, and corrects them.</span><span class="ar">يعثر على الخلايا التي تُظهر أخطاء مثل <bdi dir="ltr">#DIV/0!</bdi> أو <bdi dir="ltr">#REF!</bdi> ويصحّحها.</span></span></li>
+            <li><span><span class="en">Builds PivotTables, charts and tables, and writes values and formulas for whole blocks.</span><span class="ar">ينشئ الجداول المحورية (PivotTables) والمخططات والجداول، ويكتب القيم والصيغ لنطاقات كاملة.</span></span></li>
+          </ul>
+          <p class="needs"><span class="en">PivotTables need Excel 2019 or later. The rest works from Excel 2016.</span><span class="ar">الجداول المحورية تتطلب Excel 2019 أو أحدث، وما عداها يعمل من Excel 2016.</span></p>
+        </div>
+      </article>
+
+      <article class="app">
+        <figure>
+          <div class="shot"><img src="assets/screens/dark-en.png" width="720" height="1440" loading="lazy"
+            alt="Midad in PowerPoint, in the dark theme. Request: add a closing slide with two points about following up. One completed step, “Add a slide ‘Thank you’”, and a short confirmation."
+            data-alt-ar="مداد داخل PowerPoint بالسمة الداكنة. الطلب: إضافة شريحة ختامية بنقطتين عن المتابعة. تظهر خطوة منفَّذة هي إضافة شريحة بعنوان Thank you، ثم تأكيد قصير."></div>
+          <figcaption><span class="en">The pane follows Office's dark theme.</span><span class="ar">تتبع اللوحة السمة الداكنة في Office.</span></figcaption>
+        </figure>
+        <div>
+          <h3>PowerPoint</h3>
+          <ul class="marked">
+            <li><span><span class="en">Builds slides from a description, using the template's own layouts, so fonts, colours and positions come from the template.</span><span class="ar">يبني الشرائح من وصفك مستخدمًا تخطيطات القالب نفسه، فتأتي الخطوط والألوان والمواضع من القالب.</span></span></li>
+            <li><span><span class="en">Adds native shapes for simple diagrams, and native tables.</span><span class="ar">يضيف أشكالًا أصلية لرسوم توضيحية بسيطة، وجداول أصلية.</span></span></li>
+            <li><span><span class="en">Reads, formats and replaces slide text.</span><span class="ar">يقرأ نص الشرائح وينسّقه ويستبدله.</span></span></li>
+          </ul>
+          <p class="needs"><span class="en">Needs Microsoft 365 or Office 2024; tables need a recent Microsoft 365. Charts are not possible in PowerPoint: see <a href="#honest">Honest notes</a>.</span><span class="ar">يتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>، والجداول تتطلب إصدارًا حديثًا من Microsoft 365. أما المخططات فغير ممكنة في PowerPoint: انظر <a href="#honest">«بصراحة»</a>.</span></p>
+        </div>
+      </article>
+    </div>
+
+    <p class="after">
+      <span class="en">The pane comes in Arabic and English with full right-to-left support, and follows the language Office is set to. Translate goes to English or to a second language of your choice. The model named in the screenshots is only an example: Midad works with any model on your PC.</span>
+      <span class="ar">واجهة مداد بالعربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار، وتتبع لغة Office. والترجمة تكون إلى الإنجليزية أو إلى لغة ثانية تختارها. اللقطات أعلاه مأخوذة من الواجهة الإنجليزية، والنموذج الظاهر فيها مجرد مثال: مداد يعمل مع أي نموذج على حاسوبك.</span>
+    </p>
+  </div>
+</section>
+
+<!-- 4b. Between applications, between sessions -->
+<section class="section" id="together" aria-labelledby="h-together">
+  <div class="wrap split">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-together"><span class="en">Across applications, and across sessions</span><span class="ar">بين التطبيقات، وبين الجلسات</span></h2>
+      <p class="lead">
+        <span class="en">Midad's panes can use what is open in each other, and pick up where you left off. All of it stays on your PC.</span>
+        <span class="ar">لوحات مداد تستفيد ممّا هو مفتوح في التطبيقات الأخرى، وتكمل من حيث توقفت. وكل ذلك يبقى على حاسوبك.</span>
+      </p>
+    </div>
+    <div>
+      <ul class="pairs">
+        <li>
+          <h3><span class="en">Between applications</span><span class="ar">بين التطبيقات</span></h3>
+          <p><span class="en">Open Midad in Excel and in PowerPoint. In PowerPoint's pane, tick “Use what is open in Excel”, and your next request carries a look at the workbook: “build three slides from these numbers”. It works in every direction between Word, Excel and PowerPoint. Nothing leaves the PC, and content is used only when you tick the box.</span><span class="ar">افتح مداد في Excel وفي PowerPoint. في لوحة PowerPoint ضع علامة على «استخدم ما هو مفتوح في Excel»، فيحمل طلبك التالي نظرة على المصنف: «ابنِ ثلاث شرائح من هذه الأرقام». ويعمل ذلك في كل الاتجاهات بين Word وExcel وPowerPoint. لا يغادر شيء حاسوبك، ولا يُستخدم المحتوى إلا حين تضع العلامة.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Remembers the conversation</span><span class="ar">يتذكّر المحادثة</span></h3>
+          <p><span class="en">The conversation is kept when you close Office and is there again when you reopen the pane, one conversation per application. It is stored on your PC only. + starts a fresh conversation and erases the old one, and a setting switches remembering off.</span><span class="ar">تبقى المحادثة محفوظة حين تغلق Office، وتجدها كما هي عند فتح اللوحة من جديد؛ محادثة واحدة لكل تطبيق. تُحفظ على حاسوبك فقط. زر + يبدأ محادثة جديدة ويمحو السابقة، وخيار في الإعدادات يوقف التذكّر.</span></p>
+        </li>
+      </ul>
+      <p class="after">
+        <span class="en">You can also attach a file with the paper-clip button: text, CSV, Markdown, JSON or Word (.docx). Its text goes with your next message. Excel (.xlsx) and PDF files cannot be attached.</span>
+        <span class="ar">ويمكنك إرفاق ملف بزر مشبك الورق: نص أو CSV أو Markdown أو JSON أو Word <bdi dir="ltr">(.docx)</bdi>، فيُرسَل نصّه مع رسالتك التالية. أما ملفات Excel <bdi dir="ltr">(.xlsx)</bdi> وPDF فلا يمكن إرفاقها.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. How it works -->
+<section class="section" id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-how"><span class="en">How it works: three steps, no command line</span><span class="ar">طريقة العمل: ثلاث خطوات، بلا سطر أوامر</span></h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <h3><span class="en">Install Midad</span><span class="ar">ثبّت مداد</span></h3>
+        <p><span class="en">Run Midad Setup: one file of about 25 MB, three screens, no options and no administrator rights. Windows asks once to confirm a certificate for “localhost”.</span><span class="ar">شغّل ملف الإعداد: ملف واحد حجمه نحو 25 ميغابايت، وثلاث شاشات بلا خيارات، ولا يحتاج إلى صلاحيات المسؤول. وسيطلب Windows مرة واحدة تأكيد شهادة للاسم «localhost».</span></p>
+        <p><a href="https://github.com/abdkamal/LocalAI-Office/releases/latest"><span class="en">Get the latest Setup</span><span class="ar">نزّل أحدث إصدار من ملف الإعداد</span></a></p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <h3><span class="en">Get a model</span><span class="ar">احصل على نموذج</span></h3>
+        <p><span class="en">Choose “Get an AI model” at the end of Setup, or later from the Start menu. It installs Ollama and downloads a model that fits your PC's memory. One click, no command line. Any other model on your PC works too.</span><span class="ar">اختر <bdi class="nw" dir="ltr">«Get an AI model»</bdi> في نهاية الإعداد، أو لاحقًا من قائمة «ابدأ»، فيُثبَّت Ollama ويُنزَّل نموذج يناسب ذاكرة حاسوبك. نقرة واحدة، دون سطر أوامر. وأي نموذج آخر على حاسوبك يعمل كذلك.</span></p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <h3><span class="en">Open Office</span><span class="ar">افتح Office</span></h3>
+        <p><span class="en">Open Word, Excel or PowerPoint and click Midad. Ask a question, or say what you want changed.</span><span class="ar">افتح Word أو Excel أو PowerPoint وانقر «مداد»، ثم اسأل، أو اطلب التعديل الذي تريده.</span></p>
+      </li>
+    </ol>
+    <p class="callout"><i class="spark" aria-hidden="true"></i>
+      <span>
+        <span class="en"><strong>Midad never starts with Windows.</strong> It starts when Word, Excel or PowerPoint opens, or on demand from the Start menu, and stops by itself a few minutes after Office is closed.</span>
+        <span class="ar"><strong>لا يبدأ مداد مع تشغيل Windows أبدًا.</strong> يعمل حين تفتح Word أو Excel أو PowerPoint، أو حين تشغّله أنت من قائمة «ابدأ»، ويتوقف من تلقاء نفسه بعد دقائق من إغلاق Office.</span>
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- 6. Control -->
+<section class="section" id="control" aria-labelledby="h-control">
+  <div class="wrap split">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-control"><span class="en">You stay in control</span><span class="ar">القرار لك</span></h2>
+      <p class="lead">
+        <span class="en">Midad changes your documents on your terms, and you can always see what it is about to do.</span>
+        <span class="ar">لا يغيّر مداد شيئًا في مستنداتك إلا بشروطك، وترى دائمًا ما يوشك أن يفعله.</span>
+      </p>
+    </div>
+    <ul class="pairs">
+      <li>
+        <h3><span class="en">It asks before every change</span><span class="ar">يستأذن قبل كل تعديل</span></h3>
+        <p><span class="en">By default each edit is shown first: “Midad wants to: …”, with Apply and Skip. One click turns the question off if you prefer.</span><span class="ar">يعرض مداد افتراضيًّا كل تعديل قبل إجرائه: «مداد يريد أن ينفّذ: …»، ولك أن تختار «تنفيذ» أو «تخطٍّ». وبنقرة واحدة توقف هذا السؤال إن شئت.</span></p>
+      </li>
+      <li>
+        <h3><span class="en">Ctrl+Z undoes it</span><span class="ar"><bdi dir="ltr">Ctrl+Z</bdi> يتراجع عنه</span></h3>
+        <p><span class="en">Changed your mind after applying? Ctrl+Z in the document undoes Midad's edits.</span><span class="ar">غيّرت رأيك بعد التنفيذ؟ اضغط <bdi dir="ltr">Ctrl+Z</bdi> داخل المستند فتتراجع عن تعديلات مداد.</span></p>
+      </li>
+      <li>
+        <h3><span class="en">Any local model</span><span class="ar">يعمل مع أي نموذج</span></h3>
+        <p><span class="en">Commands use a plain-text protocol, not a model's built-in “tool calling”, so Midad works with the model you choose.</span><span class="ar">تُرسَل الأوامر بنص عادي، لا عبر خاصية «استدعاء الأدوات» المدمجة في بعض النماذج؛ ولذلك يعمل مداد مع النموذج الذي تختاره.</span></p>
+      </li>
+      <li>
+        <h3><span class="en">A self-check you can read</span><span class="ar">فحص ذاتي تقرؤه بنفسك</span></h3>
+        <p><span class="en">One screen tests every part on your PC: the service, the Office version, the web engine, document access, model servers, and whether the chosen model can edit. Its report contains no document text.</span><span class="ar">شاشة واحدة تختبر كل جزء على حاسوبك: الخدمة، وإصدار Office، ومحرّك الويب، والوصول إلى المستند، وخوادم النماذج، وقدرة النموذج المختار على التعديل. وتقريرها لا يتضمن أي نص من مستنداتك.</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 7. Models -->
+<section class="section" id="models" aria-labelledby="h-models">
+  <div class="wrap split">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-models"><span class="en">Models it works with</span><span class="ar">النماذج التي يعمل معها</span></h2>
+      <p class="lead">
+        <span class="en">Midad works with any model on your PC. Every model of every running model server is listed, and you choose. Results vary with the model's size.</span>
+        <span class="ar">يعمل مداد مع أي نموذج على حاسوبك: تُعرض عليك كل النماذج في كل خادم نماذج يعمل، وتختار منها. وتتفاوت النتائج بحسب حجم النموذج.</span>
+      </p>
+    </div>
+    <div>
+      <ul class="models">
+        <li><span class="name">Ollama</span><span class="what"><span class="en">The easiest route. “Get an AI model” installs it for you.</span><span class="ar">الطريق الأسهل؛ يثبّته لك خيار <bdi class="nw" dir="ltr">«Get an AI model»</bdi>.</span></span></li>
+        <li><span class="name">LM Studio</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
+        <li><span class="name">llama.cpp</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
+        <li><span class="name">Jan</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
+        <li><span class="name"><span class="en">Any OpenAI-compatible server</span><span class="ar">أي خادم متوافق مع OpenAI</span></span><span class="what"><span class="en">Anything that offers an OpenAI-compatible API.</span><span class="ar">كل ما يوفّر واجهة برمجية متوافقة مع OpenAI.</span></span></li>
+      </ul>
+      <div class="small-notes">
+        <p><span class="en">For the model, 8 GB of RAM is a comfortable minimum (a model of about 2.5 GB). 16 GB or more, or a GPU, makes it faster.</span><span class="ar">للنموذج: 8 غيغابايت من الذاكرة حدٌّ أدنى مريح (لنموذج حجمه نحو 2.5 غيغابايت)، و16 غيغابايت فأكثر أو وجود بطاقة رسوميات يجعله أسرع.</span></p>
+        <p><span class="en">With thinking models, “Deep thinking” is off by default for speed. One switch turns it on.</span><span class="ar">في نماذج التفكير، خيار «تفكير عميق» متوقف افتراضيًّا طلبًا للسرعة، ومفتاح واحد يشغّله.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Honest notes -->
+<section class="section" id="honest" aria-labelledby="h-honest">
+  <div class="wrap">
+    <div class="honest split">
+      <div class="head">
+        <div class="sec-mark" aria-hidden="true"></div>
+        <h2 id="h-honest"><span class="en">Honest notes</span><span class="ar">بصراحة</span></h2>
+        <p class="lead">
+          <span class="en">What you should know before you download.</span>
+          <span class="ar">ما ينبغي أن تعرفه قبل التنزيل.</span>
+        </p>
+      </div>
+      <ul class="honest-list">
+        <li>
+          <h3><span class="en">Windows will show a SmartScreen warning</span><span class="ar">سيعرض Windows تحذير SmartScreen</span></h3>
+          <p><span class="en">The installer is not code-signed yet, so Windows SmartScreen warns you on first run. Choose “More info”, then “Run anyway”.</span><span class="ar">برنامج الإعداد غير موقَّع رقميًّا بعد، ولذلك يظهر تحذير SmartScreen عند أول تشغيل. اختر «مزيد من المعلومات» <bdi class="nw" dir="ltr">(More info)</bdi> ثم «التشغيل على أي حال» <bdi class="nw" dir="ltr">(Run anyway)</bdi>.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">It is not in Microsoft AppSource</span><span class="ar">غير متوفر في متجر Microsoft AppSource</span></h3>
+          <p><span class="en">Midad is served from your own PC, and the store does not accept add-ins that work that way. It is distributed by download instead.</span><span class="ar">يُقدَّم مداد من حاسوبك أنت، والمتجر لا يقبل الوظائف الإضافية التي تعمل بهذه الطريقة؛ ولذلك يُوزَّع بالتنزيل المباشر.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Small local models make mistakes</span><span class="ar">النماذج المحلية الصغيرة تخطئ</span></h3>
+          <p><span class="en">Results vary with the model's size. A small model handles one clear instruction at a time; a larger one handles requests with several parts. Every change is shown first, so a wrong proposal costs one click on Skip.</span><span class="ar">تتفاوت النتائج بحسب حجم النموذج: الصغير يُحسن تنفيذ تعليمة واحدة واضحة في كل مرة، والأكبر يتعامل مع الطلبات المتعددة الأجزاء. ولأن كل تعديل يُعرض عليك أولًا، فالاقتراح الخاطئ لا يكلّفك أكثر من نقرة على «تخطٍّ».</span></p>
+        </li>
+        <li>
+          <h3><span class="en">PowerPoint charts cannot be created</span><span class="ar">لا يمكن إنشاء مخططات في PowerPoint</span></h3>
+          <p><span class="en">Microsoft's add-in interface for PowerPoint has no chart commands at all, so no add-in can create or edit a chart there. Midad puts the numbers on a slide as a native table instead. For a chart, have Midad make it in Excel and paste it.</span><span class="ar">واجهة الوظائف الإضافية التي توفّرها Microsoft لـPowerPoint خالية تمامًا من أوامر المخططات، فلا تستطيع أي وظيفة إضافية إنشاء مخطط فيه أو تعديله. يضع مداد الأرقام على الشريحة في جدول أصلي بدلًا من ذلك؛ وإن أردت مخططًا فاطلب من مداد إنشاءه في Excel ثم الصقه.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Some features need Microsoft 365 or Office 2024</span><span class="ar">بعض المزايا تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi></span></h3>
+          <p><span class="en">Tracked changes, comment replies and slides built on the template's layouts need Microsoft 365 or Office 2024, and so do PowerPoint's other slide commands. On Word 2016, 2019 and 2021, edits are still applied directly and Ctrl+Z undoes each one. A command your Office does not support is simply not offered; the self-check lists what yours offers.</span><span class="ar">التغييرات المتعقَّبة والردّ على التعليقات وبناء الشرائح على تخطيطات القالب تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>، ومثلها بقية أوامر الشرائح في PowerPoint. وفي Word 2016 و2019 و2021 تُطبَّق التعديلات مباشرة، و<bdi dir="ltr">Ctrl+Z</bdi> يتراجع عن كل منها. والأمر الذي لا يدعمه إصدارك لا يُعرَض أصلًا، وشاشة الفحص الذاتي تبيّن ما يتيحه Office لديك.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Windows only, for now</span><span class="ar">على Windows فقط، حاليًّا</span></h3>
+          <p><span class="en">There is no Mac version and no support for Office on the web yet.</span><span class="ar">لا توجد بعدُ نسخة لنظام Mac، ولا دعم لـOffice على الويب.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Tried in real Word on one PC so far</span><span class="ar">جُرِّب داخل Word الحقيقي على جهاز واحد حتى الآن</span></h3>
+          <p><span class="en">Midad has been installed and used inside real Word on one PC so far (Windows 11, Microsoft Office Click-to-Run, 32-bit): Setup, the Midad button, the pane in Arabic with the dark theme, quick actions on a selection and a whole-document request all worked there. Excel and PowerPoint, and the newest Word features (tracked changes, comment replies), have not yet been tried in the real applications; they are covered by automated tests alone.</span><span class="ar">ثُبِّت مداد واستُعمل داخل Word الحقيقي على جهاز واحد حتى الآن (<bdi class="nw" dir="ltr">Windows 11</bdi> مع <bdi class="nw" dir="ltr">Microsoft Office Click-to-Run</bdi> بنسخة 32 بت): برنامج التثبيت، وزر مداد، واللوحة بالعربية وبالمظهر الداكن، والإجراءات السريعة على نص محدَّد، وطلب يشمل المستند كله، وقد عملت كلها. أما Excel وPowerPoint وأحدث مزايا Word (التغييرات المتعقَّبة والردّ على التعليقات) فلم تُجرَّب بعدُ في التطبيقات الحقيقية، وتغطيها الاختبارات الآلية وحدها.</span></p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FAQ -->
+<section class="section" id="faq" aria-labelledby="h-faq">
+  <div class="wrap split">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-faq"><span class="en">Questions</span><span class="ar">أسئلة شائعة</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span><span class="en">Is it really offline?</span><span class="ar">هل يعمل فعلًا دون إنترنت؟</span></span></summary>
+        <p><span class="en">Yes. Once a model is downloaded, Midad works with no internet connection, and your documents and conversations stay on your PC. The one exception is your own choice: if you point it at a model server on another machine, text goes to that machine, and the pane says so.</span><span class="ar">نعم. بعد تنزيل النموذج يعمل مداد بلا اتصال، وتبقى مستنداتك ومحادثاتك على حاسوبك. والاستثناء الوحيد اختيارك أنت: إذا وجّهته إلى خادم نماذج على جهاز آخر فسيذهب النص إلى ذلك الجهاز، واللوحة تخبرك بذلك.</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">Is it free?</span><span class="ar">هل هو مجاني؟</span></span></summary>
+        <p><span class="en">Yes. Midad is free and open source under the MIT licence. There is no account and no subscription.</span><span class="ar">نعم. مداد مجاني ومفتوح المصدر برخصة MIT، بلا حساب ولا اشتراك.</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">What PC do I need?</span><span class="ar">ما مواصفات الحاسوب المطلوبة؟</span></span></summary>
+        <p><span class="en">Windows 10 or 11, and Microsoft Office 2016 or later (Microsoft 365, 2019, 2021 or 2024), 32- or 64-bit. For the AI model, 8 GB of RAM is a comfortable minimum; 16 GB or more, or a GPU, makes it faster. Some features need Microsoft 365 or Office 2024; see Honest notes.</span><span class="ar">Windows 10 أو 11، وMicrosoft Office 2016 أو أحدث (Microsoft 365 أو 2019 أو 2021 أو 2024)، بنسخة 32 أو 64 بت. وللنموذج: 8 غيغابايت من الذاكرة حدٌّ أدنى مريح، و16 غيغابايت فأكثر أو بطاقة رسوميات تجعله أسرع. وبعض المزايا تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>؛ انظر قسم «بصراحة».</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">Does it work in Arabic?</span><span class="ar">هل يدعم العربية؟</span></span></summary>
+        <p><span class="en">Yes. The interface is in Arabic and English with full right-to-left support, and it follows the language Office is set to. How well it writes Arabic depends on the model you choose.</span><span class="ar">نعم. الواجهة بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار، وتتبع لغة Office. أما جودة النص العربي الذي يكتبه فتتوقف على النموذج الذي تختاره.</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">Why does Windows ask about a certificate?</span><span class="ar">لماذا يسألني Windows عن شهادة؟</span></span></summary>
+        <p><span class="en">Office only loads add-ins over HTTPS, so Midad needs a certificate for “localhost”. It is created on your PC, is valid for the name localhost only, and cannot vouch for any website. Windows asks once, and uninstalling Midad removes the certificate.</span><span class="ar">لا يحمّل Office الوظائف الإضافية إلا عبر HTTPS، فيحتاج مداد إلى شهادة للاسم «localhost». تُنشأ هذه الشهادة على حاسوبك، وتصلح لهذا الاسم وحده، ولا يمكنها أن تشهد لأي موقع على الإنترنت. يسألك Windows مرة واحدة، وتُحذف الشهادة عند إزالة مداد.</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">How do I remove it?</span><span class="ar">كيف أزيله؟</span></span></summary>
+        <p><span class="en">Open Windows Settings, go to Apps, and uninstall Midad. That removes everything, including the certificate.</span><span class="ar">افتح إعدادات Windows، ثم «التطبيقات»، وأزل مداد. تزيل هذه الخطوة كل شيء، ومنه الشهادة.</span></p>
+      </details>
+      <details>
+        <summary><span><span class="en">Which model should I use?</span><span class="ar">أي نموذج أستخدم؟</span></span></summary>
+        <p><span class="en">Any model on your PC works. Midad lists every model of every running model server (Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server), and you choose. Results vary with the model's size: a small model handles one clear instruction at a time, a larger one handles requests with several parts. If you have no model yet, “Get an AI model” downloads one that fits your PC's memory. The self-check tells you whether the chosen model can edit documents.</span><span class="ar">أي نموذج على حاسوبك يصلح. يعرض مداد كل النماذج في كل خادم نماذج يعمل (Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع OpenAI)، وتختار منها. وتتفاوت النتائج بحسب حجم النموذج: الصغير يُحسن تعليمة واحدة واضحة في كل مرة، والأكبر يتعامل مع الطلبات المتعددة الأجزاء. وإن لم يكن لديك نموذج بعد، فخيار <bdi class="nw" dir="ltr">«Get an AI model»</bdi> ينزّل نموذجًا يناسب ذاكرة حاسوبك. وشاشة الفحص الذاتي تبيّن لك هل يستطيع النموذج المختار تعديل المستندات.</span></p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 10. Footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="assets/logo.svg" width="40" height="40" alt="">
+        <div>
+          <strong><span class="en">Made by Phenix</span><span class="ar">من إنتاج فينكس</span></strong>
+          <span class="en">Free and open source, under the MIT licence.</span><span class="ar">مجاني ومفتوح المصدر، برخصة MIT.</span>
+        </div>
+      </div>
+      <nav aria-label="Project links" data-aria-en="Project links" data-aria-ar="روابط المشروع">
+        <ul class="foot-links">
+          <li><a href="https://github.com/abdkamal/LocalAI-Office/blob/main/README.md">README</a></li>
+          <li><a href="https://github.com/abdkamal/LocalAI-Office/blob/main/SECURITY.md"><span class="en">Security</span><span class="ar">الأمان</span></a></li>
+          <li><a href="https://github.com/abdkamal/LocalAI-Office/blob/main/PRIVACY.md"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a></li>
+          <li><a href="https://github.com/abdkamal/LocalAI-Office"><span class="en">Source on GitHub</span><span class="ar">المصدر على GitHub</span></a></li>
+          <li><a href="https://github.com/abdkamal/LocalAI-Office/releases/latest"><span class="en">Download</span><span class="ar">التنزيل</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <p><span class="en">Midad is not affiliated with or endorsed by Microsoft. Word, Excel, PowerPoint, Office and Windows are trademarks of Microsoft.</span><span class="ar">مداد غير تابع لشركة Microsoft ولا يحظى بتزكيتها. وWord وExcel وPowerPoint وOffice وWindows علامات تجارية لشركة Microsoft.</span></p>
+      <p><span class="en">Arabic type: IBM Plex Sans Arabic, under the SIL Open Font License. This page makes no third-party requests.</span><span class="ar">الخط العربي: IBM Plex Sans Arabic، برخصة SIL للخطوط المفتوحة. هذه الصفحة لا ترسل أي طلب إلى طرف ثالث.</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var TITLES = {
+    en: 'Midad — Private AI inside Word, Excel and PowerPoint',
+    ar: 'مداد — ذكاء اصطناعي خاص داخل Word وExcel وPowerPoint'
+  };
+  function each(sel, fn) { Array.prototype.forEach.call(doc.querySelectorAll(sel), fn); }
+
+  function apply(lang) {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    doc.title = TITLES[lang];
+    each('img[data-alt-ar]', function (img) {
+      if (!img.hasAttribute('data-alt-en')) img.setAttribute('data-alt-en', img.alt);
+      img.alt = img.getAttribute('data-alt-' + lang);
+    });
+    each('[data-aria-en]', function (el) {
+      el.setAttribute('aria-label', el.getAttribute('data-aria-' + lang));
+    });
+    each('.lang a', function (a) {
+      if (a.getAttribute('data-lang') === lang) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  apply(root.lang === 'ar' ? 'ar' : 'en');
+
+  each('.lang a', function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var lang = a.getAttribute('data-lang');
+      apply(lang);
+      try { localStorage.setItem('midad-lang', lang); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (u.searchParams.has('lang')) { u.searchParams.set('lang', lang); history.replaceState(null, '', u.toString()); }
+      } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>

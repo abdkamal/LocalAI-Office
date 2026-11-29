@@ -1,0 +1,176 @@
+/* Midad task pane. Plain CSS with literal colours (no custom properties, no flex "gap") so it also
+   renders in the old web views of Office 2016/2019. Brand: ink indigo + manuscript gold, see docs/brand. */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Segoe UI","Segoe UI Web (Arabic)",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.5;color:#1b1c24;background:#fff;overflow:hidden}
+[hidden]{display:none!important}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#3442b5}
+
+#app{display:flex;flex-direction:column;height:100%;min-height:0}
+.view{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+
+/* ---------- header */
+#top{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 6px;flex:0 0 auto}
+.brand{display:flex;align-items:center;font-weight:600;font-size:15px;color:#141a44;letter-spacing:.1px}
+.brand img{display:block;margin-inline-end:7px;margin-right:7px}
+html[dir=rtl] .brand img{margin-right:0;margin-left:7px}
+.top-actions{display:flex}
+button.icon{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:6px;background:transparent;color:#4a4e63}
+button.icon:hover{background:#eeeff6;color:#141a44}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+
+.modelbar{display:flex;align-items:center;flex:0 0 auto;margin:0 10px 6px;padding:5px 9px;border:1px solid #e3e1da;border-radius:8px;background:#f7f6f3;text-align:start;font-size:12.5px;color:#4a4e63}
+.modelbar:hover{border-color:#c9c6bb;background:#f2f0ea}
+.modeltext{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 7px}
+.dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#b9bbc8}
+.dot.ok{background:#1e7b4a}
+.dot.warn{background:#d99a1f}
+.dot.bad{background:#b3261e}
+
+/* ---------- conversation */
+#log{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 10px 8px}
+.msg{padding:8px 11px;border-radius:10px;margin-bottom:7px;word-wrap:break-word;overflow-wrap:break-word}
+.msg.user{background:#e8eafb;color:#141a44;white-space:pre-wrap;margin-inline-start:22px}
+html[dir=ltr] .msg.user{margin-left:22px}
+html[dir=rtl] .msg.user{margin-right:22px}
+.msg.ai{background:#f7f6f3;border:1px solid #ebe9e2}
+.msg.err{background:#fdeceb;border:1px solid #f3c5c1;color:#8c1d18;white-space:pre-wrap}
+.msg.tool{padding:4px 10px;font-size:12.5px;background:#f4f5fd;border:1px solid #dfe2f6;color:#26318f;border-radius:7px}
+.msg.tool.ok{background:#eaf5ee;border-color:#cbe5d5;color:#17603a}
+.msg.tool.ok:before{content:"\2713\00a0"}
+.msg.tool.fail{background:#fbf1d9;border-color:#edd9a6;color:#7a5200}
+.msg.tool.fail:before{content:"\2717\00a0"}
+.msg.ask{background:#fff;border:1px solid #d99a1f;box-shadow:0 1px 4px rgba(20,26,68,.08)}
+.ask-title{font-size:12px;color:#666a7d}
+.ask-what{font-weight:600;margin:2px 0 8px}
+.msg.ask .row button{margin-inline-end:6px;margin-right:6px}
+button.link{display:block;margin-top:6px;padding:0;border:0;background:none;color:#3442b5;font-size:12px;text-decoration:underline}
+
+.msg.ai p{margin:0 0 7px}
+.msg.ai p:last-of-type{margin-bottom:0}
+.msg.ai h3,.msg.ai h4,.msg.ai h5,.msg.ai h6{margin:8px 0 4px;font-size:14px;color:#141a44}
+.msg.ai ul,.msg.ai ol{margin:4px 0 7px;padding:0 20px}
+.msg.ai li{margin-bottom:2px}
+.msg.ai code{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#eceae3;border-radius:3px;padding:0 3px}
+.msg.ai pre{margin:6px 0;padding:7px 9px;background:#1b1c24;color:#f2f0ea;border-radius:6px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;white-space:pre-wrap;word-wrap:break-word;text-align:left}
+.msg.ai blockquote{margin:6px 0;padding:2px 10px;border-inline-start:3px solid #d99a1f;border-left:3px solid #d99a1f;color:#4a4e63}
+.tbl{overflow-x:auto;margin:6px 0}
+.msg.ai table{border-collapse:collapse;font-size:12.5px}
+.msg.ai th,.msg.ai td{border:1px solid #d8d5cb;padding:3px 7px;text-align:start}
+.msg.ai th{background:#eceae3}
+.actions{margin-top:7px;padding-top:6px;border-top:1px solid #ebe9e2}
+button.mini{padding:2px 10px;margin-inline-end:5px;margin-right:5px;border:1px solid #c9c6bb;border-radius:12px;background:#fff;font-size:12px;color:#26318f}
+button.mini:hover{background:#e8eafb;border-color:#b9bfee}
+
+/* ---------- welcome / first run */
+.welcome{padding:10px 4px}
+.welcome h3{margin:6px 0 4px;font-size:16px;color:#141a44}
+.welcome p{margin:0 0 9px}
+.welcome ol{margin:0 0 9px;padding:0 20px}
+.welcome li{margin-bottom:7px}
+.muted{color:#666a7d}
+.welcome p.easy{padding:8px 10px;border-radius:9px;background:#fbf1d9;color:#4d3500}
+code.cmd{display:inline-block;direction:ltr;margin:3px 0;padding:2px 7px;background:#1b1c24;color:#f2f0ea;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+button.example{display:block;width:100%;margin-bottom:6px;padding:8px 10px;border:1px solid #e3e1da;border-radius:9px;background:#fff;text-align:start;color:#26318f}
+button.example:hover{border-color:#b9bfee;background:#f4f5fd}
+
+/* ---------- composer */
+#composer{flex:0 0 auto;padding:6px 10px 8px;border-top:1px solid #ebe9e2;background:#fff}
+/* The quick actions wrap onto a second row instead of scrolling: Office's web view draws a scroll bar
+   that ignores the dark theme. */
+.chips{padding-bottom:1px}
+button.chip{display:inline-block;margin:0 5px 5px 0;padding:3px 10px;border:1px solid #dcd9cf;border-radius:13px;background:#f7f6f3;font-size:12px;color:#33374d}
+html[dir=rtl] button.chip{margin:0 0 5px 5px}
+button.chip:hover{background:#e8eafb;border-color:#b9bfee;color:#141a44}
+.inputwrap{position:relative}
+#prompt{display:block;width:100%;min-height:52px;max-height:160px;padding:8px 42px 8px 10px;border:1px solid #c9c6bb;border-radius:10px;resize:none;background:#fff;outline:0}
+html[dir=rtl] #prompt{padding:8px 10px 8px 42px}
+#prompt:focus{border-color:#3442b5;box-shadow:0 0 0 2px rgba(52,66,181,.18)}
+button.send{position:absolute;bottom:7px;right:7px;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:#26318f;color:#fff}
+html[dir=rtl] button.send{right:auto;left:7px}
+button.send:hover{background:#141a44}
+button.send.stop{background:#b3261e}
+.opts{display:flex;flex-wrap:wrap;margin-top:5px}
+.chk{display:flex;align-items:center;margin:0 12px 0 0;font-size:12.5px;color:#4a4e63;cursor:pointer}
+html[dir=rtl] .chk{margin:0 0 0 12px}
+.chk input{margin:0 5px 0 0;accent-color:#26318f}
+html[dir=rtl] .chk input{margin:0 0 0 5px}
+button.icon.small{width:24px;height:22px;margin:0 6px 0 0}
+html[dir=rtl] button.icon.small{margin:0 0 0 6px}
+.others{margin-top:3px}
+.attach{display:inline-block;margin-top:5px;padding:2px 4px 2px 9px;border:1px solid #b9bfee;border-radius:12px;background:#f4f5fd;font-size:12px;color:#26318f}
+html[dir=rtl] .attach{padding:2px 9px 2px 4px}
+button.x{border:0;background:none;color:#4a4e63;font-size:15px;line-height:1;padding:0 4px}
+button.cell{display:inline;padding:0 4px;margin:0 1px;border:1px solid #b9bfee;border-radius:4px;background:#f4f5fd;color:#26318f;font-family:Consolas,"Courier New",monospace;font-size:12.5px;direction:ltr}
+button.cell:hover{background:#26318f;border-color:#26318f;color:#fff}
+.msg.sep{padding:2px 0;margin:8px 0;border-top:1px dashed #d8d5cb;border-radius:0;background:none;text-align:center;font-size:11.5px;color:#8a8d9c}
+.status{min-height:0;margin-top:4px;font-size:12px;color:#666a7d}
+.status:empty{display:none}
+.status.err{color:#b3261e}
+
+/* ---------- settings and self-check */
+.panel-head{display:flex;align-items:center;flex:0 0 auto;padding:0 6px 6px;border-bottom:1px solid #ebe9e2}
+.panel-head h2{margin:0 6px;font-size:15px;color:#141a44}
+.panel-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px}
+.field{display:block;margin-bottom:11px;font-size:12.5px;color:#4a4e63}
+.field select,.field textarea,.field input[type=text],.field input[type=range]{display:block;width:100%;margin-top:3px}
+.field select,.field textarea,.field input[type=text]{padding:6px 8px;border:1px solid #c9c6bb;border-radius:7px;background:#fff;color:#1b1c24;font-size:13.5px}
+.field textarea{resize:vertical}
+.row{display:flex;align-items:center}
+.row select{flex:1 1 auto;min-width:0}
+.row > button{margin-inline-end:6px;margin-right:6px}
+.panel-body .chk{margin:0 0 9px;align-items:flex-start}
+.panel-body .chk input{margin-top:4px}
+.note{margin:-4px 0 10px;padding:6px 9px;border-radius:7px;background:#fbf1d9;color:#6b4800;font-size:12.5px}
+p.note{margin:0 0 10px;background:#f4f5fd;color:#33374d}
+button.primary,button.wide,.panel-body .row > button,.msg.ask .row > button{padding:6px 14px;border:1px solid #c9c6bb;border-radius:8px;background:#f7f6f3}
+button.primary,.panel-body .row > button.primary,.msg.ask .row > button.primary{background:#26318f;border-color:#26318f;color:#fff}
+button.primary:hover,.panel-body .row > button.primary:hover,.msg.ask .row > button.primary:hover{background:#141a44}
+button.primary:disabled{opacity:.55;cursor:default}
+button.wide{display:block;width:100%;margin:4px 0 12px;color:#26318f;background:#fff;border-color:#b9bfee}
+button.wide:hover{background:#f4f5fd}
+.about{padding-top:10px;border-top:1px solid #ebe9e2;font-size:12px;color:#666a7d}
+.about div{margin-bottom:3px}
+.check{display:flex;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0eee8}
+.mark{flex:0 0 auto;width:20px;height:20px;margin-top:1px;border-radius:50%;text-align:center;line-height:20px;font-size:12px;font-weight:700;color:#fff;background:#b9bbc8}
+.check.ok .mark{background:#1e7b4a}
+.check.warn .mark{background:#d99a1f}
+.check.bad .mark{background:#b3261e}
+.check-body{flex:1 1 auto;min-width:0;margin:0 9px}
+.check-title{font-weight:600;font-size:13px}
+.check-detail{font-size:12px;color:#666a7d;word-wrap:break-word;overflow-wrap:break-word}
+.diag{margin-bottom:12px}
+
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #3442b5;outline-offset:1px}
+
+/* ---------- dark (follows the Office theme; old web views simply stay light) */
+html[data-theme=dark] body{background:#1f2028;color:#ececf1}
+html[data-theme=dark] .brand,html[data-theme=dark] .panel-head h2,html[data-theme=dark] .welcome h3,html[data-theme=dark] .msg.ai h3,html[data-theme=dark] .msg.ai h4{color:#e3e6ff}
+html[data-theme=dark] a,html[data-theme=dark] button.link{color:#aab3ff}
+html[data-theme=dark] button.icon{color:#c5c7d6}
+html[data-theme=dark] button.icon:hover{background:#30323f;color:#fff}
+html[data-theme=dark] .modelbar{background:#2a2b36;border-color:#3b3d4c;color:#c5c7d6}
+html[data-theme=dark] .msg.user{background:#2c3370;color:#eef0ff}
+html[data-theme=dark] .msg.ai{background:#2a2b36;border-color:#3b3d4c}
+html[data-theme=dark] .msg.ai code,html[data-theme=dark] .msg.ai th{background:#3b3d4c}
+html[data-theme=dark] .msg.ai th,html[data-theme=dark] .msg.ai td{border-color:#4a4c5e}
+html[data-theme=dark] .msg.err{background:#4a1f1c;border-color:#7d302b;color:#ffd9d6}
+html[data-theme=dark] .msg.tool{background:#262a4d;border-color:#3a4079;color:#c9cfff}
+html[data-theme=dark] .msg.tool.ok{background:#1d3a2a;border-color:#2c5a40;color:#b9e8cc}
+html[data-theme=dark] .msg.tool.fail{background:#45360f;border-color:#6b5318;color:#f6dfa6}
+html[data-theme=dark] .msg.ask{background:#2a2b36}
+html[data-theme=dark] .ask-title,html[data-theme=dark] .muted,html[data-theme=dark] .status,html[data-theme=dark] .chk,html[data-theme=dark] .field,html[data-theme=dark] .about,html[data-theme=dark] .check-detail{color:#a9acbd}
+html[data-theme=dark] .status.err{color:#ff9d96}
+html[data-theme=dark] #composer{background:#1f2028;border-color:#3b3d4c}
+html[data-theme=dark] .actions,html[data-theme=dark] .panel-head,html[data-theme=dark] .about,html[data-theme=dark] .check{border-color:#3b3d4c}
+html[data-theme=dark] #prompt,html[data-theme=dark] .field select,html[data-theme=dark] .field textarea,html[data-theme=dark] .field input[type=text]{background:#2a2b36;border-color:#4a4c5e;color:#ececf1}
+html[data-theme=dark] button.chip,html[data-theme=dark] button.example,html[data-theme=dark] button.mini,html[data-theme=dark] button.wide,html[data-theme=dark] .panel-body .row > button,html[data-theme=dark] .msg.ask .row > button{background:#2a2b36;border-color:#4a4c5e;color:#d5d9ff}
+html[data-theme=dark] button.chip:hover,html[data-theme=dark] button.example:hover,html[data-theme=dark] button.mini:hover{background:#343a78;border-color:#5560c9;color:#fff}
+html[data-theme=dark] button.primary,html[data-theme=dark] .panel-body .row > button.primary,html[data-theme=dark] .msg.ask .row > button.primary,html[data-theme=dark] button.send{background:#4756d6;border-color:#4756d6;color:#fff}
+html[data-theme=dark] button.send.stop{background:#c4443c}
+html[data-theme=dark] .attach,html[data-theme=dark] button.cell{background:#262a4d;border-color:#3a4079;color:#c9cfff}
+html[data-theme=dark] .msg.sep{border-color:#4a4c5e;color:#8f93a8}
+html[data-theme=dark] .note,html[data-theme=dark] .welcome p.easy{background:#45360f;color:#f6dfa6}
+html[data-theme=dark] p.note{background:#262a4d;color:#c9cfff}

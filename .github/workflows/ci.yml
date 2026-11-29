@@ -1,0 +1,129 @@
+name: CI
+
+# Once per change: pushes to main, and pull requests (a push to a pull request's branch is covered by the latter).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools (installer compiler, C# compiler)
+        run: sudo apt-get update && sudo apt-get install -y nsis mono-mcs
+      - name: Unit tests
+        run: npm test
+      - name: Windows scripts are well-formed
+        run: |
+          node build/winfiles.js --check
+          pwsh -NoLogo -NoProfile -File build/check-ps1.ps1
+      - name: Browser tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Build the release files
+        run: npm run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midad-setup
+          path: |
+            dist/Midad-Setup-*.exe
+            dist/Midad-Setup-*.exe.sha256
+          if-no-files-found: error
+
+  windows:
+    name: Install and uninstall on Windows
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: midad-setup
+          path: dist
+      # The way a real user installs: per user, and Windows asks its certificate question. A helper presses
+      # "Yes" in that Windows dialog, as the person would. This is the path that failed on a real PC when
+      # the installer ran PowerShell with -NonInteractive.
+      - name: Install as a user does (Windows asks about the certificate), then uninstall
+        timeout-minutes: 6
+        shell: powershell
+        run: |
+          $setup = (Get-ChildItem dist\Midad-Setup-*.exe | Select-Object -First 1).FullName
+          $clicker = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tests\windows\answer-yes.ps1', '-Seconds', '240' -PassThru -RedirectStandardOutput clicker.log -WindowStyle Hidden
+          try {
+            $p = Start-Process $setup -ArgumentList '/S' -PassThru
+            if (-not $p.WaitForExit(150000)) { $p.Kill(); Write-Host 'Setup did not finish in 150 s'; if (Test-Path "$env:TEMP\midad-install.log") { Get-Content "$env:TEMP\midad-install.log" }; exit 1 }
+            Write-Host "Setup exit code: $($p.ExitCode)"
+            if (Test-Path "$env:TEMP\midad-install.log") { Get-Content "$env:TEMP\midad-install.log" | Select-Object -Last 30 }
+            if ($p.ExitCode -ne 0) { exit 1 }
+            $thumb = (New-Object Security.Cryptography.X509Certificates.X509Certificate2("$env:LOCALAPPDATA\Midad\data\cert\localhost.cer")).Thumbprint
+            if (-not (Test-Path "HKCU:\Software\Microsoft\SystemCertificates\Root\Certificates\$thumb")) { Write-Host 'the certificate is not in the user store'; exit 1 }
+            if (Test-Path "Cert:\LocalMachine\Root\$thumb") { Write-Host 'the certificate went to the machine store'; exit 1 }
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $ok = $false
+            for ($i = 0; $i -lt 40 -and -not $ok; $i++) { try { $ok = ((Invoke-WebRequest 'https://localhost:3443/api/health' -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) } catch { Start-Sleep -Milliseconds 500 } }
+            if (-not $ok) { Write-Host 'the service does not answer over trusted HTTPS'; exit 1 }
+            Write-Host '[OK] installed per user; Windows trusts the certificate after the user said Yes'
+            $u = Start-Process "$env:LOCALAPPDATA\Midad\Uninstall.exe" -ArgumentList '/S', "_?=$env:LOCALAPPDATA\Midad" -PassThru
+            if (-not $u.WaitForExit(90000)) { $u.Kill(); Write-Host 'Uninstall did not finish in 90 s'; exit 1 }
+            Remove-Item "$env:LOCALAPPDATA\Midad\Uninstall.exe" -Force -ErrorAction SilentlyContinue
+            Remove-Item "$env:LOCALAPPDATA\Midad" -Force -ErrorAction SilentlyContinue
+          } finally {
+            Stop-Process -Id $clicker.Id -Force -ErrorAction SilentlyContinue
+            Write-Host '---- answered dialogs'; if (Test-Path clicker.log) { Get-Content clicker.log }
+          }
+          .\tests\windows\verify.ps1 -Phase removed
+      - name: Install (silent)
+        shell: powershell
+        run: |
+          $setup = (Get-ChildItem dist\Midad-Setup-*.exe | Select-Object -First 1).FullName
+          $t = Get-Date
+          $p = Start-Process $setup -ArgumentList '/S', '/MACHINETRUST' -Wait -PassThru
+          $secs = [int]((Get-Date) - $t).TotalSeconds
+          Write-Host "Setup exit code: $($p.ExitCode) after $secs s"
+          if ($secs -gt 120) { Write-Host 'Setup took longer than two minutes'; exit 1 }
+          if (Test-Path "$env:TEMP\midad-install.log") { Get-Content "$env:TEMP\midad-install.log" }
+          if ($p.ExitCode -ne 0) { exit 1 }
+      - name: Verify the installation
+        shell: powershell
+        run: .\tests\windows\verify.ps1 -Phase installed
+      - name: Install again over itself (upgrade / repair)
+        shell: powershell
+        run: |
+          $setup = (Get-ChildItem dist\Midad-Setup-*.exe | Select-Object -First 1).FullName
+          $before = (Get-FileHash "$env:LOCALAPPDATA\Midad\data\cert\localhost.pfx").Hash
+          $p = Start-Process $setup -ArgumentList '/S', '/MACHINETRUST' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { Get-Content "$env:TEMP\midad-install.log"; exit 1 }
+          if ((Get-FileHash "$env:LOCALAPPDATA\Midad\data\cert\localhost.pfx").Hash -ne $before) { Write-Host 'the certificate was replaced on upgrade'; exit 1 }
+          .\tests\windows\verify.ps1 -Phase installed
+      - name: Logs
+        if: always()
+        shell: powershell
+        run: |
+          foreach ($f in 'server.log', 'service.log', 'install.log') {
+            $p = "$env:LOCALAPPDATA\Midad\data\logs\$f"
+            if (Test-Path $p) { Write-Host "---- $f"; Get-Content $p | Select-Object -Last 60 }
+          }
+      - name: Uninstall (silent)
+        shell: powershell
+        run: |
+          $un = "$env:LOCALAPPDATA\Midad\Uninstall.exe"
+          # NSIS uninstallers copy themselves to TEMP and return at once unless told where they live
+          $p = Start-Process $un -ArgumentList '/S', "_?=$env:LOCALAPPDATA\Midad" -Wait -PassThru
+          Write-Host "Uninstall exit code: $($p.ExitCode)"
+          Remove-Item $un -Force -ErrorAction SilentlyContinue
+          Remove-Item "$env:LOCALAPPDATA\Midad" -Force -ErrorAction SilentlyContinue
+      - name: Verify the removal
+        shell: powershell
+        run: .\tests\windows\verify.ps1 -Phase removed
