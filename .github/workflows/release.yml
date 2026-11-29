@@ -1,7 +1,10 @@
 name: Release
 
-# Push a tag like v1.0.0 to publish a release with the installer attached.
+# Publishes a GitHub release with the installer attached. Two ways to start it:
+#   - Actions tab > Release > "Run workflow" (on main): releases the version written in package.json;
+#   - or push a tag like v1.0.0.
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
 
@@ -18,8 +21,13 @@ jobs:
           node-version: 22
       - name: Tools (installer compiler, C# compiler)
         run: sudo apt-get update && sudo apt-get install -y nsis mono-mcs
-      - name: The tag must match the version in package.json
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Version
+        id: v
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          # a pushed tag must match the version in package.json
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then test "$TAG" = "$GITHUB_REF_NAME"; fi
       - name: Unit tests
         run: npm test
       - name: Build the release files
@@ -27,6 +35,12 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --title "Midad ${GITHUB_REF_NAME#v}" --notes-file docs/release-notes.md \
-            dist/Midad-Setup-*.exe dist/Midad-Setup-*.exe.sha256 dist/Midad-*-win-x64.zip dist/Midad-*-win-x64.zip.sha256
+          FILES="dist/Midad-Setup-*.exe dist/Midad-Setup-*.exe.sha256 dist/Midad-*-win-x64.zip dist/Midad-*-win-x64.zip.sha256"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # the release exists already (made by hand, or this is a re-run): refresh its files
+            gh release upload "$TAG" $FILES --clobber
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Midad ${TAG#v}" --notes-file docs/release-notes.md $FILES
+          fi
