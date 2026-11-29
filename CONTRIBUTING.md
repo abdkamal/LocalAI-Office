@@ -60,5 +60,6 @@ Add a column to every entry of `STR` in `src/pane/js/i18n.js`, add the code to `
 
 ## Releases
 
-Change `version` in `package.json`, update `CHANGELOG.md` and `docs/release-notes.md`, push a tag
-`vX.Y.Z`. The Release workflow builds and publishes the installer.
+Change `version` in `package.json`, update `CHANGELOG.md` and `docs/release-notes.md`, merge to `main`,
+then run the **Release** workflow from the Actions tab (or push a tag `vX.Y.Z`). It builds the installer
+and publishes it as a GitHub release.

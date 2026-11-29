@@ -132,7 +132,9 @@ setting (which needs internet when the pane opens) or a build step that mirrors 
 
 Done on 2026-11-29 at the owner's request:
 - Pull request [abdkamal/LocalAI-Office#1](https://github.com/abdkamal/LocalAI-Office/pull/1) merged into `main`.
-- Tag `v1.0.0` pushed; the Release workflow builds and attaches `Midad-Setup-1.0.0.exe`.
+- Release `v1.0.0`: made by the Release workflow, started with its "Run workflow" button (it creates the
+  tag itself). The assistant's session cannot push tags, only its own branch. For the next version: change
+  `version` in `package.json`, merge, then Actions → Release → Run workflow.
 - Repository pages: README (EN/AR) with badges, features, models, security, privacy, support, code of
   conduct, issue and pull-request templates, landing page in `docs/`.
 
