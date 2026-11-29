@@ -30,6 +30,14 @@ computer, so the text of your documents never leaves it.
   In Excel: explain cells, find insights, suggest a formula.
 - **Tell it what to change.** "Make every *sales* bold and highlighted", "add a Total column",
   "add a closing slide". Midad edits the document itself and asks you first.
+- **Word:** edits arrive as **tracked changes** you accept or reject, and Midad can reply in comment
+  threads with what it changed and why.
+- **Excel:** explains formulas and traces where a number comes from, with **clickable cell
+  references**; protects formulas when assumptions change; finds errors; PivotTables and charts.
+- **PowerPoint:** builds slides from your description with **the template's own layouts**, fonts and
+  colours; native shapes and tables.
+- **Between applications:** build slides from the workbook open in Excel, in the same session.
+- **Remembers the conversation** between sessions, on your PC only. Attach text, CSV or Word files.
 - **Any local model.** Ollama, LM Studio, llama.cpp, Jan, or any server with an OpenAI-compatible API.
   The editing commands are built into Midad, so the model does **not** need "tool calling" support.
 - **Arabic and English**, right-to-left, light and dark, following Office.
@@ -71,7 +79,9 @@ about 8 GB of RAM for a small model. A GPU or 16 GB+ makes answers faster.
 - A tiny **starter** add-in asks for the service when an Office application opens; `Midad.exe` stops it
   when Office is closed.
 
-More in [docs/architecture.md](docs/architecture.md).
+More in [docs/architecture.md](docs/architecture.md). The full list of capabilities, with what each needs
+and what the Office platform does not allow (PowerPoint charts, for one), is in
+[docs/features.md](docs/features.md).
 
 ## Which model?
 

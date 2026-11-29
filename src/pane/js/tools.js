@@ -325,8 +325,128 @@
           });
         });
       }
+    },
+
+    read_comments: {
+      requires: ['WordApi', '1.4'],
+      label: function () { return t('tool.cmRead'); },
+      schema: {
+        description: 'List the review comments of the Word document: number, author, open or resolved, the text commented on, and what the comment says.',
+        parameters: { type: 'object', properties: {} }
+      },
+      run: function () {
+        return Word.run(function (ctx) {
+          var list = ctx.document.body.getComments(), ranges;
+          list.load('items/content,items/authorName,items/resolved');
+          return ctx.sync().then(function () {
+            if (!list.items.length) return 'The document has no comments.';
+            ranges = list.items.map(function (c) { var r = c.getRange(); r.load('text'); return r; });
+            return ctx.sync().then(function () {
+              var lines = list.items.map(function (c, i) {
+                return (i + 1) + '. [' + (c.resolved ? 'resolved' : 'open') + '] ' + c.authorName + ' on "' + String(ranges[i].text || '').slice(0, 160) + '": ' + String(c.content || '').slice(0, 400);
+              });
+              return list.items.length + ' comment(s):\n' + cap(lines.join('\n'));
+            });
+          });
+        });
+      }
+    },
+
+    reply_comment: {
+      requires: ['WordApi', '1.4'],
+      mutates: true,
+      label: function (a) { return t('tool.cmReply', a.comment); },
+      schema: {
+        description: 'Reply inside a comment thread of the Word document, e.g. to say what was changed and why. Use the number from read_comments.',
+        parameters: {
+          type: 'object',
+          properties: {
+            comment: { type: 'integer', description: 'Comment number from read_comments (1 = first).' },
+            text: { type: 'string', description: 'The reply.' },
+            resolve: P_BOOL('true = also mark the comment thread as resolved.')
+          },
+          required: ['comment', 'text']
+        }
+      },
+      run: function (a) {
+        return Word.run(function (ctx) {
+          if (!has(a.text)) throw new Error('"text" is required.');
+          var n = Math.round(num(a.comment, 'comment')), list = ctx.document.body.getComments();
+          list.load('items');
+          return ctx.sync().then(function () {
+            if (n < 1 || n > list.items.length) throw new Error('Comment ' + n + ' does not exist; the document has ' + list.items.length + ' comment(s).');
+            list.items[n - 1].reply(String(a.text));
+            if (has(a.resolve) && bool(a.resolve)) list.items[n - 1].resolved = true;
+            return ctx.sync();
+          }).then(function () { return 'Done: replied to comment ' + n + (has(a.resolve) && bool(a.resolve) ? ' and resolved it.' : '.'); });
+        });
+      }
+    },
+
+    add_comment: {
+      requires: ['WordApi', '1.4'],
+      mutates: true,
+      label: function (a) { return has(a.match) ? t('tool.cmAddOn', a.match) : t('tool.cmAdd'); },
+      schema: {
+        description: 'Attach a review comment to a text in the Word document (to the first occurrence of "match", or to the selection).',
+        parameters: {
+          type: 'object',
+          properties: {
+            text: { type: 'string', description: 'The comment.' },
+            match: { type: 'string', description: 'The text to comment on. Omit to comment on the selected text.' }
+          },
+          required: ['text']
+        }
+      },
+      run: function (a) {
+        return Word.run(function (ctx) {
+          if (!has(a.text)) throw new Error('"text" is required.');
+          if (!has(a.match)) {
+            ctx.document.getSelection().insertComment(String(a.text));
+            return ctx.sync().then(function () { return 'Done: commented on the selection.'; });
+          }
+          var found = ctx.document.body.search(String(a.match).slice(0, 255), { matchCase: false });
+          found.load('items');
+          return ctx.sync().then(function () {
+            if (!found.items.length) return 'No occurrence of "' + a.match + '" was found. Nothing changed.';
+            found.items[0].insertComment(String(a.text));
+            return ctx.sync().then(function () { return 'Done: commented on "' + a.match + '".'; });
+          });
+        });
+      }
     }
   };
+
+  // Records an edit as a tracked change, so the user can accept or reject it on Word's Review tab.
+  // Turns tracking on for the edit only and puts the user's own setting back afterwards.
+  function wordTracked(runEdit) {
+    var before = null;
+    return Word.run(function (ctx) {
+      var doc = ctx.document;
+      doc.load('changeTrackingMode');
+      return ctx.sync().then(function () {
+        before = doc.changeTrackingMode;
+        if (before === 'TrackAll') return;
+        doc.changeTrackingMode = 'TrackAll';
+        return ctx.sync();
+      });
+    }).then(function () { return true; }, function () { return false; }).then(function (tracking) {
+      // Whatever the edit does, succeed or fail, the user's own tracking setting comes back.
+      function restore() {
+        if (!tracking || before === 'TrackAll') return Promise.resolve();
+        return Word.run(function (ctx) {
+          ctx.document.changeTrackingMode = before || 'Off';
+          return ctx.sync();
+        }).then(null, function () {});
+      }
+      return runEdit().then(function (text) {
+        var note = tracking && /^Done/.test(text) ? ' Recorded as a tracked change: the user can accept or reject it on the Review tab.' : '';
+        return restore().then(function () { return text + note; });
+      }, function (e) {
+        return restore().then(function () { throw e; });
+      });
+    });
+  }
 
   function wordSnapshot(limit) {
     return Word.run(function (ctx) {
@@ -335,6 +455,7 @@
       return ctx.sync().then(function () {
         var text = body.text || '';
         return {
+          kind: 'document',
           summary: 'Open Word document: ' + text.length + ' characters.' + (text.replace(/\s+/g, '') ? '' : ' It is empty.'),
           label: 'Beginning of the document', text: text.slice(0, limit), truncated: text.length > limit
         };
@@ -361,6 +482,21 @@
     var head = '\t' + values[0].map(function (_, c) { return colName(range.columnIndex + c); }).join('\t');
     var lines = values.map(function (row, i) { return (range.rowIndex + i + 1) + '\t' + row.join('\t'); });
     return head + '\n' + lines.join('\n');
+  }
+
+  // The cell references a formula uses, e.g. "=SUM(B2:B9)*Rates!C1" -> ["B2:B9", "Rates!C1"].
+  // Parsed from the text, so it works on every Excel version. Names and table columns are not resolved.
+  function formulaRefs(formula) {
+    var s = String(formula).replace(/"[^"]*"/g, '""'), out = [], m;
+    var re = /((?:'[^']+'|[A-Za-z_][\w.]*)!)?\$?[A-Z]{1,3}\$?[1-9]\d{0,6}(?::\$?[A-Z]{1,3}\$?[1-9]\d{0,6})?/g;
+    while ((m = re.exec(s))) {
+      var before = m.index > 0 ? s.charAt(m.index - 1) : '', after = s.charAt(re.lastIndex);
+      if (!m[1] && /[A-Za-z0-9_.]/.test(before)) continue;        // inside a longer name
+      if (after === '(' || /[A-Za-z0-9_]/.test(after)) continue;   // a function such as LOG10(
+      var ref = m[0].replace(/\$/g, '');
+      if (out.indexOf(ref) < 0) out.push(ref);
+    }
+    return out;
   }
 
   var excel = {
@@ -391,12 +527,13 @@
       mutates: true,
       label: function (a) { return t('tool.xlWrite', a.address || 'A1'); },
       schema: {
-        description: 'Write values or formulas into the Excel workbook, starting at a top-left cell. Formulas start with "=" and use English function names, e.g. "=SUM(B2:B10)".',
+        description: 'Write values or formulas into the Excel workbook, starting at a top-left cell. Formulas start with "=" and use English function names, e.g. "=SUM(B2:B10)". To change an assumption, write the new number into its input cell: cells holding formulas are protected from being overwritten by plain values.',
         parameters: {
           type: 'object',
           properties: {
             address: P_ADDR('The top-left cell where writing starts, e.g. "A1".'),
-            values: { type: 'array', items: { type: 'array', items: {} }, description: '2D array, one inner array per row, e.g. [["Item","Price"],["Pen",2.5],["Total","=SUM(B2:B2)"]].' }
+            values: { type: 'array', items: { type: 'array', items: {} }, description: '2D array, one inner array per row, e.g. [["Item","Price"],["Pen",2.5],["Total","=SUM(B2:B2)"]].' },
+            replace_formulas: P_BOOL('true = allow a plain value to replace an existing formula (default false).')
           },
           required: ['address', 'values']
         }
@@ -407,9 +544,21 @@
           var start = xlRange(ctx, a.address, 'selection').getCell(0, 0);
           var target = start.getBoundingRect(start.getCell(v.length - 1, v[0].length - 1));
           var formula = v.some(function (r) { return r.some(function (c) { return typeof c === 'string' && c.charAt(0) === '='; }); });
-          if (formula) target.formulas = v; else target.values = v;
-          target.load('address');
+          var allow = has(a.replace_formulas) && bool(a.replace_formulas);
+          target.load('address,formulas,rowIndex,columnIndex');
           return ctx.sync().then(function () {
+            // Do not let a number silently replace a formula: that breaks the model's links.
+            if (!allow) {
+              for (var i = 0; i < v.length; i++) for (var j = 0; j < v[0].length; j++) {
+                var old = target.formulas[i] ? target.formulas[i][j] : '', now = v[i][j];
+                if (typeof old === 'string' && old.charAt(0) === '=' && !(typeof now === 'string' && now.charAt(0) === '=')) {
+                  throw new Error('Cell ' + colName(target.columnIndex + j) + (target.rowIndex + i + 1) + ' holds the formula ' + old + '. Writing a plain value there would break the calculation. Change the input cells it uses instead (trace_cells shows them), or pass "replace_formulas": true if replacing it is really intended.');
+                }
+              }
+            }
+            if (formula) target.formulas = v; else target.values = v;
+            return ctx.sync();
+          }).then(function () {
             return 'Done: wrote ' + v.length + ' rows × ' + v[0].length + ' columns to ' + target.address + '.';
           });
         });
@@ -484,6 +633,126 @@
       }
     },
 
+    trace_cells: {
+      label: function (a) { return t('tool.xlTrace', has(a.address) ? a.address : t('tool.xlSelected')); },
+      schema: {
+        description: 'Explain where numbers come from: for each cell, its value, its formula, and the cells that formula uses with their values (two levels deep). Use it to explain a formula or trace the source of a number, and name the cells in your answer (e.g. B2).',
+        parameters: { type: 'object', properties: { address: P_ADDR('The cell or small range to trace. Omit for the selected cells.') } }
+      },
+      run: function (a) {
+        return Excel.run(function (ctx) {
+          var r = xlRange(ctx, a.address, 'selection');
+          r.load('address,rowCount,columnCount,rowIndex,columnIndex');
+          return ctx.sync().then(function () {
+            var rows = Math.min(r.rowCount, 8), cols = Math.min(r.columnCount, 4);
+            var part = r.getCell(0, 0).getBoundingRect(r.getCell(rows - 1, cols - 1));
+            part.load('formulas,values');
+            return ctx.sync().then(function () {
+              var sheet = String(r.address).indexOf('!') > 0 ? String(r.address).split('!')[0] : '', out = [], wanted = [], seen = {};
+              for (var i = 0; i < rows; i++) for (var j = 0; j < cols; j++) {
+                var f = part.formulas[i] ? part.formulas[i][j] : '', v = part.values[i] ? part.values[i][j] : '';
+                var name = colName(r.columnIndex + j) + (r.rowIndex + i + 1);
+                if (!has(f) && !has(v)) continue;
+                var isF = typeof f === 'string' && f.charAt(0) === '=';
+                out.push({ name: name, value: v, formula: isF ? f : '', refs: isF ? formulaRefs(f) : [] });
+              }
+              out.forEach(function (c) { c.refs.forEach(function (ref) { if (!seen[ref] && wanted.length < 12) { seen[ref] = true; wanted.push(ref); } }); });
+              var loaded = wanted.map(function (ref) {
+                var target = xlRange(ctx, ref.indexOf('!') > 0 || !sheet ? ref : sheet + '!' + ref, 'selection').getCell(0, 0);
+                target.load('formulas,values');
+                return target;
+              });
+              return ctx.sync().then(function () {
+                var info = {};
+                wanted.forEach(function (ref, k) {
+                  var f = loaded[k].formulas[0][0], v = loaded[k].values[0][0];
+                  if (ref.indexOf(':') > 0) info[ref] = ref + '   (a range; its first cell holds ' + v + ')';
+                  else info[ref] = ref + ' = ' + v + (typeof f === 'string' && f.charAt(0) === '=' ? '   (formula ' + f + ')' : '   (typed-in value)');
+                });
+                if (!out.length) return 'The cells ' + r.address + ' are empty.';
+                var lines = [];
+                out.forEach(function (c) {
+                  lines.push(c.name + ' = ' + c.value + (c.formula ? '   formula: ' + c.formula : '   (typed-in value, no formula)'));
+                  c.refs.forEach(function (ref) { lines.push('    uses ' + (info[ref] || ref)); });
+                });
+                return 'Trace of ' + r.address + ':\n' + cap(lines.join('\n'));
+              });
+            });
+          });
+        });
+      }
+    },
+
+    find_errors: {
+      label: function () { return t('tool.xlErrors'); },
+      schema: {
+        description: 'Find the cells of the active sheet that show an error (#DIV/0!, #REF!, #VALUE!, #NAME?, #N/A ...) and return each with its formula, so it can be corrected with write_range.',
+        parameters: { type: 'object', properties: {} }
+      },
+      run: function () {
+        return Excel.run(function (ctx) {
+          var r = ctx.workbook.worksheets.getActiveWorksheet().getUsedRange();
+          r.load('address,rowCount,columnCount,rowIndex,columnIndex');
+          return ctx.sync().then(function () {
+            var rows = Math.min(r.rowCount, 500), cols = Math.min(r.columnCount, 40);
+            var part = r.getCell(0, 0).getBoundingRect(r.getCell(rows - 1, cols - 1));
+            part.load('formulas,values');
+            return ctx.sync().then(function () {
+              var found = [];
+              for (var i = 0; i < rows && found.length < 40; i++) for (var j = 0; j < cols; j++) {
+                var v = part.values[i] ? part.values[i][j] : '';
+                if (typeof v === 'string' && /^#(DIV\/0!|REF!|VALUE!|NAME\?|N\/A|NUM!|NULL!|SPILL!|CALC!)/.test(v)) {
+                  found.push(colName(r.columnIndex + j) + (r.rowIndex + i + 1) + ' shows ' + v + '   formula: ' + (part.formulas[i] ? part.formulas[i][j] : ''));
+                }
+              }
+              return found.length ? found.length + ' cell(s) with errors:\n' + found.join('\n') : 'No cells with errors were found in ' + r.address + '.';
+            });
+          });
+        });
+      }
+    },
+
+    create_pivot_table: {
+      requires: ['ExcelApi', '1.8'],
+      mutates: true,
+      label: function (a) { return t('tool.xlPivot', has(a.source) ? a.source : t('tool.xlUsed')); },
+      schema: {
+        description: 'Create a PivotTable on a new sheet that summarises a data range (which must have a header row). Field names are the header texts.',
+        parameters: {
+          type: 'object',
+          properties: {
+            source: P_ADDR('The data range including its header row. Omit for all used cells.'),
+            rows: { type: 'array', items: { type: 'string' }, description: 'Header names to group by as rows, e.g. ["Region"].' },
+            values: { type: 'array', items: { type: 'string' }, description: 'Header names to sum, e.g. ["Sales"].' },
+            columns: { type: 'array', items: { type: 'string' }, description: 'Optional header names to group by as columns.' }
+          },
+          required: ['rows', 'values']
+        }
+      },
+      run: function (a) {
+        return Excel.run(function (ctx) {
+          function names(v, what) {
+            if (typeof v === 'string') v = [v];
+            if (!isArray(v)) v = [];
+            v = v.filter(function (x) { return has(x); }).map(String);
+            if (!v.length && what) throw new Error('"' + what + '" needs at least one header name.');
+            return v;
+          }
+          var rowsF = names(a.rows, 'rows'), valuesF = names(a.values, 'values'), colsF = names(a.columns);
+          var src = xlRange(ctx, a.source, 'used');
+          var sheet = ctx.workbook.worksheets.add();
+          var pivot = sheet.pivotTables.add('MidadPivot' + String(new Date().getTime()).slice(-6), src, sheet.getRange('A3'));
+          rowsF.forEach(function (f) { pivot.rowHierarchies.add(pivot.hierarchies.getItem(f)); });
+          colsF.forEach(function (f) { pivot.columnHierarchies.add(pivot.hierarchies.getItem(f)); });
+          valuesF.forEach(function (f) { pivot.dataHierarchies.add(pivot.hierarchies.getItem(f)); });
+          sheet.activate();
+          sheet.load('name');
+          return ctx.sync().then(function () {
+            return 'Done: created a PivotTable on the new sheet "' + sheet.name + '" (rows: ' + rowsF.join(', ') + '; values: ' + valuesF.join(', ') + (colsF.length ? '; columns: ' + colsF.join(', ') : '') + ').';
+          });
+        });
+      }
+    },
     add_chart: {
       mutates: true,
       label: function (a) { return t('tool.xlChart', a.type || 'column'); },
@@ -529,6 +798,7 @@
           var top = used.rowIndex + 1, lastCol = used.columnIndex + used.columnCount - 1;
           var firstRow = colName(used.columnIndex) + top + ':' + colName(lastCol) + top;
           return {
+            kind: 'workbook', rows: used.rowIndex + used.rowCount, cols: used.columnIndex + used.columnCount,
             summary: 'Open Excel workbook. Active sheet: "' + sheet.name + '". Used range: ' + (empty ? 'none (the sheet is empty)' : used.address + ' (' + used.rowCount + ' rows × ' + used.columnCount + ' columns). Its first row (usually the headers) is ' + firstRow + '. The first empty column is ' + colName(lastCol + 1)) + '. Selected cells: ' + sel.address + '.',
             label: 'Top of the used range (tab-separated; first row = column letters, first column = row numbers)',
             text: empty ? '' : text.slice(0, limit),
@@ -567,6 +837,56 @@
         }, function () { /* picture, line, group… */ });
       });
     }).then(function () { return out; });
+  }
+
+  var PPT_SHAPES = { rectangle: 'Rectangle', roundedrectangle: 'RoundRectangle', ellipse: 'Ellipse', circle: 'Ellipse', triangle: 'Triangle',
+    diamond: 'Diamond', rightarrow: 'RightArrow', leftarrow: 'LeftArrow', uparrow: 'UpArrow', downarrow: 'DownArrow', arrow: 'RightArrow', star: 'Star5' };
+
+  // The layouts of the presentation's own template: [{ id, name, masterId }]. Empty on Office builds without them.
+  function pptLayouts(ctx) {
+    if (!supports('PowerPointApi', '1.3')) return Promise.resolve([]);
+    var masters = ctx.presentation.slideMasters;
+    masters.load('items/id');
+    return ctx.sync().then(function () {
+      if (!masters.items.length) return [];
+      var master = masters.items[0], layouts = master.layouts;
+      layouts.load('items/id,items/name');
+      return ctx.sync().then(function () {
+        return layouts.items.map(function (l) { return { id: l.id, name: String(l.name || ''), masterId: master.id }; });
+      });
+    }).then(function (list) { return list; }, function () { return []; });
+  }
+  // Adds one slide with a template layout and fills its placeholders, so the template's fonts and colours
+  // apply. Text boxes are only a fallback for layouts without placeholders. Resolves to the slide number.
+  function pptAddSlide(ctx, a) {
+    var last;
+    return (has(a.layout) ? pptLayouts(ctx) : Promise.resolve([])).then(function (layouts) {
+      var want = has(a.layout) ? norm(a.layout) : '', pick = null;
+      layouts.forEach(function (l) { if (!pick && want && norm(l.name) === want) pick = l; });
+      layouts.forEach(function (l) { if (!pick && want && norm(l.name).indexOf(want) >= 0) pick = l; });
+      if (pick) ctx.presentation.slides.add({ layoutId: pick.id, slideMasterId: pick.masterId });
+      else ctx.presentation.slides.add();
+      return ctx.sync();
+    }).then(function () { return pptSlides(ctx, 0); }).then(function (list) {
+      last = list[list.length - 1];
+      return pptTextShapes(ctx, last.slide);
+    }).then(function (sh) {
+      if (sh.length && has(a.title)) sh[0].range.text = String(a.title);
+      else if (has(a.title)) last.slide.shapes.addTextBox(String(a.title), { left: 50, top: 30, width: 620, height: 60 });
+      if (has(a.body)) {
+        if (sh.length > 1) sh[1].range.text = String(a.body);
+        else last.slide.shapes.addTextBox(String(a.body), { left: 50, top: 110, width: 620, height: 300 });
+      }
+      return ctx.sync();
+    }).then(function () { return last.no; });
+  }
+  // The slide a command should draw on: the numbered one, or the last. Resolves to { slide, no }.
+  function pptTarget(ctx, n) {
+    return pptSlides(ctx, 0).then(function (all) {
+      if (!all.length) throw new Error('The presentation has no slides.');
+      if (has(n) && Number(n)) return pptSlides(ctx, n).then(function (one) { return one[0]; });
+      return all[all.length - 1];
+    });
   }
 
   var pptBasic = {
@@ -678,29 +998,108 @@
       mutates: true,
       label: function (a) { return has(a.title) ? t('tool.pptAddSlideT', a.title) : t('tool.pptAddSlide'); },
       schema: {
-        description: 'Add a new slide at the end of the PowerPoint presentation and fill its title and body text.',
+        description: 'Add one new slide at the end of the PowerPoint presentation, using a layout of the presentation\'s own template so fonts and colours match. For several slides use create_slides.',
         parameters: {
           type: 'object',
-          properties: { title: { type: 'string', description: 'Slide title.' }, body: { type: 'string', description: 'Slide body text; use line breaks (\\n) between bullet points.' } },
+          properties: {
+            title: { type: 'string', description: 'Slide title.' },
+            body: { type: 'string', description: 'Slide body text; use line breaks (\\n) between bullet points.' },
+            layout: { type: 'string', description: 'Name of a template layout, as listed in [Context] (e.g. "Title and Content"). Omit for the default.' }
+          },
           required: ['title']
         }
       },
       run: function (a) {
         return PowerPoint.run(function (ctx) {
-          var last;
-          ctx.presentation.slides.add();
-          return ctx.sync().then(function () { return pptSlides(ctx, 0); }).then(function (list) {
-            last = list[list.length - 1];
-            return pptTextShapes(ctx, last.slide);
-          }).then(function (sh) {
-            if (sh.length && has(a.title)) sh[0].range.text = String(a.title);
-            else if (has(a.title)) last.slide.shapes.addTextBox(String(a.title), { left: 50, top: 30, width: 620, height: 60 });
-            if (has(a.body)) {
-              if (sh.length > 1) sh[1].range.text = String(a.body);
-              else last.slide.shapes.addTextBox(String(a.body), { left: 50, top: 110, width: 620, height: 300 });
-            }
+          return pptAddSlide(ctx, a).then(function (no) { return 'Done: added slide ' + no + '.'; });
+        });
+      }
+    },
+    create_slides: {
+      mutates: true,
+      label: function (a) { return t('tool.pptCreate', isArray(a.slides) ? a.slides.length : '?'); },
+      schema: {
+        description: 'Build several slides at once from an outline, at the end of the PowerPoint presentation, using the template\'s layouts. Prefer this to repeated add_slide.',
+        parameters: {
+          type: 'object',
+          properties: {
+            slides: { type: 'array', items: { type: 'object' }, description: 'One object per slide: {"title": "...", "body": "point 1\\npoint 2", "layout": "optional layout name"}.' }
+          },
+          required: ['slides']
+        }
+      },
+      run: function (a) {
+        return PowerPoint.run(function (ctx) {
+          var list = a.slides;
+          if (typeof list === 'string') { try { list = JSON.parse(list); } catch (e) { list = null; } }
+          if (!isArray(list) || !list.length) throw new Error('"slides" must be a non-empty array of {"title", "body"} objects.');
+          if (list.length > 30) throw new Error('At most 30 slides per command.');
+          var numbers = [];
+          return M.series(list, function (s) {
+            if (typeof s === 'string') s = { title: s };
+            return pptAddSlide(ctx, s || {}).then(function (no) { numbers.push(no); });
+          }).then(function () { return 'Done: added ' + numbers.length + ' slide(s): ' + numbers[0] + ' to ' + numbers[numbers.length - 1] + '.'; });
+        });
+      }
+    },
+    add_shape: {
+      mutates: true,
+      label: function (a) { return t('tool.pptShape', a.shape || 'rectangle'); },
+      schema: {
+        description: 'Draw a native PowerPoint shape on a slide, optionally with text inside and a fill colour (for simple diagrams: boxes, circles, arrows).',
+        parameters: {
+          type: 'object',
+          properties: {
+            shape: { type: 'string', 'enum': ['rectangle', 'rounded_rectangle', 'ellipse', 'triangle', 'diamond', 'right_arrow', 'left_arrow', 'up_arrow', 'down_arrow', 'star'], description: 'Shape type (default rectangle).' },
+            text: { type: 'string', description: 'Text inside the shape.' },
+            fill: P_COLOR,
+            slide: { type: 'integer', description: 'Slide number (1 = first). Default: the last slide.' },
+            left: { type: 'number', description: 'Position from the left edge in points (slide is about 960 wide). Default 100.' },
+            top: { type: 'number', description: 'Position from the top in points (slide is about 540 high). Default 150.' },
+            width: { type: 'number', description: 'Width in points. Default 200.' },
+            height: { type: 'number', description: 'Height in points. Default 100.' }
+          }
+        }
+      },
+      run: function (a) {
+        return PowerPoint.run(function (ctx) {
+          var kind = PPT_SHAPES[norm(has(a.shape) ? a.shape : 'rectangle')];
+          if (!kind) throw new Error('Unknown shape "' + a.shape + '".');
+          var fill = has(a.fill) ? color(a.fill) : null, target;
+          function n(v, d) { return has(v) ? num(v, 'position') : d; }
+          return pptTarget(ctx, a.slide).then(function (item) {
+            target = item;
+            var shape = target.slide.shapes.addGeometricShape(kind, { left: n(a.left, 100), top: n(a.top, 150), width: n(a.width, 200), height: n(a.height, 100) });
+            if (fill) shape.fill.setSolidColor(fill);
+            if (has(a.text)) shape.textFrame.textRange.text = String(a.text);
             return ctx.sync();
-          }).then(function () { return 'Done: added slide ' + last.no + '.'; });
+          }).then(function () { return 'Done: added a ' + (a.shape || 'rectangle') + ' to slide ' + target.no + '.'; });
+        });
+      }
+    },
+    add_table: {
+      requires: ['PowerPointApi', '1.8'],
+      mutates: true,
+      label: function (a) { return has(a.slide) ? t('tool.pptTableSlide', a.slide) : t('tool.pptTable'); },
+      schema: {
+        description: 'Add a native PowerPoint table to a slide (the way to show numbers on a slide: this add-in platform cannot create PowerPoint charts).',
+        parameters: {
+          type: 'object',
+          properties: {
+            rows: { type: 'array', items: { type: 'array', items: { type: 'string' } }, description: 'Cells as a 2D array, first row = headers, e.g. [["Quarter","Sales"],["Q1","120"]].' },
+            slide: { type: 'integer', description: 'Slide number (1 = first). Default: the last slide.' }
+          },
+          required: ['rows']
+        }
+      },
+      run: function (a) {
+        return PowerPoint.run(function (ctx) {
+          var values = grid(a.rows, true), target;
+          return pptTarget(ctx, a.slide).then(function (item) {
+            target = item;
+            target.slide.shapes.addTable(values.length, values[0].length, { values: values, left: 60, top: 140, width: 840 });
+            return ctx.sync();
+          }).then(function () { return 'Done: added a table of ' + values.length + ' rows × ' + values[0].length + ' columns to slide ' + target.no + '.'; });
         });
       }
     },
@@ -754,8 +1153,12 @@
     return PowerPoint.run(function (ctx) {
       return pptSlides(ctx, 0).then(function (list) {
         return pptOutline(ctx, list, limit).then(function (text) {
+          return pptLayouts(ctx).then(function (layouts) { return { text: text, layouts: layouts }; });
+        }).then(function (r) {
+          var text = r.text, names = r.layouts.map(function (l) { return l.name; }).filter(function (n) { return n; }).slice(0, 12);
           return {
-            summary: 'Open PowerPoint presentation: ' + list.length + ' slide(s).',
+            kind: 'presentation',
+            summary: 'Open PowerPoint presentation: ' + list.length + ' slide(s).' + (names.length ? ' Layouts of its template: ' + names.join(', ') + '.' : ''),
             label: 'Slide texts', text: text.slice(0, limit), truncated: text.length > limit
           };
         });
@@ -776,13 +1179,14 @@
   var cache = null;
   function registry() {
     if (cache) return cache;
-    var h = hostName(), set = {}, k;
-    if (h === 'Word' && typeof Word !== 'undefined' && supports('WordApi', '1.1')) set = word;
-    else if (h === 'Excel' && typeof Excel !== 'undefined' && supports('ExcelApi', '1.1')) set = excel;
+    var h = hostName(), all = {}, set = {}, k;
+    if (h === 'Word' && typeof Word !== 'undefined' && supports('WordApi', '1.1')) all = word;
+    else if (h === 'Excel' && typeof Excel !== 'undefined' && supports('ExcelApi', '1.1')) all = excel;
     else if (h === 'PowerPoint') {
-      for (k in pptBasic) if (pptBasic.hasOwnProperty(k)) set[k] = pptBasic[k];
-      if (typeof PowerPoint !== 'undefined' && supports('PowerPointApi', '1.4')) for (k in pptRich) if (pptRich.hasOwnProperty(k)) set[k] = pptRich[k];
+      for (k in pptBasic) if (pptBasic.hasOwnProperty(k)) all[k] = pptBasic[k];
+      if (typeof PowerPoint !== 'undefined' && supports('PowerPointApi', '1.4')) for (k in pptRich) if (pptRich.hasOwnProperty(k)) all[k] = pptRich[k];
     }
+    for (k in all) if (all.hasOwnProperty(k) && (!all[k].requires || supports(all[k].requires[0], all[k].requires[1]))) set[k] = all[k];
     cache = { host: h, tools: set };
     return cache;
   }
@@ -804,7 +1208,7 @@
       { name: 'write_range', args: { address: 'F1', values: [['Tax'], ['=E2*0.15'], ['=E3*0.15']] } }
     ],
     PowerPoint: [
-      { name: 'add_slide', args: { title: 'Summary', body: 'First point\nSecond point' } },
+      { name: 'create_slides', args: { slides: [{ title: 'Summary', body: 'First point\nSecond point' }, { title: 'Next steps', body: 'Agree on the plan' }] } },
       { name: 'replace_text', args: { find: '2024', replace: '2025' } }
     ]
   };
@@ -849,8 +1253,9 @@
     run: function (name, args) {
       var tool = registry().tools[name];
       if (!tool) return Promise.resolve({ ok: false, text: 'Error: unknown command "' + name + '". Available: ' + namesFor('edit').join(', ') });
-      var p;
-      try { p = Promise.resolve(tool.run(args && typeof args === 'object' ? args : {})); } catch (e) { p = Promise.reject(e); }
+      var p, a = args && typeof args === 'object' ? args : {};
+      function call() { try { return Promise.resolve(tool.run(a)); } catch (e) { return Promise.reject(e); } }
+      if (tool.mutates && M.tools.trackChanges && M.tools.canTrack()) p = wordTracked(call); else p = call();
       return p.then(function (text) {
         return { ok: !/Nothing changed/.test(text) || /^Done/.test(text), text: String(text) };
       }, function (e) {
@@ -860,6 +1265,19 @@
       });
     },
 
+    // Word edits are recorded as tracked changes when the user wants that and this Word can do it (Word 2021 / 365).
+    trackChanges: true,
+    canTrack: function () { return registry().host === 'Word' && typeof Word !== 'undefined' && supports('WordApi', '1.4'); },
+    // Selects a cell or range in Excel (used by the clickable cell references in answers).
+    goTo: function (address) {
+      if (registry().host !== 'Excel' || typeof Excel === 'undefined') return Promise.reject(new Error('not in Excel'));
+      return Excel.run(function (ctx) {
+        var r = xlRange(ctx, address, 'selection');
+        r.worksheet.activate();
+        r.select();
+        return ctx.sync();
+      });
+    },
     selection: function () {
       if (!registry().host) return Promise.resolve('');
       return commonGetSelection();

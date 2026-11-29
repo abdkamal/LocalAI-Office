@@ -134,3 +134,22 @@ test('pane error reports are size- and rate-limited', async () => {
   for (let i = 0; i < 40; i++) last = await json('POST', '/api/client-log', { msg: 'again' });
   assert.strictEqual(last.status, 429);
 });
+
+test('the pane\'s notebook: stored on this PC only, JSON only, limited in size, removable', async () => {
+  assert.strictEqual((await get(srv.base + '/api/store/chat-word')).body, 'null');
+  let r = await json('PUT', '/api/store/chat-word', { history: [{ role: 'user', content: 'مرحبا' }] });
+  assert.strictEqual(r.status, 204);
+  assert.deepStrictEqual(JSON.parse((await get(srv.base + '/api/store/chat-word')).body), { history: [{ role: 'user', content: 'مرحبا' }] });
+  assert.ok(fs.existsSync(require('path').join(srv.data, 'store', 'chat-word.json')));
+  assert.strictEqual((await request('PUT', '/api/store/chat-word', { body: 'x=1', headers: { 'Content-Type': 'text/plain' } })).status, 415);
+  assert.strictEqual((await request('PUT', '/api/store/chat-word', { body: '{broken', headers: { 'Content-Type': 'application/json' } })).status, 400);
+  assert.strictEqual((await json('PUT', '/api/store/big', { x: 'y'.repeat(3 * 1024 * 1024) })).status, 413);
+  for (const bad of ['/api/store/..%2f..%2fconfig', '/api/store/Config.JSON', '/api/store/a/b', '/api/store/']) {
+    const x = await json('PUT', bad, { a: 1 });
+    assert.ok([403, 404, 405].includes(x.status), bad + ' -> ' + x.status);
+  }
+  assert.strictEqual((await request('PUT', '/api/store/chat-word', { body: '{}', headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' } })).status, 403);
+  assert.strictEqual((await request('DELETE', '/api/store/chat-word')).status, 204);
+  assert.strictEqual((await get(srv.base + '/api/store/chat-word')).body, 'null');
+  assert.ok(!/مرحبا/.test(fs.readFileSync(srv.logFile, 'utf8')), 'the log still holds no content');
+});

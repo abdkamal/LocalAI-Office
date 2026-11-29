@@ -38,7 +38,9 @@
   var DEFAULTS = {
     text: 'تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال في الربع الثاني.',
     values: [['المنتج', 'السعر', 'الكمية'], ['قلم', 2.5, 10], ['دفتر', 7, 4]],
-    address: 'Sheet1!A1:C3', rowCount: 3, columnCount: 3, rowIndex: 0, columnIndex: 0, name: 'Table1'
+    formulas: [['المنتج', 'السعر', 'الكمية'], ['قلم', 2.5, '=B2*4'], ['دفتر', 7, '=SUM(B2:B3)']],
+    address: 'Sheet1!A1:C3', rowCount: 3, columnCount: 3, rowIndex: 0, columnIndex: 0, name: 'Table1', id: 'id-1',
+    changeTrackingMode: 'Off', content: 'Please check this number', authorName: 'Sara', resolved: false
   };
 
   function install(host, opts) {

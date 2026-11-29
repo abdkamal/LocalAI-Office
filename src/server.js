@@ -312,6 +312,29 @@ function touch() {
   fs.writeFile(ACTIVITY, '', () => {});
 }
 
+// A small notebook for the pane, kept in data/store on this PC: the conversation, so it is still there
+// after Office is closed, and a short look at what is open in each Office application, so that the pane
+// in PowerPoint can use numbers from the workbook open in Excel. The pane decides what goes in (the user
+// can switch both off); it never leaves this PC, and uninstalling deletes it.
+const STORE = path.join(DATA, 'store');
+const STORE_MAX = 2 * 1024 * 1024;
+function store(req, res, key) {
+  const file = path.join(STORE, key + '.json');
+  if (req.method === 'GET') {
+    return fs.readFile(file, (e, data) => send(res, 200, e ? 'null' : data, MIME['.json']));
+  }
+  if (req.method === 'DELETE') {
+    return fs.unlink(file, () => send(res, 204, ''));
+  }
+  if (req.method !== 'PUT') return send(res, 405, 'Method not allowed');
+  if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return refuse(req, res, 415, 'JSON only');
+  if (Number(req.headers['content-length'] || 0) > STORE_MAX) return refuse(req, res, 413, 'Too large');
+  readBody(req, STORE_MAX).then(buf => {
+    try { JSON.parse(buf.toString('utf8')); } catch (e) { return send(res, 400, 'Not JSON'); }
+    fs.mkdir(STORE, { recursive: true }, () => fs.writeFile(file, buf, e => send(res, e ? 500 : 204, '')));
+  }, () => refuse(req, res, 413, 'Too large'));
+}
+
 let clientLogs = 0;
 setInterval(() => { clientLogs = 0; }, 60000).unref();
 
@@ -353,6 +376,8 @@ function route(req, res) {
       send(res, 204, '');
     }, () => refuse(req, res, 413, 'Too large'));
   }
+  const st = pathOnly.match(/^\/api\/store\/([a-z0-9-]{1,40})$/);
+  if (st) return store(req, res, st[1]);
   const m = url.match(/^\/llm\/([\w-]+)(\/.*)$/);
   if (m) return proxy(req, res, m[1], m[2]);
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');

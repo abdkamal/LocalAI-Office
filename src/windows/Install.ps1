@@ -323,7 +323,9 @@ try {
         New-Item -Path 'HKCU:\Software\Classes\Midad.Starter\CLSID' -Force | Out-Null
         Set-ItemProperty -Path 'HKCU:\Software\Classes\Midad.Starter' -Name '(default)' -Value 'Midad starter'
         Set-ItemProperty -Path 'HKCU:\Software\Classes\Midad.Starter\CLSID' -Name '(default)' -Value $clsid
-        $codeBase = (New-Object Uri($paths.StarterDll)).AbsoluteUri
+        # Written the way .NET's own registration tool writes it: not percent-encoded, so a user folder
+        # with spaces or non-Latin letters stays readable to the runtime.
+        $codeBase = 'file:///' + ($paths.StarterDll -replace '\\', '/')
         foreach ($k in Get-StarterClassKeys) {
             New-Item -Path "$k\InprocServer32" -Force | Out-Null
             New-Item -Path "$k\ProgId" -Force | Out-Null

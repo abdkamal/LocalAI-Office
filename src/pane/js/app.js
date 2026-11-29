@@ -37,6 +37,10 @@
     stream: null,          // running request: { abort() }
     stopped: false,
     noEffort: {},          // "backend|model" pairs that rejected "reasoning_effort"
+    view: [],              // what the conversation shows, for restoring it next time
+    others: {},            // what other Office applications' panes have shared
+    attach: null,          // { name, text } of a file attached to the next message
+    xl: null,              // size of the Excel sheet, for linking cell references
     lastDiag: ''
   };
 
@@ -350,6 +354,184 @@
     box.appendChild(row);
   }
 
+  // ------------------------------------------------------------------ memory, other apps, attached files
+  // All three use the local service's small notebook (data/store on this PC). Nothing leaves the PC.
+  var APPS = ['word', 'excel', 'powerpoint'];
+  var APP_NAMES = { word: 'Word', excel: 'Excel', powerpoint: 'PowerPoint' };
+  function hostKey() { return (T.host() || 'none').toLowerCase(); }
+  function storeUrl(key) { return '/api/store/' + key; }
+
+  // What is shown in the conversation, kept so it can be drawn again next time: [{ c: class, t: text }]
+  function note(cls, text) {
+    S.view.push({ c: cls, t: String(text) });
+    if (S.view.length > 120) S.view.splice(0, S.view.length - 120);
+  }
+  function saveChat() {
+    if (!$('remember').checked) return;
+    var hist = P.trimHistory(S.history, 60000).map(function (m) {
+      var o = { role: m.role, content: m.content };
+      if (m.kind) o.kind = m.kind;
+      return o;
+    });
+    M.net.json('PUT', storeUrl('chat-' + hostKey()), { v: 1, at: new Date().getTime(), history: hist, view: S.view }, 10000).then(null, function () {});
+  }
+  function forgetChat() { M.net.json('DELETE', storeUrl('chat-' + hostKey()), null, 10000).then(null, function () {}); }
+  function restoreChat() {
+    if (!$('remember').checked) return Promise.resolve();
+    return M.net.json('GET', storeUrl('chat-' + hostKey()), null, 10000).then(function (d) {
+      if (!d || !d.history || !d.history.length || !d.view || S.history.length) return;
+      S.history = d.history;
+      S.view = d.view;
+      d.view.forEach(function (v) {
+        var box = addMsg(v.c, v.t);
+        if (v.c === 'ai') { M.md.render(box, v.t); linkCells(box); answerActions(box, v.t); }
+      });
+      addMsg('sep', t('chat.restored'));
+    }, function () {});
+  }
+
+  // A short look at what is open here, left for Midad's panes in the other Office applications.
+  function shareOpen(snap) {
+    if (!snap || !T.host() || !$('share').checked) return;
+    if (snap.rows) S.xl = { rows: snap.rows, cols: snap.cols };
+    var sig = snap.summary + '|' + (snap.text || '').length + '|' + (snap.text || '').slice(0, 200);
+    if (sig === S.sharedSig) return;
+    S.sharedSig = sig;
+    M.net.json('PUT', storeUrl('open-' + hostKey()), {
+      at: new Date().getTime(), summary: snap.summary, label: snap.label || '', text: String(snap.text || '').slice(0, 6000)
+    }, 10000).then(null, function () {});
+  }
+  function refreshShared() {
+    if (!T.host()) return Promise.resolve();
+    return T.snapshot(6000).then(function (snap) { shareOpen(snap); }, function () {});
+  }
+  // Offers "use what is open in Excel" etc. when another application's pane has shared something recently.
+  function loadOthers() {
+    var box = $('others'), mine = hostKey();
+    var wanted = APPS.filter(function (a) { return a !== mine; });
+    return Promise.all(wanted.map(function (a) {
+      return M.net.json('GET', storeUrl('open-' + a), null, 8000).then(function (d) { return d; }, function () { return null; });
+    })).then(function (list) {
+      var now = new Date().getTime(), keep = {};
+      Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { if (i.checked) keep[i.value] = true; });
+      box.innerHTML = '';
+      S.others = {};
+      list.forEach(function (d, k) {
+        var app = wanted[k];
+        if (!d || !d.at || now - d.at > 12 * 3600 * 1000 || !(d.text || d.summary)) return;
+        S.others[app] = d;
+        var label = el('label', 'chk'), input = document.createElement('input');
+        input.type = 'checkbox'; input.value = app; input.checked = !!keep[app];
+        label.appendChild(input);
+        label.appendChild(el('span', null, ' ' + t('other.use', APP_NAMES[app])));
+        box.appendChild(label);
+      });
+      box.hidden = !box.firstChild;
+    });
+  }
+  function othersContext() {
+    var out = [];
+    Array.prototype.forEach.call($('others').querySelectorAll('input'), function (i) {
+      var d = S.others && S.others[i.value];
+      if (!i.checked || !d) return;
+      out.push('Also open in ' + APP_NAMES[i.value] + ' on this PC (the user chose to include it): ' + d.summary +
+        (d.text ? '\n' + (d.label || 'Content') + ':\n"""\n' + String(d.text).slice(0, ctxLimits().selection) + '\n"""' : ''));
+    });
+    return out.join('\n');
+  }
+
+  // --- files attached to the next message. Text formats everywhere; .docx where the web view can unzip.
+  function setAttachment(a) {
+    S.attach = a;
+    var chip = $('attachChip');
+    chip.hidden = !a;
+    if (a) $('attachName').textContent = a.name + ' (' + Math.max(1, Math.round(a.text.length / 1000)) + 'k)';
+  }
+  function docxText(buffer) {
+    // A .docx is a zip; the text is in word/document.xml. Find it through the zip's directory and inflate it.
+    var view = new DataView(buffer), bytes = new Uint8Array(buffer), end = bytes.length - 22;
+    while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) return Promise.reject(new Error('not a zip'));
+    var count = view.getUint16(end + 10, true), p = view.getUint32(end + 16, true);
+    for (var i = 0; i < count; i++) {
+      var method = view.getUint16(p + 10, true), size = view.getUint32(p + 20, true);
+      var nameLen = view.getUint16(p + 28, true), extra = view.getUint16(p + 30, true), comment = view.getUint16(p + 32, true), local = view.getUint32(p + 42, true);
+      var name = '';
+      for (var k = 0; k < nameLen; k++) name += String.fromCharCode(bytes[p + 46 + k]);
+      if (name === 'word/document.xml') {
+        var start = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
+        var data = bytes.subarray(start, start + size);
+        var stream = new Blob([data]).stream();
+        if (method === 8) stream = stream.pipeThrough(new DecompressionStream('deflate-raw'));
+        return new Response(stream).text().then(function (xml) {
+          return xml.replace(/<\/w:p>/g, '\n').replace(/<w:tab\/>/g, '\t').replace(/<w:br\/>/g, '\n').replace(/<[^>]+>/g, '')
+            .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, '\'').replace(/&amp;/g, '&');
+        });
+      }
+      p += 46 + nameLen + extra + comment;
+    }
+    return Promise.reject(new Error('no document text'));
+  }
+  function attachFile(file) {
+    if (!file) return;
+    var name = String(file.name || 'file'), ext = (/\.([a-z0-9]+)$/i.exec(name) || ['', ''])[1].toLowerCase();
+    if (file.size > 5 * 1024 * 1024) { setStatus(t('attach.tooBig'), true); return; }
+    var textLike = /^(txt|csv|tsv|md|json|xml|html?|log|ini|ya?ml|rtf|sql|py|js|ts|css)$/.test(ext) || /^text\//.test(file.type || '');
+    var docx = ext === 'docx' && typeof DecompressionStream !== 'undefined' && typeof Response !== 'undefined';
+    if (!textLike && !docx) { setStatus(t('attach.unsupported'), true); return; }
+    var reader = new FileReader();
+    reader.onerror = function () { setStatus(t('attach.unsupported'), true); };
+    reader.onload = function () {
+      var done = function (text) {
+        text = String(text || '').replace(/\u0000/g, '');
+        if (!text.replace(/\s+/g, '')) { setStatus(t('attach.unsupported'), true); return; }
+        setAttachment({ name: name, text: text });
+        setStatus('');
+      };
+      if (docx) docxText(reader.result).then(done, function () { setStatus(t('attach.unsupported'), true); });
+      else done(reader.result);
+    };
+    if (docx) reader.readAsArrayBuffer(file); else reader.readAsText(file);
+  }
+
+  // --- Excel: cell references in an answer become buttons that select the cell.
+  var CELL = /((?:[A-Za-z0-9_]+|'[^']+')!)?\$?([A-Z]{1,3})\$?([1-9][0-9]{0,6})(:\$?[A-Z]{1,3}\$?[1-9][0-9]{0,6})?/g;
+  function colNumber(letters) { var n = 0; for (var i = 0; i < letters.length; i++) n = n * 26 + (letters.charCodeAt(i) - 64); return n; }
+  function linkCells(box) {
+    if (T.host() !== 'Excel') return;
+    var maxCol = (S.xl ? S.xl.cols : 8) + 3, maxRow = (S.xl ? S.xl.rows : 200) + 100;
+    var nodes = [], walk = function (n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) nodes.push(c);
+        else if (c.nodeType === 1 && !/^(PRE|BUTTON|A)$/.test(c.tagName) && c.className !== 'actions') walk(c);
+      }
+    };
+    walk(box);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, last = 0, m, frag = null;
+      CELL.lastIndex = 0;
+      while ((m = CELL.exec(text))) {
+        var before = m.index > 0 ? text.charAt(m.index - 1) : '', after = text.charAt(CELL.lastIndex);
+        // "Q1" the quarter, "A4" the paper: only link what can be a cell of this sheet
+        if (/[A-Za-z0-9_]/.test(before) || /[A-Za-z0-9_(]/.test(after)) continue;
+        if (!m[1] && (colNumber(m[2]) > maxCol || Number(m[3]) > maxRow)) continue;
+        if (!frag) frag = document.createDocumentFragment();
+        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        var b = el('button', 'cell', m[0]);
+        b.type = 'button';
+        b.setAttribute('title', t('cell.goto', m[0]));
+        b.onclick = (function (ref) {
+          return function () { T.goTo(ref.replace(/\$/g, '')).then(function () { setStatus(''); }, function () { setStatus(t('cell.failed', ref), true); }); };
+        })(m[0]);
+        frag.appendChild(b);
+        last = CELL.lastIndex;
+      }
+      if (!frag) return;
+      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
   // ------------------------------------------------------------------ a chat turn
   /* opts.mode: 'edit' | 'read' | 'none' (default: from the pane's checkbox); opts.shown: what to show as the user's message */
   function send(userText, opts) {
@@ -364,23 +546,27 @@
     var mark = S.history.length;                         // roll back to here if the turn produced nothing
     var shown = opts.shown || (userText.length > 600 ? userText.slice(0, 600) + '…' : userText);
     addMsg('user', shown);
+    note('user', shown);
     var box = addMsg('ai', '…');
     setBusy(true);
     S.stopped = false;
 
-    var edited = false, ranAny = false, state = { content: '' }, lastSig = '';
+    var edited = false, ranAny = false, state = { content: '' }, lastSig = '', badSteps = 0;
 
     function finish(text) {
       box.className = 'msg ai';
       M.md.render(box, text);
       var dir = M.dirOf(text); if (dir) box.setAttribute('dir', dir);
       S.history.push({ role: 'assistant', content: text });
+      linkCells(box);
       if (!edited) answerActions(box, text);             // nothing to insert after a direct edit
+      note('ai', text);
       scrollDown();
     }
     function fail(e) {
       box.className = 'msg err';
       setText(box, friendlyError(e));
+      note('err', friendlyError(e));
       if (!ranAny) S.history.length = mark;
     }
 
@@ -391,11 +577,15 @@
         function record(res) {
           line.className = 'msg tool' + (res.ok ? ' ok' : ' fail');
           setText(line, label + (res.ok ? '' : ' — ' + (res.shown || res.text).slice(0, 200)));
+          note('tool ' + (res.ok ? 'ok' : 'fail'), line.textContent);
           results.push({ name: c.name, ok: res.ok, text: res.text });
         }
         if (S.stopped) return record({ ok: false, text: 'Cancelled by the user.', shown: t('chat.cancelled') });
         var gate = Promise.resolve('apply');
-        if (T.mutates(c.name) && $('askEdit').checked) { drop(line); gate = confirmEdit(label).then(function (v) { $('log').appendChild(line); return v; }); }
+        if (T.mutates(c.name) && $('askEdit').checked) {
+          drop(line);
+          gate = confirmEdit(label + (T.trackChanges && T.canTrack() ? ' ' + t('ask.tracked') : '')).then(function (v) { $('log').appendChild(line); return v; });
+        }
         return gate.then(function (v) {
           if (v !== 'apply') return record({ ok: false, text: 'The user chose not to apply this change. Do not try it again; tell the user it was not applied.', shown: t('chat.skipped') });
           return T.run(c.name, c.args).then(function (res) {
@@ -405,7 +595,13 @@
           });
         });
       }).then(function () {
-        S.history.push({ role: 'user', kind: 'results', content: P.resultsMessage(results, errors) });
+        // Small models tend to stop after the first command and to answer in the document's language.
+        // Putting the request itself next to the results fixes both more reliably than a rule does.
+        var asked = userText.split('\n\n"""')[0].slice(0, 400);
+        S.history.push({ role: 'user', kind: 'results', content: P.resultsMessage(results, errors,
+          'The user\'s request was: "' + asked + '"\n' +
+          'If every part of that request is now done, reply with one short sentence, in the language of that request, and no command. ' +
+          'If a part is still missing, run the command for it now. Never say that something was done unless a result above confirms it.') });
         if (edited && !S.undoHintShown) { S.undoHintShown = true; setStatus(t('chat.undoHint')); }
       });
     }
@@ -427,12 +623,14 @@
           else { box.className = 'msg err'; setText(box, t('err.empty')); S.history.length = mark; }
           return;
         }
+        // Twice in a row nothing but malformed command blocks: this model cannot do it; do not burn minutes retrying.
+        if (!parsed.calls.length) { if (++badSteps >= 2) { finish(parsed.text || t('chat.badFormat')); return; } } else badSteps = 0;
         // The same commands again right after they succeeded: the model is looping, stop here.
         var sig = JSON.stringify(parsed.calls);
         if (sig === lastSig && parsed.calls.length) { finish(parsed.text || t('chat.done')); return; }
         lastSig = sig;
         S.history.push({ role: 'assistant', content: raw });
-        if (parsed.text) { box.className = 'msg ai'; M.md.render(box, parsed.text); } else drop(box);
+        if (parsed.text) { box.className = 'msg ai'; M.md.render(box, parsed.text); linkCells(box); note('ai', parsed.text); } else drop(box);
         return runCalls(parsed.calls, parsed.errors).then(function () {
           if (S.stopped) return;
           box = addMsg('ai', '…');
@@ -444,10 +642,25 @@
     // Look at the document first (selection + a short snapshot), then start.
     var useSel = $('useSel').checked;
     var prep = host && opts.mode !== 'none'
-      ? Promise.all([useSel ? T.selection() : '', T.snapshot(ctxLimits().doc)])
+      ? Promise.all([useSel ? T.selection() : '', T.snapshot(Math.max(ctxLimits().doc, 6000))])
       : Promise.resolve(['', null]);
     return prep.then(function (r) {
-      var ctx = P.contextBlock(r[1], r[0], ctxLimits());
+      var snap = r[1], limit = ctxLimits().doc;
+      shareOpen(snap);                                  // the full look goes to the other applications' panes...
+      if (snap && snap.text && snap.text.length > limit) {  // ...this request carries only what the setting allows
+        snap = M.extend({}, snap, { text: snap.text.slice(0, limit), truncated: true });
+      }
+      var ctx = P.contextBlock(snap, r[0], ctxLimits()), extra = [];
+      if (opts.mode !== 'none') {
+        var others = othersContext();
+        if (others) extra.push(others);
+        if (S.attach) {
+          extra.push('File attached by the user, "' + S.attach.name + '"' + (S.attach.text.length > ctxLimits().selection ? ' (beginning only)' : '') +
+            ':\n"""\n' + S.attach.text.slice(0, ctxLimits().selection) + '\n"""');
+          setAttachment(null);
+        }
+      }
+      if (extra.length) ctx = (ctx || '[Context - added automatically by the add-in, the user did not type this]') + '\n' + extra.join('\n');
       var msg = { role: 'user', content: userText };
       if (ctx) msg.ctx = ctx;
       S.history.push(msg);
@@ -455,6 +668,7 @@
     }).then(null, fail).then(function () {
       setBusy(false);
       S.stream = null;
+      saveChat();
     });
   }
 
@@ -471,6 +685,9 @@
   function newChat() {
     if (S.busy) stop();
     S.history = [];
+    S.view = [];
+    setAttachment(null);
+    forgetChat();
     var log = $('log'), w = $('welcome');
     while (log.lastChild && log.lastChild !== w) log.removeChild(log.lastChild);
     setStatus('');
@@ -619,6 +836,16 @@
     bindCheck('askEdit', 'askEdit', '1');
     bindCheck('useSel', 'useSel', '1');
     bindCheck('useEdit', 'useEdit', '1');
+    bindCheck('remember', 'remember', '1');
+    bindCheck('share', 'share', '1');
+    bindCheck('track', 'track', '1');
+    T.trackChanges = $('track').checked;
+    $('track').onchange = function () { M.store.set('track', this.checked ? '1' : '0'); T.trackChanges = this.checked; };
+    $('remember').onchange = function () { M.store.set('remember', this.checked ? '1' : '0'); if (this.checked) saveChat(); else forgetChat(); };
+    $('trackRow').hidden = !T.canTrack();
+    $('btnAttach').onclick = function () { $('file').click(); };
+    $('file').onchange = function () { attachFile(this.files && this.files[0]); this.value = ''; };
+    $('attachRemove').onclick = function () { setAttachment(null); };
     $('temp').value = M.store.get('temp', '0.4'); $('tempVal').textContent = $('temp').value;
     $('temp').oninput = $('temp').onchange = function () { $('tempVal').textContent = this.value; M.store.set('temp', this.value); };
     $('ctx').value = M.store.get('ctx', 'small'); if ($('ctx').selectedIndex < 0) $('ctx').value = 'small';
@@ -662,7 +889,7 @@
         return false;
       }
     };
-    if (!T.host()) { $('selRow').hidden = true; $('editRow').hidden = true; }
+    if (!T.host()) { $('selRow').hidden = true; $('editRow').hidden = true; $('shareRow').hidden = true; }
     else if (!T.names('edit').length) $('editRow').hidden = true;
 
     applyLanguage();
@@ -670,8 +897,12 @@
     refresh().then(null, function () {});
     // The local service stops itself when nobody uses it. An open pane (or chat page) is "in use":
     // say so once a minute, so it is not stopped under someone who is reading or typing.
-    setInterval(function () { M.net.json('GET', '/api/config', null, 10000).then(null, function () {}); }, 60000);
-    M.app = { send: send, refresh: refresh, runDiag: runDiag, state: S };   // for the self-check and automated tests
+    setInterval(function () {
+      M.net.json('GET', '/api/config', null, 10000).then(null, function () {});
+      if (!S.busy) { refreshShared(); loadOthers(); }
+    }, 60000);
+    restoreChat().then(function () { return refreshShared(); }).then(function () { return loadOthers(); }).then(null, function () {});
+    M.app = { send: send, refresh: refresh, runDiag: runDiag, loadOthers: loadOthers, refreshShared: refreshShared, state: S };   // for the self-check and automated tests
   }
 
   var started = false;

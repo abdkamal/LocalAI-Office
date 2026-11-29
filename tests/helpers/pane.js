@@ -16,10 +16,11 @@ async function closeBrowser() { if (browserPromise) { (await browserPromise).clo
            width, height, scale, storage: { key: value } (saved settings), selection, theme } */
 async function openPane(opts) {
   opts = opts || {};
-  const llm = await mockLlm.start({ models: opts.models, ollama: opts.ollama });
+  // opts.with: another open pane whose service and model server this one shares (two Office applications on one PC)
+  const llm = opts.with ? opts.with.llm : await mockLlm.start({ models: opts.models, ollama: opts.ollama });
   const dead = await freePort();
   const backends = { ollama: { label: 'Ollama', url: opts.noBackend ? 'http://127.0.0.1:' + dead : llm.url }, lmstudio: { label: 'LM Studio', url: 'http://127.0.0.1:' + dead } };
-  const srv = await startServer({ defaultBackend: 'ollama', backends });
+  const srv = opts.with ? opts.with.srv : await startServer({ defaultBackend: 'ollama', backends });
   const b = await browser();
   const ctx = await b.newContext({
     viewport: { width: opts.width || 350, height: opts.height || 720 }, deviceScaleFactor: opts.scale || 1,
@@ -46,7 +47,7 @@ async function openPane(opts) {
     ask: async text => { await page.fill('#prompt', text); await page.press('#prompt', 'Enter'); },
     idle: () => page.waitForFunction(() => !window.Midad.app.state.busy),
     lastRequest: () => llm.requests[llm.requests.length - 1],
-    async close() { await ctx.close(); srv.stop(); await llm.close(); }
+    async close() { await ctx.close(); if (!opts.with) { srv.stop(); await llm.close(); } }
   };
 }
 // The fenced block a model writes to run a command.

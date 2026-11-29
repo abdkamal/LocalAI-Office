@@ -24,7 +24,13 @@ on another machine, the same request goes to that machine. The pane marks such a
 
 - **Settings** (chosen model, language, your standing instructions): in Office's own web-view storage
   for `https://localhost`, under your Windows user.
-- **Conversations:** kept in memory only, and gone when you close the pane or press *New conversation*.
+- **Conversations:** saved on your PC (`%LOCALAPPDATA%\Midad\data\store`) so that the conversation is still
+  there when you reopen Office. *New conversation* (**+**) erases it; the setting *Remember the conversation*
+  turns saving off. Uninstalling deletes it.
+- **What is open, for the other Office applications:** each pane leaves a short look at its open document
+  (up to about 6,000 characters) in the same folder, so that, for example, PowerPoint's pane can use the
+  workbook open in Excel. It is put into a request only when you tick *Use what is open in …*. The setting
+  *Let Midad in the other Office applications see what is open here* turns it off.
 - **Logs** (`%LOCALAPPDATA%\Midad\data\logs`): when the service started and stopped, errors, and script
   errors from the pane. No document text, questions or answers.
 - **The self-check report:** shows versions and yes/no results, never document text. It goes nowhere

@@ -49,6 +49,7 @@ test('Word: an edit request runs commands only after the user confirms', async (
     assert.deepStrictEqual(second.messages.map(m => m.role), ['system', 'user', 'assistant', 'user']);
     assert.ok(second.messages.every(m => m.role !== 'tool'));
     assert.match(second.messages[3].content, /^\[Command results\]\n1\. format_text -> Done: formatting applied to 2 occurrence/);
+    assert.match(second.messages[3].content, /The user's request was: "Make the word sales bold and highlighted in yellow"/);
     assert.deepStrictEqual(p.errors, []);
   } finally { await p.close(); }
 });
@@ -303,7 +304,7 @@ test('self-check: every part is tested and the report holds no document text', a
     assert.match(find(/Midad local service/), /^ok/);
     assert.match(find(/Office application/), /^ok.*Word 16\.0/);
     assert.match(find(/Web view/), /^ok.*Chromium/);
-    assert.match(find(/Office features/), /^ok.*WordApi 1\.9.*5 document command/);
+    assert.match(find(/Office features/), /^ok.*WordApi 1\.9.*8 document command/);
     assert.match(find(/Reading the open document/), /^ok.*136 characters/);
     assert.match(find(/Model server: Ollama/), /^ok.*2 model/);
     assert.match(find(/Model server: LM Studio/), /^warn.*not running/);
@@ -367,5 +368,179 @@ test('Ollama gets "think": false instead of "reasoning_effort" (which leaks thin
     await p.ask('again');
     await p.idle();
     assert.strictEqual(p.lastRequest().think, undefined, 'deep thinking on: the model decides');
+  } finally { await p.close(); }
+});
+
+test('Word: edits are recorded as tracked changes, and a comment thread gets a reply saying what changed', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    p.llm.queue.push(tool('read_comments', {}));
+    p.llm.queue.push(tool('replace_text', { find: '120', replace: '125' }) + '\n' + tool('reply_comment', { comment: 1, text: 'Changed 120 to 125: the Q1 figure was revised.', resolve: true }));
+    p.llm.queue.push('I corrected the figure and replied to the comment.');
+    await p.ask('Handle the review comments');
+    await p.page.waitForSelector('.msg.ask');
+    assert.match(await p.page.textContent('.msg.ask'), /Replace “120” with “125” \(as a tracked change\)/);
+    await p.page.click('.msg.ask button.primary');
+    await p.page.waitForSelector('.msg.ask');
+    assert.match(await p.page.textContent('.msg.ask'), /Reply to comment 1/);
+    await p.page.click('.msg.ask button.primary');
+    await p.idle();
+    const ops = await p.ops();
+    const i = ops.indexOf('word.document.changeTrackingMode = "TrackAll"'), j = ops.findIndex(o => /insertText\("125", "Replace"\)/.test(o)), k = ops.indexOf('word.document.changeTrackingMode = "Off"');
+    assert.ok(i >= 0 && i < j && j < k, 'tracking is on around the edit and back off after it:\n' + ops.join('\n'));
+    assert.ok(ops.includes('word.document.body.getComments()[0].reply("Changed 120 to 125: the Q1 figure was revised.")'));
+    assert.ok(ops.includes('word.document.body.getComments()[0].resolved = true'));
+    assert.match(p.llm.requests[1].messages[3].content, /read_comments -> 2 comment\(s\):\n1\. \[open\] Sara on/);
+    assert.match(p.llm.requests[2].messages[5].content, /Recorded as a tracked change/);
+
+    // switching it off in Settings
+    await p.page.click('#btnSettings');
+    await p.page.uncheck('#track');
+    await p.page.click('[data-back]');
+    await p.clearOps();
+    p.llm.queue.push(tool('replace_text', { find: 'a', replace: 'b' }));
+    p.llm.queue.push('Done.');
+    await p.ask('replace a with b');
+    await p.page.waitForSelector('.msg.ask');
+    assert.ok(!/tracked/.test(await p.page.textContent('.msg.ask')));
+    await p.page.click('.msg.ask button.primary');
+    await p.idle();
+    assert.ok(!(await p.ops()).some(o => /changeTrackingMode/.test(o)));
+    assert.deepStrictEqual(p.errors, []);
+  } finally { await p.close(); }
+});
+
+test('Excel: cells named in an answer are clickable and select the cell; a formula is traced to its inputs', async () => {
+  const p = await openPane({ host: 'Excel' });
+  try {
+    p.llm.queue.push(tool('trace_cells', { address: 'C2' }));
+    p.llm.queue.push('The value in C2 is calculated as B2 × 4, and Sheet1!B2:B3 feeds the total. Q1 was the best quarter; see also ZZ9000.');
+    await p.ask('Where does the number in C2 come from?');
+    await p.idle();
+    assert.strictEqual(await p.page.$('.msg.ask'), null, 'reading needs no confirmation');
+    assert.match(p.llm.requests[1].messages[3].content, /trace_cells -> Trace of[\s\S]*C2 = 10   formula: =B2\*4\n    uses B2/);
+    assert.deepStrictEqual(await texts(p.page, '.msg.ai button.cell'), ['C2', 'B2', 'Sheet1!B2:B3'], 'Q1 and a far-away address are left alone');
+    await p.clearOps();
+    await p.page.click('.msg.ai button.cell');
+    await p.page.waitForFunction(() => window.__ops.some(o => /select\(\)/.test(o)));
+    const ops = await p.ops();
+    assert.ok(ops.includes('excel.workbook.worksheets.getActiveWorksheet().getRange("C2").select()'), ops.join('\n'));
+    // a plain value may not replace a formula: the model is told, nothing is written
+    await p.page.click('#btnSettings'); await p.page.uncheck('#askEdit'); await p.page.click('[data-back]');
+    await p.clearOps();
+    p.llm.queue.push(tool('write_range', { address: 'A1', values: [['a', 1, 2], ['b', 3, 99]] }));    // C2 holds a formula in the fake sheet
+    p.llm.queue.push('I did not overwrite the formula.');
+    await p.ask('Set C2 to 99');
+    await p.idle();
+    assert.ok(!(await p.ops()).some(o => /\.values = /.test(o)));
+    assert.match(p.lastRequest().messages.slice(-1)[0].content, /holds the formula[\s\S]*would break the calculation/);
+    assert.deepStrictEqual(p.errors, []);
+  } finally { await p.close(); }
+});
+
+test('the conversation is still there after the pane is closed and reopened; "New" forgets it', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    p.llm.queue.push('Sales grew in the second quarter.');
+    await p.ask('Summarize the document');
+    await p.idle();
+    await p.page.waitForFunction(() => fetch('/api/store/chat-word').then(r => r.json()).then(d => !!(d && d.history && d.history.length === 2)));
+    await p.page.reload();
+    await p.page.waitForSelector('.msg.sep');
+    assert.deepStrictEqual(await texts(p.page, '.msg.user'), ['Summarize the document']);
+    assert.deepStrictEqual(await texts(p.page, '.msg.ai p'), ['Sales grew in the second quarter.']);
+    p.llm.queue.push('It grew by 25%.');
+    await p.ask('By how much?');
+    await p.idle();
+    assert.deepStrictEqual(p.lastRequest().messages.map(m => m.role), ['system', 'user', 'assistant', 'user'], 'the earlier turn is part of the new request');
+    await p.page.click('#btnNew');
+    await p.page.waitForFunction(() => fetch('/api/store/chat-word').then(r => r.json()).then(d => d === null));
+    await p.page.reload();
+    await p.page.waitForSelector('.dot.ok');
+    assert.strictEqual((await p.page.$$('.msg')).length, 0);
+    // remembering can be switched off
+    await p.page.click('#btnSettings'); await p.page.uncheck('#remember'); await p.page.click('[data-back]');
+    p.llm.queue.push('ok');
+    await p.ask('hello');
+    await p.idle();
+    assert.strictEqual(await p.page.evaluate(() => fetch('/api/store/chat-word').then(r => r.json())), null);
+  } finally { await p.close(); }
+});
+
+test('between applications: PowerPoint builds slides from the workbook open in Excel, when the user ticks it', async () => {
+  const xl = await openPane({ host: 'Excel' });
+  let pp;
+  try {
+    await xl.page.waitForFunction(() => fetch('/api/store/open-excel').then(r => r.json()).then(d => !!(d && d.text)));
+    pp = await openPane({ host: 'PowerPoint', with: xl, storage: { askEdit: '0' } });
+    await pp.page.waitForSelector('#others input');
+    assert.deepStrictEqual(await texts(pp.page, '#others label'), [' Use what is open in Excel']);
+    // not ticked: Excel's content stays out of the request
+    pp.llm.queue.push('ok');
+    await pp.ask('hello');
+    await pp.idle();
+    assert.ok(!/Also open in Excel/.test(pp.lastRequest().messages[1].content));
+    await pp.page.check('#others input');
+    pp.llm.queue.push(tool('create_slides', { slides: [{ title: 'Products', body: 'Pen: 2.5\nNotebook: 7' }, { title: 'Next steps', body: 'Review prices' }] }));
+    pp.llm.queue.push('Two slides were built from the workbook.');
+    await pp.ask('Build two slides from the Excel numbers');
+    await pp.idle();
+    const sent = pp.lastRequest().messages.find(m => /Build two slides/.test(m.content)).content;
+    assert.match(sent, /Also open in Excel on this PC[\s\S]*Open Excel workbook[\s\S]*1\tالمنتج\tالسعر\tالكمية/);
+    const ops = await pp.ops();
+    assert.strictEqual(ops.filter(o => o === 'ppt.presentation.slides.add()').length, 2, ops.join('\n'));
+    assert.ok(ops.some(o => /textRange\.text = "Products"/.test(o)));
+    // sharing can be switched off in the application that owns the content
+    await xl.page.click('#btnSettings'); await xl.page.uncheck('#share');
+    assert.deepStrictEqual(xl.errors.concat(pp.errors), []);
+  } finally { if (pp) await pp.close(); await xl.close(); }
+});
+
+test('a file can be attached to a question: its text goes with that message only', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    await p.page.setInputFiles('#file', { name: 'prices.csv', mimeType: 'text/csv', buffer: Buffer.from('item,price\npen,2.5\nnotebook,7\n') });
+    await p.page.waitForSelector('#attachChip:not([hidden])');
+    assert.match(await p.page.textContent('#attachName'), /^prices\.csv/);
+    p.llm.queue.push('The notebook is the most expensive item.');
+    await p.ask('Which item is most expensive?');
+    await p.idle();
+    assert.match(p.lastRequest().messages[1].content, /File attached by the user, "prices\.csv":\n"""\nitem,price\npen,2\.5/);
+    assert.strictEqual(await p.page.isVisible('#attachChip'), false);
+    p.llm.queue.push('ok');
+    await p.ask('thanks');
+    await p.idle();
+    assert.ok(!/prices\.csv/.test(p.lastRequest().messages.slice(-1)[0].content));
+    await p.page.setInputFiles('#file', { name: 'scan.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7') });
+    await p.page.waitForFunction(() => /cannot be read/.test(document.getElementById('status').textContent));
+    assert.deepStrictEqual(p.errors, []);
+  } finally { await p.close(); }
+});
+
+test('PowerPoint: slides are built with the template\'s layouts; shapes and tables are native', async () => {
+  const p = await openPane({ host: 'PowerPoint', storage: { askEdit: '0' } });
+  try {
+    p.llm.queue.push(tool('add_slide', { title: 'Agenda', body: 'One\nTwo', layout: 'Table1' }) + tool('add_shape', { shape: 'right_arrow', text: 'Next', fill: '#D99A1F' }) + tool('add_table', { rows: [['Quarter', 'Sales'], ['Q1', '120']] }));
+    p.llm.queue.push('Added an agenda slide, an arrow and a table.');
+    await p.ask('Add an agenda slide with an arrow and a table of the numbers');
+    await p.idle();
+    const ops = await p.ops();
+    assert.ok(ops.includes('ppt.presentation.slides.add({"layoutId":"id-1","slideMasterId":"id-1"})'), ops.join('\n'));
+    assert.ok(ops.some(o => /addGeometricShape\("RightArrow"/.test(o)) && ops.some(o => /fill\.setSolidColor\("#D99A1F"\)/.test(o)));
+    assert.ok(ops.some(o => /addTable\(2, 2, \{"values":\[\["Quarter","Sales"\],\["Q1","120"\]\]/.test(o)));
+    assert.match(p.llm.requests[0].messages[1].content, /Layouts of its template: /);
+    assert.ok(!ops.some(o => /addTextBox/.test(o)), 'text goes into the layout\'s placeholders, not into loose text boxes');
+  } finally { await p.close(); }
+});
+
+test('a model that keeps writing broken commands is stopped after two tries, with advice', async () => {
+  const p = await openPane({ host: 'Word' });
+  try {
+    for (let i = 0; i < 6; i++) p.llm.queue.push('```tool\n{"name": "format_text", "args": {"bold": tru\n```');
+    await p.ask('make it bold');
+    await p.idle();
+    assert.strictEqual(p.llm.requests.length, 2);
+    assert.match((await texts(p.page, '.msg.ai')).pop(), /did not produce a usable command/);
+    assert.match(p.llm.requests[1].messages[3].content, /Error: A tool block did not contain valid JSON/, 'the model was told what was wrong before the second try');
   } finally { await p.close(); }
 });

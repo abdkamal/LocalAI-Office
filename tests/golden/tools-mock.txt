@@ -1,5 +1,5 @@
 
-===== Word : commands = read_document, format_text, replace_text, insert_text, insert_table   read-only = read_document
+===== Word : commands = read_document, format_text, replace_text, insert_text, insert_table, read_comments, reply_comment, add_comment   read-only = read_document, read_comments
 
 [ok] read_document {}
    label: قراءة المستند
@@ -122,13 +122,46 @@
    label: إدراج جدول
    -> Error: rows/values must be a non-empty 2D array.
 
+[ok] read_comments {}
+   label: قراءة التعليقات
+   -> 2 comment(s):
+      1. [open] Sara on "تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال في الربع الثاني.": Please check this number
+      2. [open] Sara on "تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع ال
+   op: word.document.body.getComments()
+   op: word.document.body.getComments()[0].getRange()
+   op: word.document.body.getComments()[1].getRange()
+
+[ok] reply_comment {"comment":1,"text":"Changed 120 to 125: the Q1 figure was revised.","resolve":true}
+   label: الرد على التعليق 1
+   -> Done: replied to comment 1 and resolved it.
+   op: word.document.body.getComments()
+   op: word.document.body.getComments()[0].reply("Changed 120 to 125: the Q1 figure was revised.")
+   op: word.document.body.getComments()[0].resolved = true
+
+[--] reply_comment {"comment":7,"text":"x"}
+   label: الرد على التعليق 7
+   -> Error: Comment 7 does not exist; the document has 2 comment(s).
+   op: word.document.body.getComments()
+
+[ok] add_comment {"match":"الرياض","text":"هل المقصود الفرع الرئيسي؟"}
+   label: إضافة تعليق على «الرياض»
+   -> Done: commented on "الرياض".
+   op: word.document.body.search("الرياض", {"matchCase":false})
+   op: word.document.body.search("الرياض", {"matchCase":false})[0].insertComment("هل المقصود الفرع الرئيسي؟")
+
+[ok] add_comment {"text":"Selection note"}
+   label: إضافة تعليق على التحديد
+   -> Done: commented on the selection.
+   op: word.document.getSelection()
+   op: word.document.getSelection().insertComment("Selection note")
+
 [--] nope {}
    label: nope
-   -> Error: unknown command "nope". Available: read_document, format_text, replace_text, insert_text, insert_table
+   -> Error: unknown command "nope". Available: read_document, format_text, replace_text, insert_text, insert_table, read_comments, reply_comment, add_comment
 
-[snapshot] {"summary":"Open Word document: 136 characters.","label":"Beginning of the document","text":"تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال ","truncated":true}
+[snapshot] {"kind":"document","summary":"Open Word document: 136 characters.","label":"Beginning of the document","text":"تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال ","truncated":true}
 
-===== Excel : commands = read_range, write_range, format_range, create_table, add_chart   read-only = read_range
+===== Excel : commands = read_range, write_range, format_range, create_table, trace_cells, find_errors, create_pivot_table, add_chart   read-only = read_range, trace_cells, find_errors
 
 [ok] read_range {}
    label: قراءة الخلايا (المستخدمة)
@@ -199,6 +232,111 @@
    -> Error: No formatting property was given (fill, color, bold, number_format, …).
    op: excel.workbook.getSelectedRange()
 
+[--] write_range {"address":"A1","values":[["a",1,2],["b",3,4],["c",5,6]]}
+   label: كتابة في الخلايا بدءًا من A1
+   -> Error: Cell C2 holds the formula =B2*4. Writing a plain value there would break the calculation. Change the input cells it uses instead (trace_cells shows them), or pass "replace_formulas": true if replacing it is really intended.
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1")
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0).getCell(2, 2)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0).getBoundingRect(<obj>)
+
+[ok] write_range {"address":"A1","values":[["a",1,2],["b",3,4],["c",5,6]],"replace_formulas":true}
+   label: كتابة في الخلايا بدءًا من A1
+   -> Done: wrote 3 rows × 3 columns to Sheet1!A1:C3.
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1")
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0).getCell(2, 2)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0).getBoundingRect(<obj>)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1").getCell(0, 0).getBoundingRect(<obj>).values = [["a",1,2],["b",3,4],["c",5,6]]
+
+[ok] trace_cells {"address":"C2:C3"}
+   label: تتبّع مصدر الخلايا C2:C3
+   -> Trace of Sheet1!A1:C3:
+      A1 = المنتج   (typed-in value, no formula)
+      B1 = السعر   (typed-in value, no formula)
+      C1 = الكمية   (typed-in value, no formula)
+      A2 = قلم   (typed-in value, no formula)
+      B2 = 2.5   (typed-in value, no formula)
+      C2 = 10   formula: =B2*4
+          uses B2 = المنتج   (typed-in
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("C2:C3")
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("C2:C3").getCell(0, 0)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("C2:C3").getCell(2, 2)
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("C2:C3").getCell(0, 0).getBoundingRect(<obj>)
+   op: excel.workbook.worksheets.getItem("Sheet1")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2").getCell(0, 0)
+   op: excel.workbook.worksheets.getItem("Sheet1")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2:B3")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2:B3").getCell(0, 0)
+
+[ok] trace_cells {}
+   label: تتبّع مصدر الخلايا (المحددة)
+   -> Trace of Sheet1!A1:C3:
+      A1 = المنتج   (typed-in value, no formula)
+      B1 = السعر   (typed-in value, no formula)
+      C1 = الكمية   (typed-in value, no formula)
+      A2 = قلم   (typed-in value, no formula)
+      B2 = 2.5   (typed-in value, no formula)
+      C2 = 10   formula: =B2*4
+          uses B2 = المنتج   (typed-in
+   op: excel.workbook.getSelectedRange()
+   op: excel.workbook.getSelectedRange().getCell(0, 0)
+   op: excel.workbook.getSelectedRange().getCell(2, 2)
+   op: excel.workbook.getSelectedRange().getCell(0, 0).getBoundingRect(<obj>)
+   op: excel.workbook.worksheets.getItem("Sheet1")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2").getCell(0, 0)
+   op: excel.workbook.worksheets.getItem("Sheet1")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2:B3")
+   op: excel.workbook.worksheets.getItem("Sheet1").getRange("B2:B3").getCell(0, 0)
+
+[ok] find_errors {}
+   label: البحث عن خلايا فيها أخطاء
+   -> No cells with errors were found in Sheet1!A1:C3.
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange()
+   op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange().getCell(0, 0)
+   op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange().getCell(2, 2)
+   op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange().getCell(0, 0).getBoundingRect(<obj>)
+
+[ok] create_pivot_table {"rows":["المنتج"],"values":["الكمية"]}
+   label: إنشاء جدول محوري من (المستخدمة)
+   -> Done: created a PivotTable on the new sheet "Table1" (rows: المنتج; values: الكمية).
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange()
+   op: excel.workbook.worksheets.add()
+   op: excel.workbook.worksheets.add().getRange("A3")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>)
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).hierarchies.getItem("المنتج")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).rowHierarchies.add(<obj>)
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).hierarchies.getItem("الكمية")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).dataHierarchies.add(<obj>)
+   op: excel.workbook.worksheets.add().activate()
+
+[ok] create_pivot_table {"source":"A1:C3","rows":"المنتج","values":["السعر"],"columns":["الكمية"]}
+   label: إنشاء جدول محوري من A1:C3
+   -> Done: created a PivotTable on the new sheet "Table1" (rows: المنتج; values: السعر; columns: الكمية).
+   op: excel.workbook.worksheets.getActiveWorksheet()
+   op: excel.workbook.worksheets.getActiveWorksheet().getRange("A1:C3")
+   op: excel.workbook.worksheets.add()
+   op: excel.workbook.worksheets.add().getRange("A3")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>)
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).hierarchies.getItem("المنتج")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).rowHierarchies.add(<obj>)
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).hierarchies.getItem("الكمية")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).columnHierarchies.add(<obj>)
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).hierarchies.getItem("السعر")
+   op: excel.workbook.worksheets.add().pivotTables.add("MidadPivot#", <obj>, <obj>).dataHierarchies.add(<obj>)
+   op: excel.workbook.worksheets.add().activate()
+
+[--] create_pivot_table {"rows":[],"values":["x"]}
+   label: إنشاء جدول محوري من (المستخدمة)
+   -> Error: "rows" needs at least one header name.
+
 [ok] create_table {"address":"used"}
    label: تحويل used إلى جدول
    -> Done: created table "Table1" on Sheet1!A1:C3.
@@ -218,7 +356,7 @@
    label: إضافة مخطط (radar)
    -> Error: Unknown chart type "radar".
 
-[snapshot] {"summary":"Open Excel workbook. Active sheet: \"Table1\". Used range: Sheet1!A1:C3 (3 rows × 3 columns). Its first row (usually the headers) is A1:C1. The first empty column is D. Selected cells: Sheet1!A1:C3.","label":"Top of the used range (tab-separated; first row = column letters, first column = row numbers)","text":"\tA\tB\tC\n1\tالمنتج\tالسعر\tالكمية\n2\tقلم\t2.5\t10\n3\tدفتر\t7\t4","truncated":false}
+[snapshot] {"kind":"workbook","rows":3,"cols":3,"summary":"Open Excel workbook. Active sheet: \"Table1\". Used range: Sheet1!A1:C3 (3 rows × 3 columns). Its first row (usually the headers) is A1:C1. The first empty column is D. Selected cells: Sheet1!A1:C3.","label":"Top of the used range (tab-separated; first row = column letters, first column = row numbers)","text":"\tA\tB\tC\n1\tالمنتج\tالسعر\tالكمية\n2\tقلم\t2.5\t10\n3\tدفتر\t7\t4","truncated":false}
    op: excel.workbook.worksheets.getActiveWorksheet()
    op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange()
    op: excel.workbook.getSelectedRange()
@@ -226,7 +364,7 @@
    op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange().getCell(2, 2)
    op: excel.workbook.worksheets.getActiveWorksheet().getUsedRange().getCell(0, 0).getBoundingRect(<obj>)
 
-===== PowerPoint : commands = read_selection, insert_text, read_presentation, format_text, replace_text, add_slide, add_text_box   read-only = read_selection, read_presentation
+===== PowerPoint : commands = read_selection, insert_text, read_presentation, format_text, replace_text, add_slide, create_slides, add_shape, add_table, add_text_box   read-only = read_selection, read_presentation
 
 [ok] read_selection {}
    label: قراءة النص المحدد
@@ -289,6 +427,41 @@
    op: ppt.presentation.slides[1].shapes[0].textFrame.textRange.text = "الخلاصة"
    op: ppt.presentation.slides[1].shapes[1].textFrame.textRange.text = "نقطة 1\nنقطة 2"
 
+[ok] add_slide {"title":"With layout","layout":"table1"}
+   label: إضافة شريحة «With layout»
+   -> Done: added slide 2.
+   op: ppt.presentation.slides.add({"layoutId":"id-1","slideMasterId":"id-1"})
+   op: ppt.presentation.slides[1].shapes[0].textFrame.textRange.text = "With layout"
+
+[ok] create_slides {"slides":[{"title":"One","body":"a\nb"},{"title":"Two"}]}
+   label: إنشاء 2 شريحة بتخطيطات القالب
+   -> Done: added 2 slide(s): 2 to 2.
+   op: ppt.presentation.slides.add()
+   op: ppt.presentation.slides[1].shapes[0].textFrame.textRange.text = "One"
+   op: ppt.presentation.slides[1].shapes[1].textFrame.textRange.text = "a\nb"
+   op: ppt.presentation.slides.add()
+   op: ppt.presentation.slides[1].shapes[0].textFrame.textRange.text = "Two"
+
+[--] create_slides {"slides":[]}
+   label: إنشاء 0 شريحة بتخطيطات القالب
+   -> Error: "slides" must be a non-empty array of {"title", "body"} objects.
+
+[ok] add_shape {"shape":"right_arrow","text":"Next","fill":"gold","slide":1}
+   label: إضافة شكل (right_arrow)
+   -> Done: added a right_arrow to slide 1.
+   op: ppt.presentation.slides[0].shapes.addGeometricShape("RightArrow", {"left":100,"top":150,"width":200,"height":100})
+   op: ppt.presentation.slides[0].shapes.addGeometricShape("RightArrow", {"left":100,"top":150,"wid).fill.setSolidColor("#FFD700")
+   op: ppt.presentation.slides[0].shapes.addGeometricShape("RightArrow", {"left":100,"top":150,"wid).textFrame.textRange.text = "Next"
+
+[--] add_shape {"shape":"blob"}
+   label: إضافة شكل (blob)
+   -> Error: Unknown shape "blob".
+
+[ok] add_table {"rows":[["Quarter","Sales"],["Q1","120"]]}
+   label: إضافة جدول في آخر شريحة
+   -> Done: added a table of 2 rows × 2 columns to slide 2.
+   op: ppt.presentation.slides[1].shapes.addTable(2, 2, {"values":[["Quarter","Sales"],["Q1","120"]],"left":60,"top":140,"width":840})
+
 [ok] add_text_box {"text":"ملاحظة"}
    label: إضافة مربع نص
    -> Done: added a text box to slide 2.
@@ -299,7 +472,19 @@
    -> Done: added a text box to slide 1.
    op: ppt.presentation.slides[0].shapes.addTextBox("ملاحظة", {"left":50,"top":120,"width":620,"height":120})
 
-[snapshot] {"summary":"Open PowerPoint presentation: 2 slide(s).","label":"Slide texts","text":"Slide 1:\n  - تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و","truncated":true}
+[snapshot] {"kind":"presentation","summary":"Open PowerPoint presentation: 2 slide(s). Layouts of its template: Table1, Table1.","label":"Slide texts","text":"Slide 1:\n  - تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و","truncated":true}
+
+===== Word, tracked changes on (can track: true)
+[ok] replace_text -> Done: replaced 2 occurrence(s). Recorded as a tracked change: the user can accept or reject it on the Review tab.
+   op: word.document.changeTrackingMode = "TrackAll"
+   op: word.document.body.search("محمد", {"matchCase":false,"matchWholeWord":false})
+   op: word.document.body.search("محمد", {"matchCase":false,"matchWholeWo)[1].insertText("أحمد", "Replace")
+   op: word.document.body.search("محمد", {"matchCase":false,"matchWholeWo)[0].insertText("أحمد", "Replace")
+   op: word.document.changeTrackingMode = "Off"
+[ok] read_document -> Document text (136 characters): ⏎ تقرير المبيعات السنوي. قام محمد بزيارة الفرع الرئيسي في الرياض. بلغت المبيعات 120 ألف ريال في الربع الأول و150 ألف ريال في الربع الثاني.
+[--] format_text -> Error: No formatting property was given (color, bold, size, align, …).
+   op: word.document.changeTrackingMode = "TrackAll"
+   op: word.document.changeTrackingMode = "Off"
 
 ===== PowerPoint without PowerPointApi: read_selection, insert_text
 [snapshot] {"summary":"Open PowerPoint presentation. This Office version only lets the add-in see the selected text.","text":""}

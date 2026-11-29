@@ -16,7 +16,8 @@ The prototype "LocalAI-Office" was rebuilt into a releasable product: **Midad** 
 | Must **not** start at Windows sign-in / start-up; only with Office or on demand | Done: `src/native` (Office starter add-in + `Midad.exe`); auto-stops after Office closes. |
 | Publisher name: Phenix (فينكس) | Done: installer, file properties, Apps & features, manifests, About, licence. |
 | Random certificate password per install | Done (`Install.ps1`). |
-| No model name hard-wired in messages | Done; `qwen3:4b` appears only as the suggested download. |
+| Not tied to one model: any model on the PC | Done: every model of every running model server is listed; `gemma3:4b` appears only as a suggested download for someone who has none. |
+| Feature list (tracked changes, comment replies, cell references, formula-safe edits, error fixing, PivotTables, charts, file upload, template-respecting slides, shapes, cross-application context, conversation memory) | Done in code and covered by automated tests; **none of it run in real Office yet**. Details, required Office versions and the one impossible item (PowerPoint charts) are in `docs/features.md`. |
 
 ## Deliverables
 
@@ -32,11 +33,11 @@ The prototype "LocalAI-Office" was rebuilt into a releasable product: **Midad** 
 
 ## Verified, and how
 
-- `npm test`: 33 unit tests — protocol parser (14 sloppy-output shapes), Markdown safety, text
+- `npm test`: 36 unit tests — protocol parser (14 sloppy-output shapes), Markdown safety, text
   completeness in both languages, every document command against a recording fake Office compared with
   `tests/golden/tools-mock.txt` (identical to the pre-rewrite behaviour plus the additions), service
   security checks, ES5 lint.
-- `npm run test:e2e`: 18 browser tests of the real pane with the real service (headless Chromium, fake
+- `npm run test:e2e`: 25 browser tests of the real pane with the real service (headless Chromium, fake
   Office, scripted model).
 - CI on GitHub Actions, Windows Server 2025 runner: `Midad-Setup.exe /S` installs in about 10 s; HTTPS
   answers with a certificate Windows trusts; the certificate is non-CA, serverAuth, localhost only;
@@ -52,6 +53,14 @@ Two bugs were found only by running real software, both fixed and now covered by
 2. The service cut a request off when a model took more than 15 s to load.
 
 ## NOT verified — do this before announcing
+
+0. **The newest commands call Office interfaces that were written from documentation and exercised only
+   against the recording stand-in**: `document.changeTrackingMode`, `body.getComments()` / `comment.reply()` /
+   `range.insertComment()` (WordApi 1.4); `pivotTables.add` + hierarchies (ExcelApi 1.8), `range.select()`;
+   `presentation.slideMasters[0].layouts`, `slides.add({ layoutId, slideMasterId })`, `shapes.addGeometricShape`,
+   `shapes.addTable` (PowerPointApi 1.3 / 1.4 / 1.8). A wrong property name would show up as an error line
+   in the pane, not as a crash. Try each once in real Office: a tracked edit, a comment reply, a pivot table,
+   `create_slides` with a layout name, a shape, a table, a click on a cell reference.
 
 1. **Nothing was run inside real Word / Excel / PowerPoint in this round.** No Office was available.
    On a real PC: run Setup, open each application, click Midad, run the self-check, try one edit in each.

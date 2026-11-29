@@ -37,7 +37,7 @@
     var out = [];
     out.push('You are Midad, a writing and data assistant that runs locally on the user\'s PC' + (host ? ', inside Microsoft ' + host : '') + '.');
     out.push('Always reply in the language the user writes in, unless asked otherwise. Be concise.');
-    out.push('When asked to rewrite, correct, translate or shorten a text, output only the resulting text, with no introduction and no explanation.');
+    out.push('When asked to rewrite, correct, translate or shorten a text that the user pasted or quoted, output only the resulting text, with no introduction and no explanation.');
     if (host) {
       out.push('Each user message may end with a [Context] section added automatically by the add-in: it shows the open ' + doc + ' (its beginning, and the user\'s selection if any). Use it to answer questions about the ' + doc + '. Never tell the user that you cannot see the ' + doc + '.');
     }
@@ -50,6 +50,7 @@
       out.push('Rules:');
       if (opts.canEdit) out.push('- When the user asks for a change in the ' + doc + ' (formatting, replacing, inserting, a table...), run the commands straight away. Never describe manual steps and never ask the user to do it.');
       else out.push('- You cannot change the ' + doc + ' in this conversation. If the user asks for a change, give them the text to insert, or tell them to enable "Let Midad edit" in the pane.');
+      if (opts.canEdit) out.push('- A request to replace, fix, format or insert something in the ' + doc + ' is carried out with commands. Do not print the changed text instead.');
       out.push('- One block per command. You may write several blocks in one reply. The JSON must be valid: double quotes, no comments.');
       out.push('- Give only the arguments the user\'s request needs. Leave every other argument out.');
       out.push('- After your command blocks, stop writing. The results come back in the next message; then run more commands, or finish with one short sentence saying what was done.');
@@ -189,13 +190,14 @@
       var l = lang.toLowerCase();
       var strict = l === 'tool' || l === 'tools' || l === 'tool_call' || l === 'tool_code' || l === 'command';
       if (strict || l === 'json' || l === '' || l === 'javascript' || l === 'js') {
-        if (take(body, strict)) return '';
+        if (take(body, strict) || strict) return '';      // a broken command block is reported, never shown as an answer
       }
       return all;
     });
     // 2) <tool_call>{...}</tool_call> and similar tags some chat templates produce
     text = text.replace(/<(tool_call|tool|function_call|command)>([\s\S]*?)(<\/\1>|$)/g, function (all, tag, body) {
-      return take(body, true) ? '' : all;
+      take(body, true);
+      return '';
     });
     // 3) bare JSON objects in the running text that are clearly a call to a known command
     var vals = jsonValues(text), cut = [];

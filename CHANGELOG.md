@@ -21,6 +21,12 @@ First public release, under the name **Midad** (previously the private prototype
   LM Studio, llama.cpp and Jan.
 - Answers are shown with formatting and can be inserted into Word with that formatting.
 - Excel quick actions (explain, insights, suggest a formula); `read_document` can page through long documents.
+- **Word:** edits recorded as tracked changes; reading, replying to and adding review comments.
+- **Excel:** `trace_cells` (where a number comes from), clickable cell references in answers, formulas
+  protected from being overwritten by plain values, `find_errors`, PivotTables.
+- **PowerPoint:** slides built with the template's layouts (`create_slides`), native shapes and tables.
+- **Between applications:** a pane can use what is open in another Office application.
+- **Memory:** the conversation is kept between sessions, on the PC only. Files can be attached.
 
 ### Security
 - Certificate password is random per installation; the certificate is end-entity, localhost-only.

@@ -94,6 +94,15 @@ button.send.stop{background:#b3261e}
 html[dir=rtl] .chk{margin:0 0 0 12px}
 .chk input{margin:0 5px 0 0;accent-color:#26318f}
 html[dir=rtl] .chk input{margin:0 0 0 5px}
+button.icon.small{width:24px;height:22px;margin:0 6px 0 0}
+html[dir=rtl] button.icon.small{margin:0 0 0 6px}
+.others{margin-top:3px}
+.attach{display:inline-block;margin-top:5px;padding:2px 4px 2px 9px;border:1px solid #b9bfee;border-radius:12px;background:#f4f5fd;font-size:12px;color:#26318f}
+html[dir=rtl] .attach{padding:2px 9px 2px 4px}
+button.x{border:0;background:none;color:#4a4e63;font-size:15px;line-height:1;padding:0 4px}
+button.cell{display:inline;padding:0 4px;margin:0 1px;border:1px solid #b9bfee;border-radius:4px;background:#f4f5fd;color:#26318f;font-family:Consolas,"Courier New",monospace;font-size:12.5px;direction:ltr}
+button.cell:hover{background:#26318f;border-color:#26318f;color:#fff}
+.msg.sep{padding:2px 0;margin:8px 0;border-top:1px dashed #d8d5cb;border-radius:0;background:none;text-align:center;font-size:11.5px;color:#8a8d9c}
 .status{min-height:0;margin-top:4px;font-size:12px;color:#666a7d}
 .status:empty{display:none}
 .status.err{color:#b3261e}
@@ -158,5 +167,7 @@ html[data-theme=dark] button.chip,html[data-theme=dark] button.example,html[data
 html[data-theme=dark] button.chip:hover,html[data-theme=dark] button.example:hover,html[data-theme=dark] button.mini:hover{background:#343a78;border-color:#5560c9;color:#fff}
 html[data-theme=dark] button.primary,html[data-theme=dark] button.send{background:#4756d6;border-color:#4756d6;color:#fff}
 html[data-theme=dark] button.send.stop{background:#c4443c}
+html[data-theme=dark] .attach,html[data-theme=dark] button.cell{background:#262a4d;border-color:#3a4079;color:#c9cfff}
+html[data-theme=dark] .msg.sep{border-color:#4a4c5e;color:#8f93a8}
 html[data-theme=dark] .note,html[data-theme=dark] .welcome p.easy{background:#45360f;color:#f6dfa6}
 html[data-theme=dark] p.note{background:#262a4d;color:#c9cfff}

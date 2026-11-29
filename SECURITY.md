@@ -34,9 +34,12 @@ Nothing is added to Windows start-up. Uninstalling removes all of it, including 
 - Forwards only two things to the model server: listing models and chat completions. It cannot be used
   to pull, delete or run anything else on Ollama or LM Studio.
 - Sends the pane a Content-Security-Policy that lets it talk to this service and nothing else.
-- **Never writes request or response bodies to disk.** The log holds start-up, errors, and script
-  errors reported by the pane (message and line number only). A test fails if document text or an
-  answer ever appears in the log.
+- **Logs hold no content.** The log holds start-up, errors, and script errors reported by the pane
+  (message and line number only). A test fails if document text or an answer ever appears in the log.
+- **One deliberate store:** `data\store` keeps what the pane asks it to keep: the conversation (so it
+  survives closing Office) and a short look at what is open in each Office application (so the panes can
+  share context). Both are settings the user can switch off, are readable only through the same
+  origin-checked local interface, are limited in size, and are deleted on uninstall.
 - Stops by itself a few minutes after the last Office application is closed.
 
 ## The localhost certificate
