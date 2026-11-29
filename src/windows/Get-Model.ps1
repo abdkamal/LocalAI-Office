@@ -70,7 +70,7 @@ function Get-OllamaModels {
 function Select-Model([double]$RamGb) {
     if ($RamGb -ge 24) { return @{ Name = 'gemma3:12b'; Size = '8.1 GB' } }
     if ($RamGb -ge 7)  { return @{ Name = 'gemma3:4b';  Size = '3.3 GB' } }
-    return @{ Name = 'gemma3:1b'; Size = '0.8 GB' }
+    return @{ Name = 'llama3.2:3b'; Size = '2.0 GB' }      # the smallest model that still edited reliably
 }
 
 $ok = $false

@@ -97,7 +97,9 @@ in the document undoes anything it did.
 - **The installer is not code-signed yet**, hence the SmartScreen warning. Every release lists SHA-256
   checksums, and you can build the installer yourself from this repository.
 - **Testing.** Unit tests, browser tests of the pane, and a real install, upgrade and uninstall on
-  Windows run on every change. Testing inside real Office has so far been done on a few PCs only. The
+  Windows run on every change. **This release has not yet been run inside real Office**
+  (the earlier prototype was, on one PC), and the newest features (tracked changes, comments, PivotTables,
+  template layouts) were written from Microsoft's documentation and checked against a stand-in. The
   pane is written to also load in the Internet Explorer engine that volume-licensed Office 2016/2019
   uses, but that combination is the least tested. *Settings → Run a self-check* tells you how your PC does.
 - **Windows only** for now.

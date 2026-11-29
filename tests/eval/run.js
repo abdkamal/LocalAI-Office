@@ -25,6 +25,8 @@ function arg(name, dflt) { const i = process.argv.indexOf('--' + name); return i
     await page.addInitScript(([m, think, sel]) => {
       localStorage.setItem('midad_model_eval', m); localStorage.setItem('midad_askEdit', '0');
       localStorage.setItem('midad_think', think ? '1' : '0'); localStorage.setItem('midad_temp', '0.2');
+      // every scenario starts from nothing: no remembered conversation, nothing shared between applications
+      localStorage.setItem('midad_remember', '0'); localStorage.setItem('midad_share', '0');
       window.__selection = sel;
     }, [model, !!arg('think', false), sc.selection || '']);
     await page.goto(srv.base + '/taskpane.html?host=' + sc.host);

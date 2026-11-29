@@ -6,11 +6,14 @@ follow a request and how fast they answer on your PC.
 
 ## Short answer
 
-| Your PC | Model | Download | In Ollama |
+| Your PC | A model that did well here | Download | In Ollama |
 |---|---|---|---|
-| 8–16 GB RAM, no graphics card | **gemma3:4b** | 3.3 GB | `ollama pull gemma3:4b` |
-| 24 GB+ RAM, or a graphics card with 8 GB+ | gemma3:12b (larger, not measured here) | 8.1 GB | `ollama pull gemma3:12b` |
-| Under 8 GB RAM | gemma3:1b (chat and rewriting; unreliable for edits) | 0.8 GB | `ollama pull gemma3:1b` |
+| 8 GB RAM or more, no graphics card | **gemma3:4b** | 3.3 GB | `ollama pull gemma3:4b` |
+| Less than 8 GB RAM | llama3.2:3b | 2.0 GB | `ollama pull llama3.2:3b` |
+| 24 GB+ RAM, or a graphics card with 8 GB+ | a larger model, e.g. gemma3:12b (not measured here) | 8.1 GB | `ollama pull gemma3:12b` |
+
+These are suggestions, not requirements: **Midad lists and works with every model you have**, from any
+running model server. Each model has its own licence from its publisher; check it for your kind of use.
 
 *Start menu → Midad - Get an AI model* makes this choice for you from the PC's memory.
 
@@ -27,10 +30,39 @@ command would have changed. A scenario passes only if the right change was made 
 Machine: 4 CPU cores, 15 GB RAM, **no GPU**. Times are per request on that machine and will be several
 times shorter with a graphics card.
 
-<!-- RESULTS -->
+| Scenario | `gemma3:4b` | `qwen2.5:3b` | `llama3.2:3b` | `gemma3:1b` |
+|---|:-:|:-:|:-:|:-:|
+| wd-summary — لخّص المستند في جملة واحدة | ✓ | ✓ | ✓ | ✓ |
+| wd-summary-en — What is this document about? One sentence. | ✓ | ✓ | ✓ | ✓ |
+| wd-bold-highlight-center — اجعل كلمة المبيعات عريضة ومظللة بالأصفر، ثم وسّط كل الفقرات | ✓ | ✓ | ✓ | ✗ |
+| wd-red-all — اجعل لون الخط أحمر لكافة النصوص في المستند | ✓ | ✓ | ✓ | ✗ |
+| wd-replace — Replace every "محمد" with "أحمد" | ✓ | ✗ | ✗ | ✗ |
+| wd-table — Insert a table with 3 columns (Name, Age, City) and two example rows | ✗ | ✓ | ✓ | ✗ |
+| wd-plain-question — What is the capital of France? | ✓ | ✓ | ✓ | ✓ |
+| wd-selection-format — اجعل النص المحدد مائلًا وبحجم 16 | ✓ | ✓ | ✗ | ✗ |
+| xl-header — لوّن صف العناوين بالأصفر واجعله عريضًا | ✓ | ✗ | ✓ | ✗ |
+| xl-total — Add a column D named Total with the formula price × quantity for each  | ✓ | ✗ | ✗ | ✗ |
+| xl-explain — What does this sheet contain? | ✗ | ✓ | ✓ | ✓ |
+| xl-chart — Add a pie chart of the data in A1:B3 | ✓ | ✓ | ✓ | ✗ |
+| pp-add-slide — أضف شريحة ختامية بعنوان «شكرًا لكم» وفيها نقطتان عن أهمية المتابعة | ✓ | ✓ | ✗ | ✗ |
+| pp-summary — Summarize this presentation in one sentence | ✗ | ✓ | ✓ | ✓ |
+| pp-color — Make all the text dark blue | ✓ | ✓ | ✗ | ✗ |
+| wd-comment-reply — Reply to the first review comment: say the number was checked and is c | ✗ | ✓ | ✓ | ✗ |
+| wd-tracked — غيّر كلمة «الرياض» إلى «جدة» | ✓ | ✗ | ✗ | ✗ |
+| xl-trace — من أين يأتي الرقم في الخلية C2؟ | ✓ | ✗ | ✗ | ✗ |
+| xl-pivot — Create a pivot table that sums الكمية by المنتج | ✓ | ✓ | ✓ | ✗ |
+| pp-deck — Create three slides about the benefits of teamwork | ✓ | ✓ | ✓ | ✗ |
+| **Passed** | **16 / 20** | **15 / 20** | **13 / 20** | **5 / 20** |
+| Median time per request | 12 s | 7.7 s | 18.1 s | 3.8 s |
+
+`wd-` scenarios run in Word, `xl-` in Excel, `pp-` in PowerPoint. Edits were applied without the
+confirmation step, so every wrong proposal counts as a failure. `gemma3:4b`'s answer to *xl-explain* was
+correct; the check did not recognise its wording and has since been widened, but the result is left as
+it was measured.
 
 Read it this way:
 
+- Very small models are for chat only: `gemma3:1b` answered questions but got almost no edit right.
 - These are small models (1–4 billion parameters) on purpose: they are what an ordinary office PC can
   run. They handle questions, summaries and single edits well and are weaker on requests with several
   parts and on working out cell ranges.

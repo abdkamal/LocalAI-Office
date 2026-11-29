@@ -45,7 +45,10 @@ The prototype "LocalAI-Office" was rebuilt into a releasable product: **Midad** 
   service when idle; the Office starter loads through COM in 64- and 32-bit processes and starts the
   service; upgrade keeps the certificate; uninstall leaves nothing. **See the CI run for the commit you are
   on before relying on this list** — the last items were still being stabilised when this was written.
-- Real models through the real pane (Ollama 0.40.19, CPU only, fake Office): results in `docs/models.md`.
+- Real models through the real pane (Ollama 0.40.19, CPU only, fake Office), 20 scenarios, one run each:
+  gemma3:4b 16/20 (a model with no tool-calling support), qwen2.5:3b 15/20, llama3.2:3b 13/20,
+  gemma3:1b 5/20. Both failures listed in the previous handoff ("summarise the document", "bold and
+  highlight a word, then centre") now pass on three of the four. Table in `docs/models.md`.
 
 Two bugs were found only by running real software, both fixed and now covered by tests:
 1. Ollama puts a model's thinking into the answer when sent `reasoning_effort: "none"`; Ollama now gets
@@ -80,6 +83,14 @@ Two bugs were found only by running real software, both fixed and now covered by
 8. **PowerPoint commands** against real slides; **Excel** `getUsedRange` on an empty sheet.
 9. **Defender ASR / AppLocker** environments (see `docs/enterprise.md`).
 10. Arabic texts in the installer and pane were written by the assistant: have a native speaker skim them.
+
+## The bundled Office library is ageing
+
+`build/deps.json` pins `@microsoft/office-js` 1.1.110 (April 2025), the last classic release on npm;
+Microsoft no longer updates that package. Checked against its files: tracked changes, comments,
+PivotTables, slide layouts and shapes are in it; PowerPoint tables (`shapes.addTable`) are not, so
+`add_table` only works with `"officeJs": "cdn"`. Newer Office features will need either the CDN
+setting (which needs internet when the pane opens) or a build step that mirrors Microsoft's CDN files.
 
 ## Decisions only the owner can make
 

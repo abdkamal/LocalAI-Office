@@ -17,6 +17,7 @@ Ready-to-use copy for announcing Midad. English comes first, then Arabic. Items 
 
 - Text in square brackets, such as `[your name]`, is a placeholder. Replace it.
 - Keep the limits in the copy. They are part of the message, and readers will find them anyway.
+- The copy says that nothing has yet been run inside real Office, which is true as this kit is written. After you test on real PCs (section 12), replace that sentence with what you verified, and nothing more.
 - Do not add testimonials, user numbers, benchmarks, awards, press quotes, comparisons with named competitors, or promises about future features. None of these exist for Midad.
 - The voice is plain and calm: no hype words, no exclamation marks, no emoji. See [the brand guide](../brand.md).
 
@@ -24,6 +25,7 @@ Ready-to-use copy for announcing Midad. English comes first, then Arabic. Items 
 
 - ما بين معقوفين، مثل `[اسمك]`، موضع يُملأ قبل النشر.
 - تبقى الحدود في النص. هي جزء من الرسالة، والقارئ سيكتشفها على أي حال.
+- تقول النصوص إن شيئًا لم يُشغَّل بعد داخل Office الحقيقي، وهذا صحيح حتى كتابة هذه العُدّة. بعد الاختبار على أجهزة حقيقية (القسم 12) يُستبدل بتلك الجملة ما تحقّقتَ منه فعلًا، دون زيادة.
 - لا تُضاف شهادات مستخدمين ولا أعداد مستخدمين ولا قياسات أداء ولا جوائز ولا اقتباسات صحفية ولا مقارنات بمنافسين مسمَّين ولا وعود بمزايا مقبلة. لا شيء من ذلك موجود لدى «مداد».
 - الصوت بسيط هادئ: لا تهويل، ولا علامات تعجب، ولا رموز تعبيرية. راجع [دليل الهوية](../brand.md).
 
@@ -53,22 +55,23 @@ Ready-to-use copy for announcing Midad. English comes first, then Arabic. Items 
 
 **Positioning statement**
 
-> For people who work on documents they cannot send to a cloud service, Midad is a free, open-source add-in that puts an AI assistant inside Word, Excel and PowerPoint on Windows. The model runs on the user's own PC, so documents and conversations stay there. Midad answers questions about the open document, rewrites and translates, and edits the document on request, asking first.
+> For people who work on documents they cannot send to a cloud service, Midad is a free, open-source add-in that works inside Word, Excel and PowerPoint on Windows with any AI model on the user's own PC, so documents and conversations stay there. In Word its edits arrive as tracked changes to accept or reject; in Excel it explains formulas and traces numbers back to their cells; in PowerPoint it builds slides in the presentation's own template.
 
 **Audiences and the one message for each**
 
 | Audience | The one message that matters |
 | --- | --- |
-| People who handle confidential documents: legal, finance, government, healthcare, HR | Your documents and conversations never leave your PC. No account, no cloud, no telemetry. |
+| People who handle confidential documents: legal, finance, government, healthcare, HR | Your documents and conversations never leave your PC. No account, no cloud, no telemetry. In Word, every edit is a tracked change you accept or reject. |
 | Journalists and researchers | Drafts and source material stay on your machine, and the code is open for anyone to inspect. |
 | Offices with no internet, or restricted internet | Internet is needed once, to download the model. After that, Midad works offline. |
 | Arabic-first users | The interface is in Arabic with full right-to-left support, and it follows the language of Office. |
-| Local-AI enthusiasts | It uses the model server you already run (Ollama, LM Studio, llama.cpp, Jan, or any OpenAI-compatible API), and editing does not depend on tool calling. |
+| Local-AI enthusiasts | It works with any model on your PC, through the model server you already run (Ollama, LM Studio, llama.cpp, Jan, or any OpenAI-compatible server), and editing does not depend on tool calling. |
 
 Two cautions when writing for these audiences:
 
 - Do not claim compliance with any law, standard or certification. Midad makes no such claim.
 - "Never leaves your PC" describes the normal setup. If a user points Midad at a model server on another machine, text goes to that machine, and the pane says so.
+- Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. Say so wherever you mention them. Do not name a recommended model: Midad works with any model, and quality varies with its size.
 
 <div dir="rtl" lang="ar">
 
@@ -76,22 +79,23 @@ Two cautions when writing for these audiences:
 
 **عبارة التموضع**
 
-> لمن يعمل على مستندات لا يصحّ إرسالها إلى خدمة سحابية: «مداد» إضافة مجانية مفتوحة المصدر تضع مساعدًا ذكيًّا داخل Word وExcel وPowerPoint على Windows. النموذج يعمل على جهاز المستخدم نفسه، فتبقى المستندات والمحادثات عليه. يجيب «مداد» عن الأسئلة حول المستند المفتوح، ويعيد الصياغة ويترجم، ويعدّل المستند عند الطلب بعد أن يستأذن.
+> لمن يعمل على مستندات لا يصحّ إرسالها إلى خدمة سحابية: «مداد» إضافة مجانية مفتوحة المصدر تعمل داخل Word وExcel وPowerPoint على Windows مع أي نموذج ذكاء اصطناعي على جهاز المستخدم نفسه، فتبقى المستندات والمحادثات عليه. في Word تصل تعديلاته تغييراتٍ متعقَّبة تُقبَل أو تُرفَض، وفي Excel يشرح المعادلات ويتتبّع كل رقم إلى خلاياه، وفي PowerPoint يبني الشرائح بقالب العرض نفسه.
 
 **الجمهور والرسالة الأهم لكل فئة**
 
 | الفئة | الرسالة الأهم |
 | --- | --- |
-| من يتعاملون مع مستندات سرّية: القانون، المالية، الجهات الحكومية، الرعاية الصحية، الموارد البشرية | مستنداتك ومحادثاتك لا تغادر جهازك. لا حساب ولا سحابة ولا جمع لبيانات الاستخدام. |
+| من يتعاملون مع مستندات سرّية: القانون، المالية، الجهات الحكومية، الرعاية الصحية، الموارد البشرية | مستنداتك ومحادثاتك لا تغادر جهازك. لا حساب ولا سحابة ولا جمع لبيانات الاستخدام. وفي Word يصل كل تعديل تغييرًا متعقَّبًا تقبله أو ترفضه. |
 | الصحفيون والباحثون | المسوّدات ومواد المصادر تبقى على جهازك، والشيفرة منشورة لمن أراد أن يفحصها. |
 | المكاتب التي لا إنترنت فيها أو التي تقيّد الاتصال | تحتاج إلى الإنترنت مرة واحدة لتنزيل النموذج، وبعدها يعمل «مداد» دون اتصال. |
 | من يعملون بالعربية أولًا | الواجهة عربية مع دعم كامل للكتابة من اليمين إلى اليسار، وتتبع لغة Office. |
-| هواة الذكاء الاصطناعي المحلي | يعمل مع خادم النماذج الذي تشغّله أصلًا (Ollama أو LM Studio أو llama.cpp أو Jan أو أي واجهة متوافقة مع OpenAI)، والتعديل لا يشترط دعم النموذج لاستدعاء الأدوات. |
+| هواة الذكاء الاصطناعي المحلي | يعمل مع أي نموذج على جهازك، عبر خادم النماذج الذي تشغّله أصلًا (Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع OpenAI)، والتعديل لا يشترط دعم النموذج لاستدعاء الأدوات. |
 
 تنبيهان عند الكتابة لهذه الفئات:
 
 - لا ندّعي التوافق مع أي قانون أو معيار أو شهادة اعتماد. «مداد» لا يدّعي شيئًا من ذلك.
 - عبارة «لا تغادر جهازك» تصف الإعداد المعتاد. فإذا وجّه المستخدم «مداد» إلى خادم نماذج على جهاز آخر، ذهب النص إلى ذلك الجهاز، واللوحة تنبّه إلى ذلك.
+- التغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024، ويُذكر ذلك حيثما ذُكرت. ولا نرشّح نموذجًا بعينه: «مداد» يعمل مع أي نموذج، والجودة تتفاوت بحسب حجمه.
 
 </div>
 
@@ -109,10 +113,10 @@ Two cautions when writing for these audiences:
 6. Local AI for Word, Excel and PowerPoint. No account, no cloud.
 7. The model runs where the document lives.
 8. An assistant that still works with the network unplugged.
-9. Open-source AI for your documents, on your own machine.
+9. Tracked changes in Word, traced numbers in Excel, your own template in PowerPoint.
 10. Ink that stays on your page.
 
-Why number 1: it says what the product is, where it works and where it runs, and it needs no explanation. Numbers 2 and 10 lean on the meaning of the name and work best next to the logo, after the reader already knows what Midad is.
+Why number 1: it says what the product is, where it works and where it runs, and it needs no explanation.
 
 <div dir="rtl" lang="ar">
 
@@ -126,10 +130,10 @@ Why number 1: it says what the product is, where it works and where it runs, and
 6. ذكاء اصطناعي محلي لـ Word وExcel وPowerPoint، بلا حساب ولا سحابة.
 7. النموذج يعمل حيث يقيم المستند.
 8. مساعد يواصل العمل والشبكة مفصولة.
-9. مفتوح المصدر، ويعمل على جهازك أنت.
+9. تغييرات متعقَّبة في Word، وأرقام معروفة المصدر في Excel، وقالبك أنت في PowerPoint.
 10. حبرٌ يبقى على ورقتك.
 
-لماذا الأول: يقول ما المنتج وأين يعمل وعلى أي جهاز، ولا يحتاج إلى شرح. أما الثاني والعاشر فيستندان إلى معنى الاسم، ويصلحان بجانب الشعار بعد أن يعرف القارئ ما «مداد».
+لماذا الأول: يقول ما المنتج وأين يعمل وعلى أي جهاز، ولا يحتاج إلى شرح.
 
 </div>
 
@@ -186,7 +190,7 @@ Private AI inside Word, Excel and PowerPoint, on your PC
 **Description** (260 characters or fewer)
 
 ```text
-Midad is a free, open-source add-in for Word, Excel and PowerPoint on Windows. It answers questions about your document, rewrites, translates and edits it on request, asking first. The model runs on your own PC, so nothing leaves it. No account, no cloud.
+Free, open-source add-in for Word, Excel and PowerPoint on Windows. It makes Word edits as tracked changes, explains Excel formulas with clickable cells and builds slides in your template. Any model, on your PC. Some features need Microsoft 365 or Office 2024.
 ```
 
 **First comment from the maker** (EN only)
@@ -194,19 +198,25 @@ Midad is a free, open-source add-in for Word, Excel and PowerPoint on Windows. I
 ```text
 Hello Product Hunt. I'm [your name] from Phenix, and I made Midad.
 
-Midad is for documents you would not paste into a cloud chatbot: contracts, financial sheets, HR files, unpublished drafts. It adds a pane to Word, Excel and PowerPoint where you can ask about the open document, rewrite or translate a selection, or ask for a change in plain words, for example: make the word "sales" bold and highlight it in yellow.
+Midad is for documents you would not paste into a cloud chatbot: contracts, financial models, HR files, unpublished drafts. It works inside Word, Excel and PowerPoint, with any model that runs on your own PC through Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server. There is no account, no subscription and no telemetry.
 
-The model runs on your own PC through Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server. There is no account, no subscription and no telemetry. Once a model is downloaded, it works offline.
+What it does in each application:
+
+- Word: its edits arrive as tracked changes that you accept or reject, and it replies in comment threads with what it changed and why.
+- Excel: it explains formulas and traces where a number comes from, with cell references you can click. It changes assumptions without breaking formulas, finds errors, and builds PivotTables and charts.
+- PowerPoint: it builds slides from a description with the template's own layouts, fonts and colours, and adds native shapes and tables.
+- Between them: with Midad open in Excel and in PowerPoint, it builds slides from the open workbook. It remembers the conversation after Office is closed, on your PC only, and you can attach text, CSV and Word files.
 
 Things you should know before you install:
 
 - Windows only for now. No Mac, no Office on the web.
-- It is not in Microsoft AppSource, because the store does not accept add-ins served from the user's own PC. You download the installer from GitHub.
-- The installer is not code-signed yet, so Windows SmartScreen shows a warning on first run (More info > Run anyway).
-- Small local models make mistakes. That is why Midad shows each edit and waits for Apply or Skip, and why Ctrl+Z undoes it.
-- It has automated tests, but testing inside real Office has so far been limited to a few PCs.
+- Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. On Word 2016, 2019 and 2021, edits are applied directly and Ctrl+Z undoes them.
+- PowerPoint charts are not possible. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can create them. Midad puts the numbers on the slide as a native table instead.
+- Quality varies with the size of the model. Midad shows each change and waits for Apply or Skip.
+- Every command is covered by automated tests against a stand-in for Office, but none has yet been run inside real Office.
+- It is not in Microsoft AppSource, and the installer is not code-signed yet, so Windows SmartScreen warns on first run (More info > Run anyway).
 
-If something does not work on your PC, the self-check screen tests every part and produces a report with no document text in it. Please attach that report to a GitHub issue.
+If something fails on your PC, please attach the self-check report to a GitHub issue. It has no document text in it.
 
 Midad is free and MIT-licensed. I would like to hear which Office version you tried it on and which model you used.
 
@@ -227,7 +237,7 @@ Product Hunt موقع لغته الإنجليزية، فيُنشر فيه الن
 
 **الوصف** (260 حرفًا أو أقل)
 
-> «مداد» إضافة مجانية مفتوحة المصدر لـ Word وExcel وPowerPoint على Windows. يجيب عن أسئلتك حول مستندك، ويعيد الصياغة ويترجم، ويعدّل المستند بطلب منك بعد أن يستأذنك. النموذج يعمل على جهازك أنت، فلا يغادره شيء. لا حساب ولا سحابة.
+> «مداد» إضافة مجانية مفتوحة المصدر لـ Word وExcel وPowerPoint على Windows. تعديلاته في Word تغييرات متعقَّبة، ويشرح معادلات Excel بمراجع خلايا تُنقر، ويبني الشرائح بتخطيطات قالبك. يعمل مع أي نموذج على جهازك. بعض المزايا يتطلب Microsoft 365 أو Office 2024.
 
 </div>
 
@@ -251,33 +261,33 @@ I made Midad, a task-pane add-in for Word, Excel and PowerPoint on Windows that 
 The limits first:
 
 - Windows only. No Mac, no Office on the web.
-- Not in AppSource. The store does not accept add-ins served from the user's own PC, so it is a download.
-- The installer is not code-signed yet, so SmartScreen warns on first run.
-- Small local models make mistakes. Edits are confirmed one by one by default for that reason, and quality depends on the model you choose.
-- There are unit tests, browser tests and a real install/upgrade/uninstall on Windows in CI, but testing inside real Office has so far been limited to a few PCs.
+- Every command is covered by automated tests that check the exact Office calls against a recording stand-in for Office. Nothing has yet been run inside real Office.
+- Tracked changes, comments and template-based slides need Microsoft 365 or Office 2024; native PowerPoint tables need a recent Microsoft 365; PivotTables need Excel 2019 or later. On older versions those commands are not offered.
+- No PowerPoint charts. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can create them. Midad uses a native table there, and can make the chart in Excel.
+- Not in AppSource (the store does not accept add-ins served from the user's own PC), and the installer is not code-signed yet, so SmartScreen warns on first run.
+- Quality varies with the size of the model. A small model handles one clear instruction at a time.
 
 How it works:
 
-- Office only loads add-ins over HTTPS. The installer sets up a small HTTPS service on localhost and creates a certificate on that PC. The certificate is valid for the name localhost only and cannot vouch for any website. Windows asks once to confirm it; uninstalling removes it.
-- The service does not start with Windows. It starts when Word, Excel or PowerPoint opens and stops by itself a few minutes after Office is closed.
-- The UI is an Office.js task pane served by that service. It talks to a model server on your PC: Ollama, LM Studio, llama.cpp, Jan, or anything with an OpenAI-compatible API.
-- Edits do not use the model's built-in tool calling. Commands use a plain-text protocol: the model writes a command as text in its reply, and the pane carries it out through Office.js. This is what lets models without tool calling edit documents.
-- A short snapshot of the open document, sheet or slides is attached automatically, so questions about the document work straight away.
-- By default each change is shown first ("Midad wants to: ... Apply / Skip"). Ctrl+Z undoes edits.
+- Office only loads add-ins over HTTPS. The installer sets up a small HTTPS service that listens on 127.0.0.1 only, with a certificate created on that PC and valid for the name localhost only. The service does not start with Windows: it starts when Office opens and stops a few minutes after Office is closed.
+- The UI is an Office.js task pane served by that service. The service forwards requests to a model server on your PC: Ollama, LM Studio, llama.cpp, Jan, or anything with an OpenAI-compatible API.
+- No tool calling is needed. Commands use a plain-text protocol: the model asks in plain text, and the pane does the work through Office.js.
+- Each change is shown first (Apply / Skip) by default.
 
-What it can do today:
+What it does:
 
-- Word: format text (colour, highlight, bold, italic, underline, size, font, alignment, heading styles) for the whole document, the selection or every occurrence of a word; find and replace; insert text; insert tables.
-- Excel: read and write cells and formulas, format cells, create tables, add charts.
-- PowerPoint: read slides, add slides and text boxes, format and replace text.
-- Quick actions on the selection: summarize, rewrite, proofread, shorten, expand, translate, key points. In Excel: explain, insights, suggest a formula.
-- Arabic and English interface with full right-to-left support.
+- Word: every edit is recorded as a tracked change that you accept or reject on the Review tab. It reads review comments and replies in the thread with what changed and why. Also formatting, find and replace, inserting text and tables.
+- Excel: it explains a formula and traces where a number comes from; cell addresses in the answer are buttons that select the cell. It will not put a plain value over a formula, and changes the input cell instead. It finds error cells and creates tables, PivotTables and charts.
+- PowerPoint: it builds slides from an outline with the layouts of the presentation's own template, so fonts, colours and positions come from the template. Native shapes and tables.
+- Between applications: each pane leaves a short description of its open document with the local service, so PowerPoint's pane can build slides from the workbook open in Excel. It is used only when you tick a box.
+- The conversation is saved on your PC and is there when you reopen Office; a setting turns that off. You can attach text, CSV, Markdown, JSON and .docx files.
+- Arabic and English interface, right-to-left.
 
-Privacy: no account, no telemetry, no cloud. If you point it at a model server on another machine, text goes to that machine, and the pane says so.
+Privacy: no account, no telemetry, no update check, no cloud. If you configure a model server on another machine, text goes to that machine, and the pane marks it.
 
-Install: one file of about 25 MB, no administrator rights, installs for the current user. Requirements are Windows 10 or 11 and Office 2016 or later. 8 GB of RAM is a comfortable minimum for a model of about 2.5 GB.
+Install: one file of about 25 MB, no administrator rights. Windows 10 or 11, Office 2016 or later.
 
-There is a self-check screen that tests each part on the PC (service, Office version, web engine, document access, model servers, and whether the chosen model can edit) and produces a report with no document text in it. If Midad fails on your Office build, that report in a GitHub issue would help me most.
+The self-check screen lists exactly which interfaces and commands your Office offers and whether the chosen model can edit, in a report with no document text in it. If something fails on your Office build, that report in a GitHub issue would help me most.
 
 Not affiliated with Microsoft.
 ```
@@ -301,26 +311,27 @@ I made an open-source add-in that brings your local model into Word, Excel and P
 ```text
 Disclosure: I am the author. It is free and MIT-licensed, and there is nothing to buy.
 
-Midad is a task pane for Word, Excel and PowerPoint on Windows. It talks to the model server you already run: Ollama, LM Studio, llama.cpp, Jan, or anything with an OpenAI-compatible API.
+Midad is a task pane for Word, Excel and PowerPoint on Windows. It works with any model on your PC: every model of every running model server is listed (Ollama, LM Studio, llama.cpp, Jan, or any OpenAI-compatible server).
 
 Things this sub may care about:
 
-- No tool calling required. Document commands use a plain-text protocol: the model writes the command as text in its reply and the pane carries it out through Office.js. So a model does not need built-in tool calling to edit a document.
-- A short snapshot of the open document, sheet or slides is attached automatically, so questions about the document work without extra steps.
+- No tool calling required. The model asks in plain text, and Midad does the work through Office's own programming interface.
+- Quality varies with the size of the model. A small model handles one clear instruction at a time; a larger one handles requests with several parts. Each change is shown first (Apply / Skip), so a wrong proposal costs one click.
 - "Deep thinking" for thinking models is off by default for speed. One switch turns it on.
-- By default each edit is shown first (Apply / Skip), because small models make mistakes. One click turns confirmation off. Ctrl+Z undoes edits.
-- A self-check screen tests the whole chain on that PC, including whether the chosen model can edit, and gives a report with no document text in it.
-- No account, no telemetry, no cloud. If you point it at a server on another machine, text goes to that machine, and the pane says so.
+- No account, no telemetry, no update check. The conversation is saved on your PC only, and a setting turns that off. If you configure a server on another machine, text goes to that machine, and the pane marks it.
 
-Edits available: in Word, formatting (colour, highlight, bold, italic, underline, size, font, alignment, heading styles), find and replace, insert text and tables. In Excel, read and write cells and formulas, format cells, create tables, add charts. In PowerPoint, read slides, add slides and text boxes, format and replace text.
+What the model can drive:
 
-If you have no model server yet, the installer offers "Get an AI model", which installs Ollama and downloads a model that fits the PC's memory. 8 GB of RAM is a comfortable minimum (a model of about 2.5 GB). 16 GB or more, or a GPU, makes it faster.
+- Word: edits recorded as tracked changes that you accept or reject; replies in comment threads with what changed and why; formatting, find and replace, inserting text and tables.
+- Excel: explain a formula and trace where a number comes from, with clickable cell references; change an assumption without breaking formulas; find error cells; write blocks of values and formulas; PivotTables and charts.
+- PowerPoint: slides built from a description with the template's own layouts, fonts and colours; native shapes and tables.
+- Between applications: slides in PowerPoint built from the workbook open in Excel. You can also attach text, CSV and Word files.
 
-Limits: Windows only. Not in AppSource. The installer is not code-signed yet, so SmartScreen warns on first run. Testing inside real Office has so far been limited to a few PCs.
+Limits: Windows only. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. PowerPoint charts are not possible for any add-in. Everything is covered by automated tests against a stand-in for Office, but nothing has yet been run inside real Office. Not in AppSource, and the installer is not code-signed yet, so SmartScreen warns on first run.
 
 Repo: https://github.com/abdkamal/LocalAI-Office
 
-I would like to know which models follow the command format well on your hardware, and which do not. The self-check reports it.
+I would like to know which models follow the command format well on your hardware, and which do not. The self-check tests it and gives a report with no document text in it.
 ```
 
 ### r/MicrosoftWord (user angle)
@@ -336,37 +347,43 @@ I made a free, open-source add-in that runs an AI assistant inside Word on your 
 ```text
 Disclosure: I made this. It is free and open source, with no paid tier.
 
-Midad adds a pane to Word (and to Excel and PowerPoint). You can:
+Midad adds a pane to Word (and to Excel and PowerPoint). The AI model runs on your own PC, so documents do not leave it. There is no account and no subscription.
 
-- ask questions about the open document;
-- select text and click Summarize, Rewrite, Proofread, Shorten, Expand, Translate or Key points;
-- ask for a change in plain words, such as: make the word "sales" bold and highlight it in yellow. Midad shows what it is about to do and waits for Apply or Skip. Ctrl+Z undoes it;
-- insert an answer into the document with one click.
+What it does in Word:
 
-The AI model runs on your own PC, so documents and conversations do not leave it. There is no account and no subscription. Internet is needed once, to download the model.
+- Its edits arrive as tracked changes. You accept or reject each one on the Review tab.
+- It reads review comments and replies in the thread with what it changed and why.
+- You can ask questions about the open document, or select text and click Summarize, Rewrite, Proofread, Shorten, Expand, Translate or Key points.
+- You can ask in plain words for formatting, find and replace, or a table. Midad shows what it is about to do and waits for Apply or Skip.
+- It remembers the conversation when you close Word. The conversation is saved on your PC only, and you can switch that off.
 
 What you should know before trying it:
 
-- Windows 10 or 11, and Office 2016 or later (Microsoft 365, 2019, 2021, 2024). No Mac, no Word on the web.
+- Tracked changes and comment replies need Microsoft 365 or Office 2024. On Word 2016, 2019 and 2021, edits are applied directly and Ctrl+Z undoes each one.
+- Windows 10 or 11 only. No Mac, no Word on the web.
 - It is not in the Office add-in store. You download an installer from GitHub. It is not code-signed yet, so Windows SmartScreen shows a warning the first time (More info > Run anyway).
-- During setup, Windows asks once to confirm a certificate for "localhost". Office only loads add-ins over HTTPS; the certificate is created on your PC and is valid for the name localhost only.
-- The model needs memory. 8 GB of RAM is a comfortable minimum.
-- Small local models make mistakes, so check what it writes.
-- It has been tested inside real Office on a few PCs so far. If it does not work on yours, the self-check screen gives a report you can paste into a GitHub issue. The report has no document text in it.
+- During setup, Windows asks once to confirm a certificate for "localhost". It is created on your PC and is valid for that name only.
+- It works with any model on your PC, and quality varies with the model's size. 8 GB of RAM is a comfortable minimum.
+- The commands are covered by automated tests, but they have not yet been run inside real Office. If something fails, the self-check screen gives a report you can paste into a GitHub issue. The report has no document text in it.
 
 Download: https://github.com/abdkamal/LocalAI-Office/releases/latest
 
 Not affiliated with Microsoft.
 ```
 
-**For r/excel:** use the same structure with this title and this list in place of the first one. Check that subreddit's posting rules first.
+**For r/excel:** use the same structure with this title and this list in place of the Word list. Check that subreddit's posting rules first.
 
 ```text
 Title: I made a free, open-source add-in that runs an AI assistant inside Excel on your own PC (no account, works offline)
 
-- ask questions about the open sheet;
-- select cells and click Explain, Insights or Suggest a formula;
-- ask it in plain words to write cells and formulas, format cells, create a table or add a chart. It shows what it is about to do and waits for Apply or Skip. Ctrl+Z undoes it.
+What it does in Excel:
+
+- It explains a formula and traces where a number comes from. Cell references in the answer are clickable: a click selects the cell.
+- It changes an assumption without breaking formulas. It will not put a plain value over a formula; it changes the input cell instead.
+- It lists the cells that show errors, such as a division by zero or a broken reference, with their formulas, and corrects them when you confirm.
+- It writes blocks of values and formulas, creates tables and charts, and builds PivotTables (Excel 2019 or later).
+
+Two limits to add: when tracing, references through names and table columns are shown but not followed. Only the first rows of a large sheet are sent to the model, and it can ask for more.
 ```
 
 ---
@@ -375,24 +392,24 @@ Title: I made a free, open-source add-in that runs an AI assistant inside Excel 
 
 ### English
 
-> Some documents should not be pasted into a cloud chatbot: contracts, payroll sheets, tender files, unpublished drafts.
+> Some documents should not be pasted into a cloud chatbot: contracts, financial models, tender files, unpublished drafts.
 >
-> Today I am releasing Midad, a free and open-source add-in that puts an AI assistant inside Word, Excel and PowerPoint on Windows. The model runs on your own PC, so your documents and conversations stay there. There is no account, no subscription and no telemetry.
+> Today I am releasing Midad, a free and open-source add-in that works inside Word, Excel and PowerPoint on Windows, with any AI model on your own PC. Your documents and conversations stay on that PC. There is no account, no subscription and no telemetry.
 >
 > What it does:
 >
-> - Answers questions about the open document.
-> - Summarises, rewrites, proofreads and translates the text you select.
-> - Edits the document when you ask in plain words, and asks before each change.
-> - Works offline once a model is downloaded.
-> - Has an Arabic and English interface, with full right-to-left support.
+> - In Word, its edits arrive as tracked changes that you accept or reject, and it replies in comment threads with what it changed and why.
+> - In Excel, it explains formulas and traces where a number comes from, with cell references you can click. It changes assumptions without breaking formulas, finds errors, and builds PivotTables and charts.
+> - In PowerPoint, it builds slides from a description with your template's own layouts, fonts and colours, and it can build them from the workbook open in Excel.
+> - It remembers the conversation, accepts text, CSV and Word attachments, and has an Arabic and English interface with full right-to-left support.
 >
 > What you should know:
 >
-> - Windows only for now, with Office 2016 or later.
-> - It is distributed by download from GitHub, not through Microsoft AppSource.
-> - The installer is not code-signed yet, so Windows shows a warning on first run.
-> - Small local models make mistakes. Review what they write.
+> - Windows only for now. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024.
+> - PowerPoint charts are not possible for any add-in. Midad uses a native table instead.
+> - Quality varies with the size of the model you run. Midad shows each change before applying it.
+> - It has automated tests, but has not yet been run inside real Office.
+> - It is not in Microsoft AppSource, and the installer is not code-signed yet, so Windows warns on first run.
 >
 > Midad means "ink" in Arabic: ink that stays on your own page.
 >
@@ -404,24 +421,24 @@ Title: I made a free, open-source add-in that runs an AI assistant inside Excel 
 
 ### العربية
 
-> بعض المستندات لا يصحّ لصقها في روبوت محادثة سحابي: العقود، وكشوف الرواتب، وملفات المناقصات، والمسوّدات التي لم تُنشر.
+> بعض المستندات لا يصحّ لصقها في روبوت محادثة سحابي: العقود، والنماذج المالية، وملفات المناقصات، والمسوّدات التي لم تُنشر.
 >
-> أُطلق اليوم «مداد»: إضافة مجانية مفتوحة المصدر تضع مساعدًا ذكيًّا داخل Word وExcel وPowerPoint على Windows. النموذج يعمل على جهازك أنت، فتبقى مستنداتك ومحادثاتك عليه. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام.
+> أُطلق اليوم «مداد»: إضافة مجانية مفتوحة المصدر تعمل داخل Word وExcel وPowerPoint على Windows، مع أي نموذج ذكاء اصطناعي على جهازك أنت. مستنداتك ومحادثاتك تبقى على ذلك الجهاز. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام.
 >
 > ماذا يفعل:
 >
-> - يجيب عن أسئلتك حول المستند المفتوح.
-> - يلخّص النص الذي تحدّده ويعيد صياغته ويدقّقه ويترجمه.
-> - يعدّل المستند حين تطلب ذلك بكلام عادي، ويستأذنك قبل كل تعديل.
-> - يعمل دون إنترنت بعد تنزيل النموذج.
-> - واجهته عربية وإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار.
+> - في Word تصل تعديلاته تغييراتٍ متعقَّبة تقبلها أو ترفضها، ويردّ في سلاسل التعليقات بما غيّره وسبب تغييره.
+> - في Excel يشرح المعادلات ويتتبّع مصدر كل رقم، بمراجع خلايا تنقرها فتنتقل إليها. ويغيّر الافتراضات دون أن يكسر المعادلات، ويكشف الأخطاء، وينشئ جداول PivotTable والمخططات.
+> - في PowerPoint يبني الشرائح من وصف تكتبه، بتخطيطات قالبك وخطوطه وألوانه، ويستطيع أن يبنيها من المصنّف المفتوح في Excel.
+> - يتذكّر المحادثة، ويقبل إرفاق ملفات نصية وملفات CSV وWord، وواجهته عربية وإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار.
 >
 > وما ينبغي أن تعرفه:
 >
-> - يعمل على Windows فقط حاليًّا، مع Office 2016 أو أحدث.
-> - يُنزَّل من GitHub، وليس متوفرًا في متجر Microsoft AppSource.
-> - برنامج التثبيت غير موقَّع رقميًّا بعد، ولذلك يعرض Windows تحذيرًا عند أول تشغيل.
-> - النماذج المحلية الصغيرة تخطئ، فراجع ما تكتبه.
+> - يعمل على Windows فقط حاليًّا. والتغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024.
+> - مخططات PowerPoint غير ممكنة لأي إضافة، ويضع «مداد» مكانها جدولًا أصليًّا.
+> - الجودة تتفاوت بحسب حجم النموذج الذي تشغّله، و«مداد» يعرض كل تعديل قبل تنفيذه.
+> - تغطيه اختبارات آلية، لكنه لم يُشغَّل بعد داخل Office الحقيقي.
+> - ليس متوفرًا في Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد، فيعرض Windows تحذيرًا عند أول تشغيل.
 >
 > والمداد هو الحبر: حبرٌ يبقى على صفحتك أنت.
 >
@@ -439,29 +456,29 @@ Each post is 280 characters or fewer, including the link.
 
 ### English
 
-> 1/5 Midad is out: a free, open-source add-in that puts private AI inside Word, Excel and PowerPoint on Windows. The model runs on your own PC. No account, no cloud, no telemetry. https://github.com/abdkamal/LocalAI-Office
+> 1/5 Midad is out: a free, open-source add-in that puts private AI inside Word, Excel and PowerPoint on Windows. It works with any model on your own PC. No account, no cloud, no telemetry. https://github.com/abdkamal/LocalAI-Office
 
-> 2/5 What it does: answers questions about the open document; summarises, rewrites, proofreads and translates the text you select; and edits the document when you ask in plain words.
+> 2/5 In Word, every edit arrives as a tracked change: accept it or reject it. Midad also replies in comment threads with what it changed and why. (Needs Microsoft 365 or Office 2024.)
 
-> 3/5 Before each change, Midad shows what it is about to do and waits: Apply or Skip. Ctrl+Z undoes it. Small local models make mistakes, so asking first is the default.
+> 3/5 In Excel, it explains formulas and traces where a number comes from. Cell references in the answer are clickable. It changes assumptions without breaking formulas, finds errors, and builds PivotTables and charts.
 
-> 4/5 It works with the model server you already run: Ollama, LM Studio, llama.cpp, Jan, or any OpenAI-compatible API. Edits use a plain-text command protocol, so the model does not need tool calling.
+> 4/5 In PowerPoint, it builds slides with your template's own layouts, fonts and colours (Microsoft 365 or Office 2024), and can build them from the workbook open in Excel. No PowerPoint charts: no add-in can create them.
 
-> 5/5 The limits: Windows only. Not in AppSource. The installer is not code-signed yet, so SmartScreen warns on first run. Arabic and English interface. MIT licence. Not affiliated with Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
+> 5/5 Limits: Windows only. Not in AppSource. Installer not code-signed yet, so SmartScreen warns. Quality varies with model size. Automated tests only: not yet run inside real Office. MIT. Not affiliated with Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
 
 <div dir="rtl" lang="ar">
 
 ### العربية
 
-> 1/5 صدر «مداد»: إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. النموذج يعمل على جهازك أنت. لا حساب ولا سحابة ولا جمع لبيانات الاستخدام. https://github.com/abdkamal/LocalAI-Office
+> 1/5 صدر «مداد»: إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. يعمل مع أي نموذج على جهازك أنت. لا حساب ولا سحابة ولا جمع لبيانات الاستخدام. https://github.com/abdkamal/LocalAI-Office
 
-> 2/5 ماذا يفعل: يجيب عن أسئلتك حول المستند المفتوح، ويلخّص النص الذي تحدّده ويعيد صياغته ويدقّقه ويترجمه، ويعدّل المستند حين تطلب ذلك بكلام عادي.
+> 2/5 في Word يصل كل تعديل تغييرًا متعقَّبًا: تقبله أو ترفضه. ويردّ «مداد» في سلاسل التعليقات بما غيّره وسبب تغييره. (يتطلب Microsoft 365 أو Office 2024.)
 
-> 3/5 قبل كل تعديل يعرض «مداد» ما ينوي فعله وينتظر: «تنفيذ» أو «تخطٍّ». و Ctrl+Z يتراجع عن التعديل. النماذج المحلية الصغيرة تخطئ، ولذلك كان الاستئذان هو الوضع الافتراضي.
+> 3/5 في Excel يشرح المعادلات ويتتبّع مصدر كل رقم، ومراجع الخلايا في الإجابة تُنقر فتنتقل إليها. يغيّر الافتراضات دون أن يكسر المعادلات، ويكشف الأخطاء، وينشئ جداول PivotTable والمخططات.
 
-> 4/5 يعمل مع خادم النماذج الذي تشغّله أصلًا: Ollama أو LM Studio أو llama.cpp أو Jan أو أي واجهة متوافقة مع OpenAI. والتعديل يجري بأوامر نصية بسيطة، فلا يُشترط أن يدعم النموذج استدعاء الأدوات.
+> 4/5 في PowerPoint يبني الشرائح بتخطيطات قالبك وخطوطه وألوانه (Microsoft 365 أو Office 2024)، ويستطيع أن يبنيها من المصنّف المفتوح في Excel. أما مخططات PowerPoint فلا تستطيع أي إضافة إنشاءها.
 
-> 5/5 الحدود: Windows فقط. غير متوفر في AppSource. برنامج التثبيت غير موقَّع رقميًّا بعد، فيعرض SmartScreen تحذيرًا عند أول تشغيل. الواجهة عربية وإنجليزية. رخصة MIT. منتج مستقل لا يتبع Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
+> 5/5 الحدود: Windows فقط. غير متوفر في AppSource. برنامج التثبيت غير موقَّع بعد، فيحذّر SmartScreen. الجودة تتفاوت بحسب حجم النموذج. اختبارات آلية فقط، ولم يُشغَّل بعد داخل Office الحقيقي. رخصة MIT. لا يتبع Microsoft. https://github.com/abdkamal/LocalAI-Office/releases/latest
 
 </div>
 
@@ -473,10 +490,11 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 
 **Recording rules**
 
-- Use a sample document with no real names or figures.
+- Record on Microsoft 365 or Office 2024. The tracked-change shot needs it.
+- Use a sample document and a sample workbook with no real names or figures.
 - Show the model's real speed. If you shorten the wait in editing, say so on screen ("waiting time shortened").
-- Do not cut the confirmation step. It is one of the main points.
-- Do not add music that competes with the voice. Add subtitles in the language of the voice-over.
+- Do not cut the confirmation step or the Accept step. They are the main points.
+- Add subtitles in the language of the voice-over.
 
 <div dir="rtl" lang="ar">
 
@@ -484,10 +502,11 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 
 **قواعد التسجيل**
 
-- يُستعمل مستند تجريبي ليس فيه أسماء ولا أرقام حقيقية.
+- يُسجَّل على Microsoft 365 أو Office 2024، فلقطة التغييرات المتعقَّبة تتطلب ذلك.
+- يُستعمل مستند ومصنّف تجريبيان ليس فيهما أسماء ولا أرقام حقيقية.
 - تُعرض سرعة النموذج الحقيقية. وإذا اختُصر زمن الانتظار في المونتاج، يُكتب ذلك على الشاشة («اختُصر زمن الانتظار»).
-- لا تُحذف خطوة الاستئذان، فهي من أهم ما في العرض.
-- لا تُضاف موسيقى تزاحم الصوت. وتُضاف ترجمة مكتوبة بلغة التعليق الصوتي.
+- لا تُحذف خطوة الاستئذان ولا خطوة القبول، فهما أهم ما في العرض.
+- تُضاف ترجمة مكتوبة بلغة التعليق الصوتي.
 
 </div>
 
@@ -495,14 +514,15 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 
 | # | Time | On screen | Voice-over |
 | --- | --- | --- | --- |
-| 1 | 0:00–0:08 | Word is open with a sample report. Nothing else on screen. | "This is a Word document. It is the kind I would not paste into a cloud chatbot." |
-| 2 | 0:08–0:16 | Click the Midad button on the Home tab. The pane opens beside the document. | "This is Midad. It opens in a pane beside the document, and the model runs on this PC." |
-| 3 | 0:16–0:32 | Type "Summarize this document in three points". The answer appears. Click Insert. | "I ask for a summary. A short snapshot of the document is attached automatically. One click inserts the answer into the document." |
-| 4 | 0:32–0:44 | Type: Make the word "sales" bold and highlight it in yellow. The card "Midad wants to: Format every 'sales'" appears with Apply and Skip. | "Now a change. I ask in plain words. Midad shows what it is about to do, and waits." |
-| 5 | 0:44–0:54 | Click Apply. The word changes throughout the document. Press Ctrl+Z, then redo. | "I click Apply, and the document changes. If I do not like it, Ctrl+Z undoes it." |
-| 6 | 0:54–1:08 | Unplug the network cable (or switch on airplane mode) with the network icon in view. Ask another question. The answer appears. | "Now I disconnect the network. It still answers, because the model is on this PC." |
-| 7 | 1:08–1:20 | Open Settings, click "Run a self-check". The checks complete one by one, each with a mark beside it. | "The self-check tests every part on this PC, and gives a report with no document text in it." |
-| 8 | 1:20–1:30 | End card: logo, the one-line, the repository address, and the line "Not affiliated with Microsoft". | "Midad. Private AI inside Word, Excel and PowerPoint. Free and open source, for Windows." |
+| 1 | 0:00–0:06 | Word is open with a sample report. Nothing else on screen. | "This is a Word document. It is the kind I would not paste into a cloud chatbot." |
+| 2 | 0:06–0:12 | Click the Midad button on the Home tab. The pane opens beside the document. | "This is Midad. It opens beside the document, and the model runs on this PC." |
+| 3 | 0:12–0:24 | Type "Summarize this document in three points". The answer appears. Click Insert. | "I ask for a summary. One click inserts the answer into the document." |
+| 4 | 0:24–0:36 | Type: Replace "first quarter" with "Q1" everywhere. The card "Midad wants to: ..." appears with Apply and Skip. Click Apply. | "Now a change, in plain words. Midad shows what it is about to do, and waits. I click Apply." |
+| 5 | 0:36–0:48 | The edits appear in the document as tracked changes. Open the Review tab. Accept one change, reject another. | "The edit arrives as a tracked change. I accept it or reject it, as I would with a colleague's edit." |
+| 6 | 0:48–1:02 | Switch to Excel with a sample workbook. Select a total and ask "Where does this number come from?". The answer lists cell references. Click one; that cell is selected in the sheet. | "In Excel, I ask where a number comes from. The cell references in the answer are clickable." |
+| 7 | 1:02–1:12 | Unplug the network cable (or switch on airplane mode) with the network icon in view. Ask another question. The answer appears. | "Now I disconnect the network. It still answers, because the model is on this PC." |
+| 8 | 1:12–1:22 | Open Settings, click "Run a self-check". The checks complete one by one, each with a mark beside it. | "The self-check tests every part on this PC, and gives a report with no document text in it." |
+| 9 | 1:22–1:30 | End card: logo, the one-line, the repository address, and the lines "Tracked changes need Microsoft 365 or Office 2024" and "Not affiliated with Microsoft". | "Midad. Private AI inside Word, Excel and PowerPoint. Free and open source, for Windows." |
 
 <div dir="rtl" lang="ar">
 
@@ -510,14 +530,15 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 
 | # | الزمن | على الشاشة | التعليق الصوتي |
 | --- | --- | --- | --- |
-| 1 | 0:00–0:08 | Word مفتوح وفيه تقرير تجريبي، ولا شيء غيره على الشاشة. | «هذا مستند Word، من النوع الذي لا ألصقه في روبوت محادثة سحابي.» |
-| 2 | 0:08–0:16 | نقرة على زر «مداد» في تبويب «الشريط الرئيسي»، فتُفتح اللوحة بجانب المستند. | «هذا مداد. يُفتح في لوحة بجانب المستند، والنموذج يعمل على هذا الجهاز.» |
-| 3 | 0:16–0:32 | كتابة «لخّص هذا المستند في ثلاث نقاط». تظهر الإجابة، ثم نقرة على زر الإدراج. | «أطلب تلخيصًا. يرفق مداد لمحة قصيرة من المستند تلقائيًّا، وبنقرة واحدة أدرج الإجابة في المستند.» |
-| 4 | 0:32–0:44 | كتابة «اجعل كلمة المبيعات عريضة ومظللة بالأصفر». تظهر بطاقة «مداد يريد أن ينفّذ» وفيها زرّا «تنفيذ» و«تخطٍّ». | «والآن تعديل. أكتب طلبي بكلام عادي، فيعرض مداد ما ينوي فعله، وينتظر.» |
-| 5 | 0:44–0:54 | نقرة على «تنفيذ». تتغيّر الكلمة في المستند كله. ثم Ctrl+Z، ثم إعادة التعديل. | «أضغط تنفيذ، فيتغيّر المستند. وإن لم يعجبني التعديل تراجعتُ عنه بـ Ctrl+Z.» |
-| 6 | 0:54–1:08 | فصل كابل الشبكة (أو تفعيل وضع الطيران) وأيقونة الشبكة ظاهرة. ثم سؤال آخر، وتظهر الإجابة. | «أفصل الآن الشبكة. ما زال يجيب، لأن النموذج على هذا الجهاز.» |
-| 7 | 1:08–1:20 | فتح «الإعدادات» ثم «تشغيل الفحص الذاتي». تكتمل الفحوص واحدًا بعد آخر، وبجانب كل منها علامة. | «الفحص الذاتي يختبر كل جزء على هذا الجهاز، ويعطي تقريرًا ليس فيه شيء من نص المستند.» |
-| 8 | 1:20–1:30 | بطاقة الختام: الشعار، والسطر الرسمي، وعنوان المستودع، وعبارة «منتج مستقل لا يتبع شركة Microsoft». | «مداد. ذكاء اصطناعي خاص داخل Word وExcel وPowerPoint. مجاني ومفتوح المصدر، لنظام Windows.» |
+| 1 | 0:00–0:06 | Word مفتوح وفيه تقرير تجريبي، ولا شيء غيره على الشاشة. | «هذا مستند Word، من النوع الذي لا ألصقه في روبوت محادثة سحابي.» |
+| 2 | 0:06–0:12 | نقرة على زر «مداد» في تبويب «الشريط الرئيسي»، فتُفتح اللوحة بجانب المستند. | «هذا مداد. يُفتح بجانب المستند، والنموذج يعمل على هذا الجهاز.» |
+| 3 | 0:12–0:24 | كتابة «لخّص هذا المستند في ثلاث نقاط». تظهر الإجابة، ثم نقرة على «إدراج». | «أطلب تلخيصًا، وبنقرة واحدة أدرج الإجابة في المستند.» |
+| 4 | 0:24–0:36 | كتابة: استبدل «الربع الأول» بـ «الفصل الأول» في المستند كله. تظهر بطاقة «مداد يريد أن ينفّذ» وفيها «تنفيذ» و«تخطٍّ». نقرة على «تنفيذ». | «والآن تعديل، أطلبه بكلام عادي. يعرض مداد ما ينوي فعله وينتظر، فأضغط تنفيذ.» |
+| 5 | 0:36–0:48 | تظهر التعديلات في المستند تغييراتٍ متعقَّبة. فتح تبويب «مراجعة»، ثم قبول تغيير ورفض آخر. | «يصل التعديل تغييرًا متعقَّبًا، أقبله أو أرفضه كما أفعل مع تعديل زميل.» |
+| 6 | 0:48–1:02 | الانتقال إلى Excel وفيه مصنّف تجريبي. تحديد خلية مجموع وكتابة «من أين جاء هذا الرقم؟». تسرد الإجابة مراجع خلايا، وبنقرة على أحدها تُحدَّد تلك الخلية في الورقة. | «وفي Excel أسأل: من أين جاء هذا الرقم؟ مراجع الخلايا في الإجابة تُنقر، فتأخذني إلى الخلية.» |
+| 7 | 1:02–1:12 | فصل كابل الشبكة (أو تفعيل وضع الطيران) وأيقونة الشبكة ظاهرة. ثم سؤال آخر، وتظهر الإجابة. | «أفصل الآن الشبكة. ما زال يجيب، لأن النموذج على هذا الجهاز.» |
+| 8 | 1:12–1:22 | فتح «الإعدادات» ثم «تشغيل الفحص الذاتي». تكتمل الفحوص واحدًا بعد آخر، وبجانب كل منها علامة. | «الفحص الذاتي يختبر كل جزء على هذا الجهاز، ويعطي تقريرًا ليس فيه شيء من نص المستند.» |
+| 9 | 1:22–1:30 | بطاقة الختام: الشعار، والسطر الرسمي، وعنوان المستودع، وعبارتا «التغييرات المتعقَّبة تتطلب Microsoft 365 أو Office 2024» و«منتج مستقل لا يتبع شركة Microsoft». | «مداد. ذكاء اصطناعي خاص داخل Word وExcel وPowerPoint. مجاني ومفتوح المصدر، لنظام Windows.» |
 
 </div>
 
@@ -533,9 +554,9 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 >
 > I am [your name] from Phenix. I have released Midad, a free, open-source add-in that puts an AI assistant inside Word, Excel and PowerPoint on Windows. I am writing because [one sentence on why it fits this publication's readers].
 >
-> The point of Midad is privacy. The AI model runs on the user's own PC through Ollama, LM Studio or a similar local server, so documents and conversations do not leave the machine. There is no account, no subscription and no telemetry. It can also edit the document on request, and it asks before each change.
+> The point of Midad is privacy. It works with any AI model on the user's own PC, through Ollama, LM Studio or a similar local server, so documents and conversations stay on the machine. There is no account, no subscription and no telemetry. In Word its edits arrive as tracked changes to accept or reject; in Excel it explains formulas and traces numbers to their cells; in PowerPoint it builds slides in the user's own template.
 >
-> The limits, stated plainly: it is Windows only, it is not in Microsoft AppSource, the installer is not code-signed yet, and small local models make mistakes. The interface is in Arabic and English with full right-to-left support.
+> The limits, stated plainly: it is Windows only; tracked changes, comments and template layouts need Microsoft 365 or Office 2024; PowerPoint charts are not possible for any add-in; it is not in Microsoft AppSource and the installer is not code-signed yet; and it has automated tests but has not yet been run inside real Office. The interface is in Arabic and English with full right-to-left support.
 >
 > Source code and download: https://github.com/abdkamal/LocalAI-Office
 > Screenshots: the `docs/assets/screens` folder in the repository.
@@ -559,9 +580,9 @@ Length: about 90 seconds. One take per language is best: when Office is set to A
 >
 > أنا [اسمك] من «فينكس». أصدرتُ «مداد»، وهو إضافة مجانية مفتوحة المصدر تضع مساعدًا ذكيًّا داخل Word وExcel وPowerPoint على Windows. أكتب إليكم لأن [جملة واحدة عن سبب اهتمام قرّاء هذه المطبوعة].
 >
-> غاية «مداد» هي الخصوصية. نموذج الذكاء الاصطناعي يعمل على جهاز المستخدم نفسه عبر Ollama أو LM Studio أو خادم محلي مماثل، فلا تغادر المستندات والمحادثات الجهاز. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام. ويستطيع تعديل المستند عند الطلب، ويستأذن قبل كل تعديل. واجهته عربية وإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار.
+> غاية «مداد» هي الخصوصية. يعمل مع أي نموذج ذكاء اصطناعي على جهاز المستخدم نفسه، عبر Ollama أو LM Studio أو خادم محلي مماثل، فتبقى المستندات والمحادثات على الجهاز. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام. في Word تصل تعديلاته تغييراتٍ متعقَّبة تُقبَل أو تُرفَض، وفي Excel يشرح المعادلات ويتتبّع كل رقم إلى خلاياه، وفي PowerPoint يبني الشرائح بقالب المستخدم نفسه. وواجهته عربية وإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار.
 >
-> وأذكر حدوده بوضوح: يعمل على Windows فقط، وليس متوفرًا في متجر Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد، والنماذج المحلية الصغيرة تخطئ.
+> وأذكر حدوده بوضوح: يعمل على Windows فقط؛ والتغييرات المتعقَّبة والتعليقات وتخطيطات القالب تتطلب Microsoft 365 أو Office 2024؛ ومخططات PowerPoint غير ممكنة لأي إضافة؛ وليس متوفرًا في متجر Microsoft AppSource، وبرنامج التثبيت غير موقَّع رقميًّا بعد؛ وتغطيه اختبارات آلية لكنه لم يُشغَّل بعد داخل Office الحقيقي.
 >
 > الشيفرة المصدرية والتنزيل: https://github.com/abdkamal/LocalAI-Office
 > لقطات الشاشة: مجلد `docs/assets/screens` في المستودع.
@@ -587,9 +608,9 @@ These lists are suggestions based on what the product does. No search-volume dat
 | Level | Keywords |
 | --- | --- |
 | Primary | offline AI for Word · private AI for Word · local AI add-in for Word · Ollama Word add-in |
-| Secondary | Ollama Excel add-in · LM Studio Word add-in · llama.cpp Word add-in · local LLM for Microsoft Office · AI for Excel without internet · offline AI for PowerPoint · open-source AI add-in for Office · AI for confidential documents · AI that keeps documents on your PC · Arabic AI assistant for Word · right-to-left AI assistant · summarise a Word document offline |
+| Secondary | Ollama Excel add-in · LM Studio Word add-in · llama.cpp Word add-in · local LLM for Microsoft Office · AI for Excel without internet · offline AI for PowerPoint · open-source AI add-in for Office · AI for confidential documents · AI that keeps documents on your PC · Arabic AI assistant for Word · right-to-left AI assistant · summarise a Word document offline · AI tracked changes in Word · explain Excel formulas with AI · AI slides from an Excel workbook |
 
-Where to use them: the page title, the first heading, the first paragraph of the README, the GitHub "About" text and the image alt text. Write for readers first; one clear sentence that contains the phrase is enough.
+Where to use them: the page title, the first heading, the first paragraph of the README, the GitHub "About" text and the image alt text.
 
 Suggested page title and description:
 
@@ -607,12 +628,12 @@ Description: Midad puts an AI assistant inside Word, Excel and PowerPoint on Win
 | المستوى | الكلمات |
 | --- | --- |
 | أساسية | ذكاء اصطناعي بدون إنترنت لـ Word · ذكاء اصطناعي خاص لـ Word · إضافة ذكاء اصطناعي لـ Word · إضافة Ollama لـ Word |
-| ثانوية | ذكاء اصطناعي لـ Excel بدون إنترنت · ذكاء اصطناعي لـ PowerPoint بدون إنترنت · ذكاء اصطناعي محلي لـ Office · مساعد ذكاء اصطناعي عربي لـ Word · مساعد ذكي يدعم الكتابة من اليمين إلى اليسار · تلخيص مستند Word بالذكاء الاصطناعي · تدقيق لغوي بالذكاء الاصطناعي دون إنترنت · ذكاء اصطناعي للمستندات السرّية · ذكاء اصطناعي يحافظ على الخصوصية · إضافة مفتوحة المصدر لـ Office |
+| ثانوية | ذكاء اصطناعي لـ Excel بدون إنترنت · ذكاء اصطناعي لـ PowerPoint بدون إنترنت · ذكاء اصطناعي محلي لـ Office · مساعد ذكاء اصطناعي عربي لـ Word · مساعد ذكي يدعم الكتابة من اليمين إلى اليسار · تلخيص مستند Word بالذكاء الاصطناعي · تدقيق لغوي بالذكاء الاصطناعي دون إنترنت · ذكاء اصطناعي للمستندات السرّية · ذكاء اصطناعي يحافظ على الخصوصية · إضافة مفتوحة المصدر لـ Office · تعقّب التغييرات بالذكاء الاصطناعي في Word · شرح معادلات Excel بالذكاء الاصطناعي · إنشاء شرائح PowerPoint من ملف Excel |
 | صيغ يكتبها الباحثون | ذكاء اصطناعي للوورد بدون نت · ذكاء اصطناعي للإكسل · ذكاء اصطناعي للبوربوينت · إضافة ذكاء اصطناعي للأوفيس |
 
 ملاحظة عن الصف الأخير: كثير من الباحثين يكتبون أسماء البرامج بالحروف العربية. في نصوصنا تبقى الأسماء بالحروف اللاتينية، وتُستعمل هذه الصيغ في حقول الكلمات المفتاحية وأوصاف الصفحات فقط.
 
-أين تُستعمل: عنوان الصفحة، والعنوان الأول، والفقرة الأولى من ملف README العربي، والنص البديل للصور. نكتب للقارئ أولًا، وتكفي جملة واضحة واحدة تتضمن العبارة.
+أين تُستعمل: عنوان الصفحة، والعنوان الأول، والفقرة الأولى من ملف README العربي، والنص البديل للصور.
 
 عنوان ووصف مقترحان للصفحة العربية:
 
@@ -638,7 +659,7 @@ These are steps only the owner can take.
 **Trust**
 
 - [ ] Buy a code-signing certificate and sign the installer. Signing is the way to remove the SmartScreen warning; depending on the type of certificate, Windows may keep showing the warning for a while after you start signing. Until the installer is signed, keep the "More info > Run anyway" instruction in the README and in every post.
-- [ ] Make sure `SECURITY.md` is in the repository, read it again, and be ready to answer security questions from it: the localhost certificate, what runs on the PC and when, and what is and is not sent anywhere.
+- [ ] Read `SECURITY.md` and `PRIVACY.md` again, and be ready to answer security and privacy questions from them: the localhost certificate, what runs on the PC and when, what is stored on the PC, and what is and is not sent anywhere.
 
 **Repository**
 
@@ -649,7 +670,7 @@ These are steps only the owner can take.
 
 **Testing**
 
-- [ ] Test on 3 to 5 real PCs with different Office versions before announcing (for example Microsoft 365, 2021, 2019 and 2016, and both 32-bit and 64-bit). On each one, run the installer, the self-check, one summary and one confirmed edit, then uninstall. Keep the self-check reports.
+- [ ] Test on 3 to 5 real PCs before announcing. Nothing has yet been run inside real Office, so this step decides whether the launch is ready. Include at least one PC with Microsoft 365 or Office 2024 and one with Office 2016, 2019 or 2021. On each, run the installer, the self-check, a tracked edit in Word, a traced formula in Excel and a slide in PowerPoint, then uninstall. Then update the testing sentence in every post with what you verified.
 - [ ] Download the installer from the release page on a clean PC, so that you see exactly what a new user sees, including the SmartScreen warning.
 
 **Material**
@@ -661,7 +682,6 @@ These are steps only the owner can take.
 
 - [ ] Post in one place at a time, and stay to answer comments. Use the FAQ in section 13.
 - [ ] Do not ask friends to upvote, and do not post the same text to many communities at once. Both go against the rules or the etiquette of these sites.
-- [ ] Note which Office versions and models people report, and open issues for the failures.
 
 <div dir="rtl" lang="ar">
 
@@ -677,7 +697,7 @@ These are steps only the owner can take.
 **الثقة**
 
 - [ ] شراء شهادة توقيع برمجيات وتوقيع برنامج التثبيت بها. التوقيع هو السبيل إلى إزالة تحذير SmartScreen، وقد يستمر ظهور التحذير مدةً بعد بدء التوقيع بحسب نوع الشهادة. وإلى أن يُوقَّع البرنامج، تبقى عبارة "More info > Run anyway" في ملف README وفي كل منشور.
-- [ ] التأكد من وجود ملف `SECURITY.md` في المستودع، وقراءته مجددًا، والاستعداد للإجابة عن أسئلة الأمان منه: شهادة localhost، وما الذي يعمل على الجهاز ومتى، وما الذي يُرسَل وما الذي لا يُرسَل.
+- [ ] قراءة الملفين `SECURITY.md` و `PRIVACY.md` مجددًا، والاستعداد للإجابة عن أسئلة الأمان والخصوصية منهما: شهادة localhost، وما الذي يعمل على الجهاز ومتى، وما الذي يُحفَظ على الجهاز، وما الذي يُرسَل وما الذي لا يُرسَل.
 
 **المستودع**
 
@@ -688,7 +708,7 @@ These are steps only the owner can take.
 
 **الاختبار**
 
-- [ ] الاختبار على 3 إلى 5 أجهزة حقيقية بإصدارات Office مختلفة قبل الإعلان (مثل Microsoft 365 و2021 و2019 و2016، وبنسختي 32 بت و64 بت). على كل جهاز: التثبيت، ثم الفحص الذاتي، ثم تلخيص واحد وتعديل واحد مع الاستئذان، ثم إزالة التثبيت. وتُحفَظ تقارير الفحص الذاتي.
+- [ ] الاختبار على 3 إلى 5 أجهزة حقيقية قبل الإعلان. لم يُشغَّل شيء بعد داخل Office الحقيقي، فهذه الخطوة تحسم جاهزية الإطلاق. يكون بينها جهاز عليه Microsoft 365 أو Office 2024 وجهاز عليه Office 2016 أو 2019 أو 2021. على كل جهاز: التثبيت، فالفحص الذاتي، فتعديل متعقَّب في Word، وتتبّع معادلة في Excel، وشريحة في PowerPoint، ثم إزالة التثبيت. ثم تُحدَّث جملة الاختبار في كل منشور بما تحقّقتَ منه.
 - [ ] تنزيل برنامج التثبيت من صفحة الإصدار على جهاز نظيف، لترى ما يراه المستخدم الجديد تمامًا، ومنه تحذير SmartScreen.
 
 **المواد**
@@ -700,7 +720,6 @@ These are steps only the owner can take.
 
 - [ ] النشر في موقع واحد في كل مرة، والبقاء للرد على التعليقات بالاستعانة بالأسئلة المتكررة في القسم الثالث عشر.
 - [ ] لا يُطلب من الأصدقاء التصويت، ولا يُنشر النص نفسه في مجتمعات كثيرة دفعة واحدة. كلا الأمرين يخالف قواعد هذه المواقع أو أعرافها.
-- [ ] تدوين إصدارات Office والنماذج التي يذكرها المستخدمون، وفتح بلاغ (issue) لكل عطل.
 
 </div>
 
@@ -708,59 +727,63 @@ These are steps only the owner can take.
 
 ## 13. FAQ for replying to comments · أسئلة متكررة للرد على التعليقات
 
+For longer answers, point to `SECURITY.md` and `PRIVACY.md` in the repository.
+
 ### English
 
 **Is it safe to trust the certificate?**
-Office only loads add-ins over HTTPS, so Midad needs a certificate for "localhost". The certificate is created on your PC during setup. It is valid for the name localhost only and cannot vouch for any website. Windows asks you once to confirm it. Uninstalling Midad from Windows Settings > Apps removes everything, including the certificate. Midad is open source, so the code that creates the certificate can be read by anyone.
+Office only loads add-ins over HTTPS, so Midad needs a certificate for "localhost". It is created on your PC during setup, and the private key never leaves that PC. It is not a certificate authority: it is valid for the single name localhost and cannot be used to impersonate a website or sign software. Windows asks you once to confirm it, and uninstalling Midad removes it.
 
 **Why is it not in AppSource?**
 The store does not accept add-ins that are served from the user's own PC, and that is how Midad works: nothing is hosted on a server of ours. So Midad is distributed as a download from GitHub.
 
 **Why does Windows SmartScreen show a warning?**
-The installer is not code-signed yet. On first run, choose "More info", then "Run anyway". The installer needs no administrator rights and installs for the current user only. The source code is public.
+The installer is not code-signed yet. On first run, choose "More info", then "Run anyway". You can check the SHA-256 listed with each release, or build the installer from source. It needs no administrator rights and installs for the current user only.
 
 **Which model should I use?**
-Any model that your local model server can run: Ollama (the easiest), LM Studio, llama.cpp, Jan, or anything with an OpenAI-compatible API. If you have none, "Get an AI model" (offered at the end of Setup and in the Start menu) installs Ollama and downloads a model that fits your PC's memory, with no command line. 8 GB of RAM is a comfortable minimum, for a model of about 2.5 GB; 16 GB or more, or a GPU, makes it faster. The model does not need tool calling. The self-check tells you whether the model you chose can edit documents. Quality depends on the model, and small models make mistakes.
+Any model on your PC. Midad lists every model of every running model server: Ollama, LM Studio, llama.cpp, Jan, or any OpenAI-compatible server. The model does not need tool calling. Quality varies with the model's size: a small model handles one clear instruction at a time, a larger one handles requests with several parts. If you have no model, "Get an AI model" installs Ollama and downloads one that fits your PC's memory; 8 GB of RAM is a comfortable minimum. The self-check tells you whether the model you chose can edit documents.
 
-**Does it phone home?**
-No. There is no account, no telemetry and no cloud. Documents and conversations stay on the PC. Internet is needed once, to download the model. One case to be aware of: if you point Midad at a model server on another machine, your text goes to that machine, and the pane says so. The self-check report contains no document text.
+**Does it phone home? Are my conversations stored?**
+It collects nothing. There is no account, no telemetry, no crash reporting and no update check, and Phenix receives no data. The conversation is saved on your own PC, under your Windows user, so that it is still there when you reopen Office. It is never uploaded. The **+** button (New conversation) erases it, a setting turns saving off, and uninstalling deletes it. Midad uses the internet only when you ask it to, for example when "Get an AI model" downloads Ollama and a model. One case to be aware of: if you configure a model server on another machine, your text goes to that machine, and the pane marks it.
+
+**Which version of Office do I need?**
+Windows 10 or 11 with Office 2016 or later. Questions, quick actions, Word formatting and the Excel commands work from Office 2016; PivotTables need Excel 2019 or later. Tracked changes, comment threads and the PowerPoint slide commands need Microsoft 365 or Office 2024, and native PowerPoint tables need a recent Microsoft 365. On older versions those commands are not offered, and Word edits are applied directly. The self-check lists exactly which commands your Office offers. All of this is covered by automated tests, but it has not yet been run inside real Office.
+
+**Can it make charts in PowerPoint?**
+No. Microsoft's add-in interface for PowerPoint has no chart commands, so no add-in can. Midad puts the numbers on the slide as a native table. For a chart, have Midad make it in Excel, then paste it.
 
 **Does it run on Mac or in Office on the web?**
-No. It is Windows only for now: Windows 10 or 11 with Office 2016 or later.
-
-**Does it work with my version of Office?**
-The requirement is Office 2016 or later (Microsoft 365, 2019, 2021, 2024), 32-bit or 64-bit. Testing inside real Office has so far been limited to a few PCs. If it fails on yours, run the self-check and attach the report to a GitHub issue.
-
-**Does it keep running in the background?**
-It does not start with Windows. It starts when Word, Excel or PowerPoint opens, or on demand from the Start menu, and stops by itself a few minutes after Office is closed.
+No. It is Windows only for now.
 
 <div dir="rtl" lang="ar">
 
 ### العربية
 
+للإجابات المفصّلة يُحال السائل إلى الملفين `SECURITY.md` و `PRIVACY.md` في المستودع.
+
 **هل الثقة بالشهادة آمنة؟**
-لا يحمّل Office الإضافات إلا عبر HTTPS، ولذلك يحتاج «مداد» إلى شهادة للاسم localhost. تُنشأ الشهادة على جهازك أثناء التثبيت، وهي صالحة للاسم localhost وحده، ولا تستطيع أن تشهد لأي موقع على الإنترنت. يسألك Windows مرة واحدة لتأكيدها. وإزالة «مداد» من إعدادات Windows (Settings > Apps) تحذف كل شيء، ومنه الشهادة. و«مداد» مفتوح المصدر، فالشيفرة التي تنشئ الشهادة متاحة لمن أراد قراءتها.
+لا يحمّل Office الإضافات إلا عبر HTTPS، ولذلك يحتاج «مداد» إلى شهادة للاسم localhost. تُنشأ الشهادة على جهازك أثناء التثبيت، ومفتاحها الخاص لا يغادر الجهاز. وهي ليست سلطة إصدار شهادات: تصلح للاسم localhost وحده، ولا يمكن استعمالها لانتحال موقع ولا لتوقيع برنامج. يسألك Windows مرة واحدة لتأكيدها، وإزالة «مداد» تحذفها.
 
 **لماذا لا يوجد في AppSource؟**
 المتجر لا يقبل الإضافات التي تُقدَّم من جهاز المستخدم نفسه، وهكذا يعمل «مداد»: لا شيء منه مستضاف على خادم لنا. ولذلك يُوزَّع بالتنزيل من GitHub.
 
 **لماذا يعرض Windows SmartScreen تحذيرًا؟**
-لأن برنامج التثبيت غير موقَّع رقميًّا بعد. عند أول تشغيل اختر "More info" ثم "Run anyway". البرنامج لا يحتاج إلى صلاحيات المسؤول، ويُثبَّت للمستخدم الحالي فقط. والشيفرة المصدرية منشورة.
+لأن برنامج التثبيت غير موقَّع رقميًّا بعد. عند أول تشغيل اختر "More info" ثم "Run anyway". ويمكنك مطابقة قيمة SHA-256 المنشورة مع كل إصدار، أو بناء برنامج التثبيت من المصدر. وهو لا يحتاج إلى صلاحيات المسؤول، ويُثبَّت للمستخدم الحالي فقط.
 
 **أي نموذج أستعمل؟**
-أي نموذج يشغّله خادم النماذج المحلي لديك: Ollama (وهو الأسهل) أو LM Studio أو llama.cpp أو Jan أو أي واجهة متوافقة مع OpenAI. وإن لم يكن لديك خادم، فخيار "Get an AI model"، المعروض في نهاية التثبيت وفي قائمة «ابدأ»، يثبّت Ollama وينزّل نموذجًا يناسب ذاكرة جهازك، دون سطر أوامر. الحد الأدنى المريح 8 غيغابايت من الذاكرة لنموذج حجمه نحو 2.5 غيغابايت، و16 غيغابايت فأكثر أو بطاقة رسوميات تجعله أسرع. لا يُشترط أن يدعم النموذج استدعاء الأدوات. والفحص الذاتي يخبرك هل يستطيع النموذج الذي اخترته تعديل المستندات. الجودة تتوقف على النموذج، والنماذج الصغيرة تخطئ.
+أي نموذج على جهازك. يعرض «مداد» كل النماذج في كل خادم نماذج يعمل: Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع OpenAI. ولا يُشترط أن يدعم النموذج استدعاء الأدوات. الجودة تتفاوت بحسب حجم النموذج: النموذج الصغير ينفّذ تعليمة واضحة واحدة في كل مرة، والأكبر ينفّذ الطلبات المتعددة الأجزاء. وإن لم يكن لديك نموذج، فخيار "Get an AI model" يثبّت Ollama وينزّل نموذجًا يناسب ذاكرة جهازك، والحد الأدنى المريح 8 غيغابايت من الذاكرة. والفحص الذاتي يخبرك هل يستطيع النموذج الذي اخترته تعديل المستندات.
 
-**هل يتصل بخوادم خارجية؟**
-لا. لا حساب ولا جمع لبيانات الاستخدام ولا سحابة. المستندات والمحادثات تبقى على الجهاز. والإنترنت لازم مرة واحدة، لتنزيل النموذج. وهناك حالة ينبغي الانتباه لها: إذا وجّهت «مداد» إلى خادم نماذج على جهاز آخر، ذهب نصّك إلى ذلك الجهاز، واللوحة تنبّهك إلى ذلك. وتقرير الفحص الذاتي لا يحتوي أي نص من المستند.
+**هل يتصل بخوادم خارجية؟ وهل تُحفَظ محادثاتي؟**
+لا يجمع شيئًا. لا حساب ولا جمع لبيانات الاستخدام ولا تقارير أعطال ولا فحص للتحديثات، ولا تتلقى «فينكس» أي بيانات. تُحفَظ المحادثة على جهازك أنت، ضمن حساب مستخدم Windows، لتجدها حين تعيد فتح Office، ولا تُرفَع إلى أي مكان. زر **+** (محادثة جديدة) يمحوها، وفي الإعدادات خيار يوقف الحفظ، وإزالة التثبيت تحذفها. ولا يستعمل «مداد» الإنترنت إلا بطلب منك، كأن ينزّل خيار "Get an AI model" برنامج Ollama ونموذجًا. وهناك حالة ينبغي الانتباه لها: إذا أعددتَ خادم نماذج على جهاز آخر، ذهب نصّك إلى ذلك الجهاز، واللوحة تشير إلى ذلك.
+
+**أي إصدار من Office أحتاج؟**
+Windows 10 أو 11 مع Office 2016 أو أحدث. الأسئلة والإجراءات السريعة وتنسيق Word وأوامر Excel تعمل ابتداءً من Office 2016، وجداول PivotTable تتطلب Excel 2019 أو أحدث. أما التغييرات المتعقَّبة وسلاسل التعليقات وأوامر الشرائح في PowerPoint فتتطلب Microsoft 365 أو Office 2024، والجداول الأصلية في PowerPoint تتطلب إصدارًا حديثًا من Microsoft 365. وفي الإصدارات الأقدم لا تُعرَض تلك الأوامر، وتُنفَّذ تعديلات Word مباشرة. والفحص الذاتي يسرد بدقة الأوامر التي يتيحها Office عندك. كل ذلك تغطيه اختبارات آلية، لكنه لم يُشغَّل بعد داخل Office الحقيقي.
+
+**هل ينشئ مخططات في PowerPoint؟**
+لا. واجهة الإضافات التي توفّرها Microsoft لـ PowerPoint ليس فيها أوامر للمخططات، فلا تستطيع ذلك أي إضافة. يضع «مداد» الأرقام على الشريحة في جدول أصلي. وإن أردت مخططًا فاطلب من «مداد» إنشاءه في Excel ثم الصقه.
 
 **هل يعمل على Mac أو في Office على الويب؟**
-لا. يعمل على Windows فقط حاليًّا: Windows 10 أو 11 مع Office 2016 أو أحدث.
-
-**هل يعمل مع إصدار Office الذي عندي؟**
-المطلوب Office 2016 أو أحدث (Microsoft 365 أو 2019 أو 2021 أو 2024)، بنسخة 32 بت أو 64 بت. والاختبار داخل Office الحقيقي اقتصر حتى الآن على أجهزة قليلة. فإن لم يعمل عندك، شغّل الفحص الذاتي وأرفق التقرير ببلاغ (issue) في GitHub.
-
-**هل يبقى يعمل في الخلفية؟**
-لا يبدأ مع Windows. يبدأ عند فتح Word أو Excel أو PowerPoint، أو عند الطلب من قائمة «ابدأ»، ويتوقف من تلقاء نفسه بعد دقائق قليلة من إغلاق Office.
+لا. يعمل على Windows فقط حاليًّا.
 
 </div>
 

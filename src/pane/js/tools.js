@@ -1097,6 +1097,8 @@
           var values = grid(a.rows, true), target;
           return pptTarget(ctx, a.slide).then(function (item) {
             target = item;
+            // The offline copy of Office's library shipped with Midad is older than this command.
+            if (typeof target.slide.shapes.addTable !== 'function') throw new Error('This installation cannot create PowerPoint tables (its offline Office library predates them). Use add_text_box or add_shape to show the numbers instead.');
             target.slide.shapes.addTable(values.length, values[0].length, { values: values, left: 60, top: 140, width: 840 });
             return ctx.sync();
           }).then(function () { return 'Done: added a table of ' + values.length + ' rows × ' + values[0].length + ' columns to slide ' + target.no + '.'; });

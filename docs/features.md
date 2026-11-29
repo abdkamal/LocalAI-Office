@@ -48,7 +48,7 @@ not available; **Ctrl+Z** still undoes each edit.
 |---|---|---|
 | **Slides that respect the template** | `create_slides` builds a whole outline, `add_slide` one slide. Both use a layout of the presentation's own template and fill its placeholders, so fonts, colours and positions come from the template. The layout names are given to the model | Microsoft 365 or Office 2024 (PowerPointApi 1.4) |
 | Native shapes | `add_shape`: rectangles, ellipses, arrows, triangles, diamonds, stars, with text and fill, for simple diagrams | Microsoft 365 or Office 2024 (PowerPointApi 1.4) |
-| Native tables | `add_table` | recent Microsoft 365 (PowerPointApi 1.8) |
+| Native tables | `add_table` | recent Microsoft 365 (PowerPointApi 1.8) **and** `"officeJs": "cdn"` in `config.json`: the offline copy of Office's library that Midad ships is older than this command, so with the default offline setting Midad falls back to a text box |
 | Reading, formatting and replacing slide text | `read_presentation`, `format_text`, `replace_text` | Microsoft 365 or Office 2024 (PowerPointApi 1.4) |
 
 **Not possible:** creating or editing PowerPoint **charts**. Microsoft's add-in interface for

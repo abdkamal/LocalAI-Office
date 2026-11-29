@@ -28,6 +28,7 @@ test('Word: an edit request runs commands only after the user confirms', async (
     await p.ask('Make the word sales bold and highlighted in yellow');
     await p.page.waitForSelector('.msg.ask');
     assert.match(await p.page.textContent('.msg.ask'), /Midad wants to:.*Format every “sales”/);
+    assert.strictEqual(await p.page.$eval('.msg.ask button.primary', b => getComputedStyle(b).backgroundColor), 'rgb(38, 49, 143)', 'the Apply button is the filled, primary one');
     assert.deepStrictEqual((await p.ops()).filter(o => /font\./.test(o)), [], 'nothing changes before the user agrees');
     await p.page.click('.msg.ask button.primary');
     await p.idle();

@@ -183,6 +183,8 @@ h3{font-size:1.1875rem}
 .four p{margin-block-start:8px;font-size:1rem}
 .aside{margin-block-start:clamp(28px,4vw,44px);padding:16px 20px;border:1px solid rgba(232,234,251,.28);border-radius:12px;font-size:1rem;max-inline-size:60em}
 .aside strong{color:#F3CE7A}
+.asides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-block-start:clamp(28px,4vw,44px)}
+.asides .aside{margin:0;max-inline-size:none}
 
 /* What it does */
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block-end:clamp(32px,4.5vw,52px)}
@@ -198,6 +200,7 @@ h3{font-size:1.1875rem}
 .marked>li+li{margin-block-start:10px}
 .marked>li::before{inline-size:11px;block-size:11px;margin-block-start:.5em}
 html[lang="ar"] .marked>li::before{margin-block-start:.72em}
+.needs{margin-block-start:14px;font-size:.875rem;color:var(--fg-2)}
 .after{margin-block-start:clamp(32px,4.5vw,52px);padding-block-start:22px;border-block-start:1px solid var(--rule);color:var(--fg-2);max-inline-size:52em}
 
 /* Steps */
@@ -261,6 +264,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .hero figure{max-inline-size:600px;inline-size:100%;margin-inline:auto}
   .split{grid-template-columns:minmax(0,1fr)}
+  .asides{grid-template-columns:minmax(0,1fr)}
   .apps{grid-template-columns:minmax(0,1fr);gap:48px}
   .app{display:grid;grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start}
   .app h3{margin-block-start:0}
@@ -383,7 +387,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
           </div>
         </div>
         <div class="pane">
-          <img class="en" src="assets/screens/answer-en.png" width="720" height="1440" alt="The Midad pane: the request “Summarize this document in three points” and the answer, with Insert and Copy buttons. The model shown is running on Ollama.">
+          <img class="en" src="assets/screens/answer-en.png" width="720" height="1440" alt="The Midad pane: the request “Summarize this document in three points” and the answer, with Insert and Copy buttons. The model named in the pane is only an example.">
           <img class="ar" src="assets/screens/edit-ar.png" width="720" height="1440" loading="lazy" alt="لوحة مداد بالعربية: طلبٌ بجعل كلمة «المبيعات» عريضة ومظللة بالأصفر وتوسيط كل الفقرات، ثم تأكيد تنفيذ التعديلين.">
         </div>
       </div>
@@ -402,8 +406,8 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       <div class="sec-mark" aria-hidden="true"></div>
       <h2 id="h-privacy"><span class="en">Your documents stay yours</span><span class="ar">مستنداتك تبقى لك</span></h2>
       <p class="lead">
-        <span class="en">Midad uses AI models that run on your own PC. Your documents and conversations never leave it.</span>
-        <span class="ar">يعتمد مداد على نماذج ذكاء اصطناعي تعمل على حاسوبك أنت، فلا تغادره مستنداتك ولا محادثاتك.</span>
+        <span class="en">Midad uses AI models that run on your own PC. Your documents and conversations stay on it, and nothing is uploaded.</span>
+        <span class="ar">يعتمد مداد على نماذج ذكاء اصطناعي تعمل على حاسوبك أنت، فتبقى عليه مستنداتك ومحادثاتك، ولا يُرفع شيء إلى أي مكان.</span>
       </p>
     </div>
     <ul class="four">
@@ -424,10 +428,16 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
         <p><span class="en">You need the internet once, to download a model. After that Midad works offline.</span><span class="ar">تحتاج إلى الإنترنت مرة واحدة لتنزيل النموذج، وبعدها يعمل مداد بلا اتصال.</span></p>
       </li>
     </ul>
-    <p class="aside">
-      <span class="en"><strong>One exception, and it is your choice.</strong> If you point Midad at a model server on another machine, your text goes to that machine. The pane tells you when that is the case.</span>
-      <span class="ar"><strong>استثناء واحد، وهو اختيارك أنت.</strong> إذا وجّهت مداد إلى خادم نماذج على جهاز آخر فسيذهب النص إلى ذلك الجهاز، واللوحة تنبّهك إلى ذلك.</span>
-    </p>
+    <div class="asides">
+      <p class="aside">
+        <span class="en"><strong>Conversations are saved on your PC only.</strong> That is why a conversation is still there after you close Office. You can switch this off in Settings, and + erases the conversation. Nothing is uploaded.</span>
+        <span class="ar"><strong>تُحفظ المحادثات على حاسوبك فقط.</strong> ولهذا تجد محادثتك كما تركتها بعد إغلاق Office. يمكنك إيقاف هذا الحفظ من الإعدادات، وزر + يمحو المحادثة. ولا يُرفع شيء إلى أي مكان.</span>
+      </p>
+      <p class="aside">
+        <span class="en"><strong>One exception, and it is your choice.</strong> If you point Midad at a model server on another machine, your text goes to that machine. The pane tells you when that is the case.</span>
+        <span class="ar"><strong>استثناء واحد، وهو اختيارك أنت.</strong> إذا وجّهت مداد إلى خادم نماذج على جهاز آخر فسيذهب النص إلى ذلك الجهاز، واللوحة تنبّهك إلى ذلك.</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -458,17 +468,19 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       <article class="app">
         <figure>
           <div class="shot"><img src="assets/screens/confirm-en.png" width="720" height="1440" loading="lazy"
-            alt="Midad in Word. Request: make the word “sales” bold and highlight it in yellow. A card reads “Midad wants to: Format every ‘sales’”, with Apply and Skip buttons."
-            data-alt-ar="مداد داخل Word. الطلب: جعل كلمة sales عريضة ومظللة بالأصفر. تظهر بطاقة تعرض التعديل المطلوب مع زرَّي التنفيذ والتخطي."></div>
+            alt="Midad in Word. Request: make the word “sales” bold and highlight it in yellow. A card reads “Midad wants to: Format every ‘sales’ (as a tracked change)”, with Apply and Skip buttons."
+            data-alt-ar="مداد داخل Word. الطلب: جعل كلمة sales عريضة ومظللة بالأصفر. تظهر بطاقة تعرض التعديل المطلوب، كتغيير متعقَّب، مع زرَّي التنفيذ والتخطي."></div>
           <figcaption><span class="en">Midad shows the change and waits for your answer.</span><span class="ar">يعرض مداد التعديل وينتظر قرارك.</span></figcaption>
         </figure>
         <div>
           <h3>Word</h3>
           <ul class="marked">
-            <li><span><span class="en">Format the whole document, the selection, or every occurrence of a word: colour, highlight, bold, italic, underline, size, font, alignment and heading styles.</span><span class="ar">تنسيق المستند كله، أو النص المحدَّد، أو كل مواضع كلمة بعينها: اللون والتظليل والخط العريض والمائل والتسطير والحجم ونوع الخط والمحاذاة وأنماط العناوين.</span></span></li>
-            <li><span><span class="en">Find and replace, insert text, insert tables.</span><span class="ar">البحث والاستبدال، وإدراج النصوص والجداول.</span></span></li>
-            <li><span><span class="en">Put an answer into the document with one click. Markdown becomes real formatting.</span><span class="ar">إدراج الإجابة في المستند بنقرة واحدة، وتتحوّل رموز Markdown إلى تنسيق حقيقي.</span></span></li>
+            <li><span><span class="en">Edits arrive as tracked changes. Accept or reject each one on Word's Review tab.</span><span class="ar">تصلك التعديلات تغييراتٍ متعقَّبة، تقبلها أو ترفضها من تبويب «مراجعة» في Word.</span></span></li>
+            <li><span><span class="en">Replies in comment threads, saying what was changed and why.</span><span class="ar">يردّ داخل سلاسل التعليقات، مبيّنًا ما الذي غيّره ولماذا.</span></span></li>
+            <li><span><span class="en">Formatting, find and replace, inserting text and tables.</span><span class="ar">التنسيق، والبحث والاستبدال، وإدراج النصوص والجداول.</span></span></li>
+            <li><span><span class="en">Puts an answer into the document with one click. Markdown becomes real formatting.</span><span class="ar">إدراج الإجابة في المستند بنقرة واحدة، وتتحوّل رموز Markdown إلى تنسيق حقيقي.</span></span></li>
           </ul>
+          <p class="needs"><span class="en">Tracked changes and comments need Microsoft 365 or Office 2024. On Word 2016, 2019 and 2021, edits are applied directly and Ctrl+Z undoes each one.</span><span class="ar">التغييرات المتعقَّبة والتعليقات تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>. وفي Word 2016 و2019 و2021 تُطبَّق التعديلات مباشرة، و<bdi dir="ltr">Ctrl+Z</bdi> يتراجع عن كل منها.</span></p>
         </div>
       </article>
 
@@ -482,10 +494,12 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
         <div>
           <h3>Excel</h3>
           <ul class="marked">
-            <li><span><span class="en">Read and write cells and formulas.</span><span class="ar">قراءة الخلايا والصيغ والكتابة فيها.</span></span></li>
-            <li><span><span class="en">Format cells, create tables, add charts.</span><span class="ar">تنسيق الخلايا، وإنشاء الجداول، وإضافة المخططات.</span></span></li>
-            <li><span><span class="en">On selected cells: Explain, Insights, Suggest a formula.</span><span class="ar">على الخلايا المحدَّدة: الشرح، واستخلاص الملاحظات، واقتراح صيغة.</span></span></li>
+            <li><span><span class="en">Explains a formula and traces where a number comes from. Cell references in the answer are clickable: a click selects the cell.</span><span class="ar">يشرح الصيغة ويتتبّع مصدر الرقم، ومراجع الخلايا في إجابته قابلة للنقر: نقرة تحدّد الخلية في الورقة.</span></span></li>
+            <li><span><span class="en">Changes assumptions without breaking formulas: it changes the input cell rather than putting a plain value over a formula.</span><span class="ar">يغيّر الافتراضات دون أن يكسر الصيغ: يعدّل خلية الإدخال ولا يضع قيمة ثابتة فوق صيغة.</span></span></li>
+            <li><span><span class="en">Finds cells showing errors such as #DIV/0! or #REF!, and corrects them.</span><span class="ar">يعثر على الخلايا التي تُظهر أخطاء مثل <bdi dir="ltr">#DIV/0!</bdi> أو <bdi dir="ltr">#REF!</bdi> ويصحّحها.</span></span></li>
+            <li><span><span class="en">Builds PivotTables, charts and tables, and writes values and formulas for whole blocks.</span><span class="ar">ينشئ الجداول المحورية (PivotTables) والمخططات والجداول، ويكتب القيم والصيغ لنطاقات كاملة.</span></span></li>
           </ul>
+          <p class="needs"><span class="en">PivotTables need Excel 2019 or later. The rest works from Excel 2016.</span><span class="ar">الجداول المحورية تتطلب Excel 2019 أو أحدث، وما عداها يعمل من Excel 2016.</span></p>
         </div>
       </article>
 
@@ -499,18 +513,49 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
         <div>
           <h3>PowerPoint</h3>
           <ul class="marked">
-            <li><span><span class="en">Read the slides.</span><span class="ar">قراءة الشرائح.</span></span></li>
-            <li><span><span class="en">Add slides and text boxes.</span><span class="ar">إضافة شرائح ومربعات نص.</span></span></li>
-            <li><span><span class="en">Format and replace text.</span><span class="ar">تنسيق النص واستبداله.</span></span></li>
+            <li><span><span class="en">Builds slides from a description, using the template's own layouts, so fonts, colours and positions come from the template.</span><span class="ar">يبني الشرائح من وصفك مستخدمًا تخطيطات القالب نفسه، فتأتي الخطوط والألوان والمواضع من القالب.</span></span></li>
+            <li><span><span class="en">Adds native shapes for simple diagrams, and native tables.</span><span class="ar">يضيف أشكالًا أصلية لرسوم توضيحية بسيطة، وجداول أصلية.</span></span></li>
+            <li><span><span class="en">Reads, formats and replaces slide text.</span><span class="ar">يقرأ نص الشرائح وينسّقه ويستبدله.</span></span></li>
           </ul>
+          <p class="needs"><span class="en">Needs Microsoft 365 or Office 2024; tables need a recent Microsoft 365. Charts are not possible in PowerPoint: see <a href="#honest">Honest notes</a>.</span><span class="ar">يتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>، والجداول تتطلب إصدارًا حديثًا من Microsoft 365. أما المخططات فغير ممكنة في PowerPoint: انظر <a href="#honest">«بصراحة»</a>.</span></p>
         </div>
       </article>
     </div>
 
     <p class="after">
-      <span class="en">The pane comes in Arabic and English with full right-to-left support, and follows the language Office is set to. Translate goes to English or to a second language of your choice.</span>
-      <span class="ar">واجهة مداد بالعربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار، وتتبع لغة Office. والترجمة تكون إلى الإنجليزية أو إلى لغة ثانية تختارها. اللقطات أعلاه مأخوذة من الواجهة الإنجليزية.</span>
+      <span class="en">The pane comes in Arabic and English with full right-to-left support, and follows the language Office is set to. Translate goes to English or to a second language of your choice. The model named in the screenshots is only an example: Midad works with any model on your PC.</span>
+      <span class="ar">واجهة مداد بالعربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار، وتتبع لغة Office. والترجمة تكون إلى الإنجليزية أو إلى لغة ثانية تختارها. اللقطات أعلاه مأخوذة من الواجهة الإنجليزية، والنموذج الظاهر فيها مجرد مثال: مداد يعمل مع أي نموذج على حاسوبك.</span>
     </p>
+  </div>
+</section>
+
+<!-- 4b. Between applications, between sessions -->
+<section class="section" id="together" aria-labelledby="h-together">
+  <div class="wrap split">
+    <div class="head">
+      <div class="sec-mark" aria-hidden="true"></div>
+      <h2 id="h-together"><span class="en">Across applications, and across sessions</span><span class="ar">بين التطبيقات، وبين الجلسات</span></h2>
+      <p class="lead">
+        <span class="en">Midad's panes can use what is open in each other, and pick up where you left off. All of it stays on your PC.</span>
+        <span class="ar">لوحات مداد تستفيد ممّا هو مفتوح في التطبيقات الأخرى، وتكمل من حيث توقفت. وكل ذلك يبقى على حاسوبك.</span>
+      </p>
+    </div>
+    <div>
+      <ul class="pairs">
+        <li>
+          <h3><span class="en">Between applications</span><span class="ar">بين التطبيقات</span></h3>
+          <p><span class="en">Open Midad in Excel and in PowerPoint. In PowerPoint's pane, tick “Use what is open in Excel”, and your next request carries a look at the workbook: “build three slides from these numbers”. It works in every direction between Word, Excel and PowerPoint. Nothing leaves the PC, and content is used only when you tick the box.</span><span class="ar">افتح مداد في Excel وفي PowerPoint. في لوحة PowerPoint ضع علامة على «استخدم ما هو مفتوح في Excel»، فيحمل طلبك التالي نظرة على المصنف: «ابنِ ثلاث شرائح من هذه الأرقام». ويعمل ذلك في كل الاتجاهات بين Word وExcel وPowerPoint. لا يغادر شيء حاسوبك، ولا يُستخدم المحتوى إلا حين تضع العلامة.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Remembers the conversation</span><span class="ar">يتذكّر المحادثة</span></h3>
+          <p><span class="en">The conversation is kept when you close Office and is there again when you reopen the pane, one conversation per application. It is stored on your PC only. + starts a fresh conversation and erases the old one, and a setting switches remembering off.</span><span class="ar">تبقى المحادثة محفوظة حين تغلق Office، وتجدها كما هي عند فتح اللوحة من جديد؛ محادثة واحدة لكل تطبيق. تُحفظ على حاسوبك فقط. زر + يبدأ محادثة جديدة ويمحو السابقة، وخيار في الإعدادات يوقف التذكّر.</span></p>
+        </li>
+      </ul>
+      <p class="after">
+        <span class="en">You can also attach a file with the paper-clip button: text, CSV, Markdown, JSON or Word (.docx). Its text goes with your next message. Excel (.xlsx) and PDF files cannot be attached.</span>
+        <span class="ar">ويمكنك إرفاق ملف بزر مشبك الورق: نص أو CSV أو Markdown أو JSON أو Word <bdi dir="ltr">(.docx)</bdi>، فيُرسَل نصّه مع رسالتك التالية. أما ملفات Excel <bdi dir="ltr">(.xlsx)</bdi> وPDF فلا يمكن إرفاقها.</span>
+      </p>
+    </div>
   </div>
 </section>
 
@@ -531,7 +576,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       <li>
         <span class="num" aria-hidden="true">2</span>
         <h3><span class="en">Get a model</span><span class="ar">احصل على نموذج</span></h3>
-        <p><span class="en">Choose “Get an AI model” at the end of Setup, or later from the Start menu. It installs Ollama and downloads a model that fits your PC's memory. One click, no command line.</span><span class="ar">اختر <bdi class="nw">«Get an AI model»</bdi> في نهاية الإعداد، أو لاحقًا من قائمة «ابدأ»، فيُثبَّت Ollama ويُنزَّل نموذج يناسب ذاكرة حاسوبك. نقرة واحدة، دون سطر أوامر.</span></p>
+        <p><span class="en">Choose “Get an AI model” at the end of Setup, or later from the Start menu. It installs Ollama and downloads a model that fits your PC's memory. One click, no command line. Any other model on your PC works too.</span><span class="ar">اختر <bdi class="nw" dir="ltr">«Get an AI model»</bdi> في نهاية الإعداد، أو لاحقًا من قائمة «ابدأ»، فيُثبَّت Ollama ويُنزَّل نموذج يناسب ذاكرة حاسوبك. نقرة واحدة، دون سطر أوامر. وأي نموذج آخر على حاسوبك يعمل كذلك.</span></p>
       </li>
       <li>
         <span class="num" aria-hidden="true">3</span>
@@ -565,8 +610,8 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
         <p><span class="en">By default each edit is shown first: “Midad wants to: …”, with Apply and Skip. One click turns the question off if you prefer.</span><span class="ar">يعرض مداد افتراضيًّا كل تعديل قبل إجرائه: «مداد يريد أن ينفّذ: …»، ولك أن تختار «تنفيذ» أو «تخطٍّ». وبنقرة واحدة توقف هذا السؤال إن شئت.</span></p>
       </li>
       <li>
-        <h3><span class="en">Ctrl+Z undoes it</span><span class="ar"><bdi>Ctrl+Z</bdi> يتراجع عنه</span></h3>
-        <p><span class="en">Changed your mind after applying? Ctrl+Z in the document undoes Midad's edits.</span><span class="ar">غيّرت رأيك بعد التنفيذ؟ اضغط <bdi>Ctrl+Z</bdi> داخل المستند فتتراجع عن تعديلات مداد.</span></p>
+        <h3><span class="en">Ctrl+Z undoes it</span><span class="ar"><bdi dir="ltr">Ctrl+Z</bdi> يتراجع عنه</span></h3>
+        <p><span class="en">Changed your mind after applying? Ctrl+Z in the document undoes Midad's edits.</span><span class="ar">غيّرت رأيك بعد التنفيذ؟ اضغط <bdi dir="ltr">Ctrl+Z</bdi> داخل المستند فتتراجع عن تعديلات مداد.</span></p>
       </li>
       <li>
         <h3><span class="en">Any local model</span><span class="ar">يعمل مع أي نموذج</span></h3>
@@ -587,13 +632,13 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       <div class="sec-mark" aria-hidden="true"></div>
       <h2 id="h-models"><span class="en">Models it works with</span><span class="ar">النماذج التي يعمل معها</span></h2>
       <p class="lead">
-        <span class="en">Midad talks to a model server on your PC. Use the one you already have, or let Setup install Ollama for you.</span>
-        <span class="ar">يتصل مداد بخادم نماذج على حاسوبك. استخدم ما لديك، أو دع الإعداد يثبّت Ollama لك.</span>
+        <span class="en">Midad works with any model on your PC. Every model of every running model server is listed, and you choose. Results vary with the model's size.</span>
+        <span class="ar">يعمل مداد مع أي نموذج على حاسوبك: تُعرض عليك كل النماذج في كل خادم نماذج يعمل، وتختار منها. وتتفاوت النتائج بحسب حجم النموذج.</span>
       </p>
     </div>
     <div>
       <ul class="models">
-        <li><span class="name">Ollama</span><span class="what"><span class="en">The easiest route. “Get an AI model” installs it for you.</span><span class="ar">الطريق الأسهل؛ يثبّته لك خيار <bdi class="nw">«Get an AI model»</bdi>.</span></span></li>
+        <li><span class="name">Ollama</span><span class="what"><span class="en">The easiest route. “Get an AI model” installs it for you.</span><span class="ar">الطريق الأسهل؛ يثبّته لك خيار <bdi class="nw" dir="ltr">«Get an AI model»</bdi>.</span></span></li>
         <li><span class="name">LM Studio</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
         <li><span class="name">llama.cpp</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
         <li><span class="name">Jan</span><span class="what"><span class="en">Start its local server.</span><span class="ar">شغّل خادمه المحلي.</span></span></li>
@@ -622,7 +667,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       <ul class="honest-list">
         <li>
           <h3><span class="en">Windows will show a SmartScreen warning</span><span class="ar">سيعرض Windows تحذير SmartScreen</span></h3>
-          <p><span class="en">The installer is not code-signed yet, so Windows SmartScreen warns you on first run. Choose “More info”, then “Run anyway”.</span><span class="ar">برنامج الإعداد غير موقَّع رقميًّا بعد، ولذلك يظهر تحذير SmartScreen عند أول تشغيل. اختر «مزيد من المعلومات» <bdi class="nw">(More info)</bdi> ثم «التشغيل على أي حال» <bdi class="nw">(Run anyway)</bdi>.</span></p>
+          <p><span class="en">The installer is not code-signed yet, so Windows SmartScreen warns you on first run. Choose “More info”, then “Run anyway”.</span><span class="ar">برنامج الإعداد غير موقَّع رقميًّا بعد، ولذلك يظهر تحذير SmartScreen عند أول تشغيل. اختر «مزيد من المعلومات» <bdi class="nw" dir="ltr">(More info)</bdi> ثم «التشغيل على أي حال» <bdi class="nw" dir="ltr">(Run anyway)</bdi>.</span></p>
         </li>
         <li>
           <h3><span class="en">It is not in Microsoft AppSource</span><span class="ar">غير متوفر في متجر Microsoft AppSource</span></h3>
@@ -630,15 +675,23 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
         </li>
         <li>
           <h3><span class="en">Small local models make mistakes</span><span class="ar">النماذج المحلية الصغيرة تخطئ</span></h3>
-          <p><span class="en">Quality depends on the model you choose. That is why edits are confirmed first.</span><span class="ar">تتوقف الجودة على النموذج الذي تختاره، ولهذا يُعرض عليك كل تعديل لتأكيده أولًا.</span></p>
+          <p><span class="en">Results vary with the model's size. A small model handles one clear instruction at a time; a larger one handles requests with several parts. Every change is shown first, so a wrong proposal costs one click on Skip.</span><span class="ar">تتفاوت النتائج بحسب حجم النموذج: الصغير يُحسن تنفيذ تعليمة واحدة واضحة في كل مرة، والأكبر يتعامل مع الطلبات المتعددة الأجزاء. ولأن كل تعديل يُعرض عليك أولًا، فالاقتراح الخاطئ لا يكلّفك أكثر من نقرة على «تخطٍّ».</span></p>
+        </li>
+        <li>
+          <h3><span class="en">PowerPoint charts cannot be created</span><span class="ar">لا يمكن إنشاء مخططات في PowerPoint</span></h3>
+          <p><span class="en">Microsoft's add-in interface for PowerPoint has no chart commands at all, so no add-in can create or edit a chart there. Midad puts the numbers on a slide as a native table instead. For a chart, have Midad make it in Excel and paste it.</span><span class="ar">واجهة الوظائف الإضافية التي توفّرها Microsoft لـPowerPoint خالية تمامًا من أوامر المخططات، فلا تستطيع أي وظيفة إضافية إنشاء مخطط فيه أو تعديله. يضع مداد الأرقام على الشريحة في جدول أصلي بدلًا من ذلك؛ وإن أردت مخططًا فاطلب من مداد إنشاءه في Excel ثم الصقه.</span></p>
+        </li>
+        <li>
+          <h3><span class="en">Some features need Microsoft 365 or Office 2024</span><span class="ar">بعض المزايا تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi></span></h3>
+          <p><span class="en">Tracked changes, comment replies and slides built on the template's layouts need Microsoft 365 or Office 2024, and so do PowerPoint's other slide commands. On Word 2016, 2019 and 2021, edits are still applied directly and Ctrl+Z undoes each one. A command your Office does not support is simply not offered; the self-check lists what yours offers.</span><span class="ar">التغييرات المتعقَّبة والردّ على التعليقات وبناء الشرائح على تخطيطات القالب تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>، ومثلها بقية أوامر الشرائح في PowerPoint. وفي Word 2016 و2019 و2021 تُطبَّق التعديلات مباشرة، و<bdi dir="ltr">Ctrl+Z</bdi> يتراجع عن كل منها. والأمر الذي لا يدعمه إصدارك لا يُعرَض أصلًا، وشاشة الفحص الذاتي تبيّن ما يتيحه Office لديك.</span></p>
         </li>
         <li>
           <h3><span class="en">Windows only, for now</span><span class="ar">على Windows فقط، حاليًّا</span></h3>
           <p><span class="en">There is no Mac version and no support for Office on the web yet.</span><span class="ar">لا توجد بعدُ نسخة لنظام Mac، ولا دعم لـOffice على الويب.</span></p>
         </li>
         <li>
-          <h3><span class="en">Testing inside real Office is still limited</span><span class="ar">الاختبار داخل Office نفسه ما زال محدودًا</span></h3>
-          <p><span class="en">Midad is tested automatically: unit tests, browser tests, and a real install, upgrade and uninstall on Windows in CI. Testing inside real Office has so far been limited to a few PCs.</span><span class="ar">يُختبر مداد آليًّا: اختبارات للوحدات، واختبارات في المتصفح، وتثبيت وترقية وإزالة فعلية على Windows ضمن التكامل المستمر. أما الاختبار داخل Office نفسه فاقتصر حتى الآن على عدد قليل من الحواسيب.</span></p>
+          <h3><span class="en">Not yet run inside real Office</span><span class="ar">لم يُجرَّب بعدُ داخل Office الحقيقي</span></h3>
+          <p><span class="en">Midad is tested automatically: unit tests, browser tests, tests that check the exact Office calls against a recording stand-in for Office, and a real install, upgrade and uninstall on Windows in CI. The capabilities described on this page have not yet been run inside real Office.</span><span class="ar">يُختبر مداد آليًّا: اختبارات للوحدات، واختبارات في المتصفح، واختبارات تتحقق من نداءات Office نفسها أمام بديل يسجّلها، وتثبيت وترقية وإزالة فعلية على Windows ضمن التكامل المستمر. أما القدرات المذكورة في هذه الصفحة فلم تُشغَّل بعدُ داخل Office الحقيقي.</span></p>
         </li>
       </ul>
     </div>
@@ -663,7 +716,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       </details>
       <details>
         <summary><span><span class="en">What PC do I need?</span><span class="ar">ما مواصفات الحاسوب المطلوبة؟</span></span></summary>
-        <p><span class="en">Windows 10 or 11, and Microsoft Office 2016 or later (Microsoft 365, 2019, 2021 or 2024), 32- or 64-bit. For the AI model, 8 GB of RAM is a comfortable minimum; 16 GB or more, or a GPU, makes it faster.</span><span class="ar">Windows 10 أو 11، وMicrosoft Office 2016 أو أحدث (Microsoft 365 أو 2019 أو 2021 أو 2024)، بنسخة 32 أو 64 بت. وللنموذج: 8 غيغابايت من الذاكرة حدٌّ أدنى مريح، و16 غيغابايت فأكثر أو بطاقة رسوميات تجعله أسرع.</span></p>
+        <p><span class="en">Windows 10 or 11, and Microsoft Office 2016 or later (Microsoft 365, 2019, 2021 or 2024), 32- or 64-bit. For the AI model, 8 GB of RAM is a comfortable minimum; 16 GB or more, or a GPU, makes it faster. Some features need Microsoft 365 or Office 2024; see Honest notes.</span><span class="ar">Windows 10 أو 11، وMicrosoft Office 2016 أو أحدث (Microsoft 365 أو 2019 أو 2021 أو 2024)، بنسخة 32 أو 64 بت. وللنموذج: 8 غيغابايت من الذاكرة حدٌّ أدنى مريح، و16 غيغابايت فأكثر أو بطاقة رسوميات تجعله أسرع. وبعض المزايا تتطلب <bdi class="nw" dir="ltr">Microsoft 365</bdi> أو <bdi class="nw" dir="ltr">Office 2024</bdi>؛ انظر قسم «بصراحة».</span></p>
       </details>
       <details>
         <summary><span><span class="en">Does it work in Arabic?</span><span class="ar">هل يدعم العربية؟</span></span></summary>
@@ -679,7 +732,7 @@ html[lang="ar"] .marked>li::before{margin-block-start:.72em}
       </details>
       <details>
         <summary><span><span class="en">Which model should I use?</span><span class="ar">أي نموذج أستخدم؟</span></span></summary>
-        <p><span class="en">If you are not sure, use “Get an AI model”: it installs Ollama and downloads a model that fits your PC's memory. Midad also works with models on LM Studio, llama.cpp, Jan or any OpenAI-compatible server. Small models make more mistakes, and quality depends on the model you choose. The self-check tells you whether the chosen model can edit documents.</span><span class="ar">إن لم تكن متأكدًا فاستخدم <bdi class="nw">«Get an AI model»</bdi>: يثبّت Ollama وينزّل نموذجًا يناسب ذاكرة حاسوبك. ويعمل مداد كذلك مع النماذج على LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع OpenAI. النماذج الصغيرة أكثر خطأً، والجودة تتوقف على اختيارك؛ وشاشة الفحص الذاتي تبيّن لك هل يستطيع النموذج المختار تعديل المستندات.</span></p>
+        <p><span class="en">Any model on your PC works. Midad lists every model of every running model server (Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server), and you choose. Results vary with the model's size: a small model handles one clear instruction at a time, a larger one handles requests with several parts. If you have no model yet, “Get an AI model” downloads one that fits your PC's memory. The self-check tells you whether the chosen model can edit documents.</span><span class="ar">أي نموذج على حاسوبك يصلح. يعرض مداد كل النماذج في كل خادم نماذج يعمل (Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع OpenAI)، وتختار منها. وتتفاوت النتائج بحسب حجم النموذج: الصغير يُحسن تعليمة واحدة واضحة في كل مرة، والأكبر يتعامل مع الطلبات المتعددة الأجزاء. وإن لم يكن لديك نموذج بعد، فخيار <bdi class="nw" dir="ltr">«Get an AI model»</bdi> ينزّل نموذجًا يناسب ذاكرة حاسوبك. وشاشة الفحص الذاتي تبيّن لك هل يستطيع النموذج المختار تعديل المستندات.</span></p>
       </details>
     </div>
   </div>

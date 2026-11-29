@@ -389,15 +389,16 @@ Midad speaks in a plain, calm, concrete voice. It says what the product does and
 | "Your documents and conversations never leave your PC." | "Military-grade privacy." |
 | "Works offline once a model is downloaded." | "Works anywhere, any time." |
 | "Small local models make mistakes, so Midad asks before each change." | "Flawless edits, every time." |
-| "Testing inside real Office is so far limited to a few PCs." | "Tested on all versions of Office." |
+| "Covered by automated tests; not yet run inside real Office." | "Tested on all versions of Office." |
 | "Free and open source, under the MIT licence." | "The best AI add-in for Office", or any comparison with a named competitor's features. |
 
 More guidance:
 
 - Name the thing. Write "bold, highlight, heading styles", not "powerful formatting".
-- Give the limit next to the claim. If you write "edits the document directly", also write "asks first by default".
+- Give the limit next to the claim. If you write "edits arrive as tracked changes", also write "needs Microsoft 365 or Office 2024".
 - Never write testimonials, user numbers, benchmarks, awards or press quotes. None exist.
 - Do not promise future features. Describe what is in the current release.
+- Do not recommend a particular model. Midad works with any model on the PC, and quality varies with the model's size.
 - Words to avoid: revolutionary, game-changing, unleash, supercharge, seamless, magic, effortless.
 
 <div dir="rtl" lang="ar">
@@ -411,15 +412,16 @@ More guidance:
 | «مستنداتك ومحادثاتك لا تغادر جهازك.» | «خصوصية بمعايير عسكرية.» |
 | «يعمل دون إنترنت بعد تنزيل النموذج.» | «يعمل في أي مكان وأي وقت.» |
 | «النماذج المحلية الصغيرة تخطئ، ولذلك يستأذنك مداد قبل كل تعديل.» | «تعديلات خالية من الأخطاء دائمًا.» |
-| «الاختبار داخل Office الحقيقي اقتصر حتى الآن على أجهزة قليلة.» | «مُختبَر على جميع إصدارات Office.» |
+| «تغطيه اختبارات آلية، ولم يُشغَّل بعد داخل Office الحقيقي.» | «مُختبَر على جميع إصدارات Office.» |
 | «مجاني ومفتوح المصدر، برخصة MIT.» | «أفضل إضافة ذكاء اصطناعي لـ Office»، أو أي مقارنة بمزايا منافس مسمّى. |
 
 إرشادات إضافية:
 
 - نسمّي الشيء باسمه. نكتب «الخط العريض والتظليل وأنماط العناوين»، لا «تنسيق خارق».
-- نذكر الحدّ بجوار الادّعاء. إذا كتبنا «يعدّل المستند مباشرة» كتبنا معه «ويستأذن أولًا في الوضع الافتراضي».
+- نذكر الحدّ بجوار الادّعاء. إذا كتبنا «تصل التعديلات تغييراتٍ متعقَّبة» كتبنا معه «ويتطلب ذلك Microsoft 365 أو Office 2024».
 - لا نكتب شهادات مستخدمين ولا أعداد مستخدمين ولا قياسات أداء ولا جوائز ولا اقتباسات صحفية. لا شيء منها موجود.
 - لا نَعِد بمزايا مستقبلية. نصف ما في الإصدار الحالي.
+- لا نرشّح نموذجًا بعينه. «مداد» يعمل مع أي نموذج على الجهاز، والجودة تتفاوت بحسب حجم النموذج.
 - نكتب بعربية فصيحة معاصرة يفهمها القارئ في كل بلد عربي، ونخاطبه بصيغة المفرد: «جهازك»، «مستندك».
 - كلمات نتجنبها: ثوري، خارق، مذهل، سحري، غير مسبوق، يغيّر قواعد اللعبة، أطلق العنان.
 
@@ -435,9 +437,9 @@ Everything written about Midad should support one of three messages.
 
 | Pillar | What we say | What backs it |
 | --- | --- | --- |
-| **Private** | It never leaves your PC. | The model runs on the user's own PC through a local model server. No account, no subscription, no telemetry, no cloud. Works offline once a model is downloaded. |
-| **Practical** | It works inside the tools you already use. It edits for you, and asks first. | A task pane inside Word, Excel and PowerPoint. Quick actions on the selection. Direct edits by plain request, each confirmed by default, and undone with Ctrl+Z. |
-| **Honest** | It is open source, and it says what it cannot do. | MIT licence, public code. The limits are stated plainly: Windows only, not in AppSource, installer not code-signed yet, small models make mistakes. |
+| **Private** | It never leaves your PC. | Works with any model on the user's own PC through a local model server. No account, no subscription, no telemetry, no cloud. Conversations are saved on that PC only, and saving can be switched off. Works offline once a model is downloaded. |
+| **Practical** | It works inside the tools you already use. It edits for you, and asks first. | A task pane inside Word, Excel and PowerPoint. Word edits arrive as tracked changes to accept or reject. Excel answers carry clickable cell references. PowerPoint slides use the template's own layouts. Each change is confirmed by default. |
+| **Honest** | It is open source, and it says what it cannot do. | MIT licence, public code. The limits are stated plainly: Windows only; some features need Microsoft 365 or Office 2024; no PowerPoint charts; not yet run inside real Office; not in AppSource; installer not code-signed yet; quality varies with the model's size. |
 
 One precision belongs with the first pillar. If a user points Midad at a model server on another machine, text goes to that machine, and the pane says so. When you write "never leaves your PC", you are describing the normal setup, where the model server runs on the same PC.
 
@@ -449,9 +451,9 @@ One precision belongs with the first pillar. If a user points Midad at a model s
 
 | الركيزة | ما نقوله | ما يسنده |
 | --- | --- | --- |
-| **خاص** | لا شيء يغادر جهازك. | النموذج يعمل على جهاز المستخدم نفسه عبر خادم نماذج محلي. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. ويعمل دون إنترنت بعد تنزيل النموذج. |
-| **عملي** | يعمل داخل الأدوات التي تستعملها أصلًا. يعدّل عنك، ويستأذنك أولًا. | لوحة جانبية داخل Word وExcel وPowerPoint. إجراءات سريعة على النص المحدَّد. تعديلات مباشرة بطلب بسيط، يُستأذن في كل منها افتراضيًّا، ويُتراجَع عنها بـ Ctrl+Z. |
-| **صادق** | مفتوح المصدر، ويقول ما لا يستطيعه. | رخصة MIT وشيفرة منشورة. والحدود مذكورة بوضوح: Windows فقط، غير متوفر في AppSource، برنامج التثبيت غير موقَّع رقميًّا بعد، والنماذج الصغيرة تخطئ. |
+| **خاص** | لا شيء يغادر جهازك. | يعمل مع أي نموذج على جهاز المستخدم نفسه عبر خادم نماذج محلي. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. المحادثات تُحفَظ على ذلك الجهاز وحده، ويمكن إيقاف حفظها. ويعمل دون إنترنت بعد تنزيل النموذج. |
+| **عملي** | يعمل داخل الأدوات التي تستعملها أصلًا. يعدّل عنك، ويستأذنك أولًا. | لوحة جانبية داخل Word وExcel وPowerPoint. تعديلات Word تصل تغييراتٍ متعقَّبة تُقبَل أو تُرفَض. إجابات Excel فيها مراجع خلايا تُنقر. شرائح PowerPoint تُبنى بتخطيطات القالب نفسه. ويُستأذن في كل تعديل افتراضيًّا. |
+| **صادق** | مفتوح المصدر، ويقول ما لا يستطيعه. | رخصة MIT وشيفرة منشورة. والحدود مذكورة بوضوح: Windows فقط؛ بعض المزايا يتطلب Microsoft 365 أو Office 2024؛ لا مخططات في PowerPoint؛ لم يُشغَّل بعد داخل Office الحقيقي؛ غير متوفر في AppSource؛ برنامج التثبيت غير موقَّع رقميًّا بعد؛ والجودة تتفاوت بحسب حجم النموذج. |
 
 وللركيزة الأولى تدقيق لا بد منه: إذا وجّه المستخدم «مداد» إلى خادم نماذج على جهاز آخر، ذهب النص إلى ذلك الجهاز، واللوحة تنبّه إلى ذلك. فعبارة «لا شيء يغادر جهازك» تصف الإعداد المعتاد، حيث يعمل خادم النماذج على الجهاز نفسه.
 
@@ -471,31 +473,31 @@ Use these descriptions as they are. Do not add claims to them.
 
 ### 25 words · 25 كلمة
 
-> Midad is a free, open-source add-in that puts private AI inside Word, Excel and PowerPoint on Windows. It runs on your PC; documents stay there.
+> Midad is a free, open-source add-in: private AI inside Word, Excel and PowerPoint on Windows. It uses any model on your PC; documents stay there.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. يعمل كليًّا على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك.
+> «مداد» إضافة مجانية مفتوحة المصدر تضع ذكاءً اصطناعيًّا خاصًّا داخل Word وExcel وPowerPoint على Windows. يعمل مع أي نموذج على جهازك أنت، فتبقى مستنداتك عليه.
 
 </div>
 
 ### 50 words · 50 كلمة
 
-> Midad is a free, open-source add-in for Microsoft Word, Excel and PowerPoint on Windows. It answers questions about the open document, rewrites, proofreads, translates and summarises, and can edit the document for you after asking. The AI model runs on your own PC, so documents and conversations never leave it.
+> Midad is a free, open-source add-in for Word, Excel and PowerPoint on Windows. It makes Word edits as tracked changes, explains Excel formulas, and builds slides in your template. It works with any model on your PC, so documents never leave it. Some features need Microsoft 365 or Office 2024.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» إضافة مجانية مفتوحة المصدر لبرامج Word وExcel وPowerPoint على Windows. يجيب عن أسئلتك حول المستند المفتوح، ويعيد صياغة النص ويدقّقه ويترجمه ويلخّصه، ويعدّل المستند بطلب منك بعد أن يستأذنك. نموذج الذكاء الاصطناعي يعمل على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك، ولا حاجة إلى حساب ولا اشتراك ولا سحابة.
+> «مداد» إضافة مجانية مفتوحة المصدر لبرامج Word وExcel وPowerPoint على Windows. يسجّل تعديلاته في Word تغييراتٍ متعقَّبة تقبلها أو ترفضها، ويشرح معادلات Excel ويتتبّع مصدر أرقامها، ويبني الشرائح بتخطيطات قالبك. يعمل مع أي نموذج على جهازك أنت، فلا تغادره مستنداتك ولا محادثاتك. وبعض المزايا يتطلب Microsoft 365 أو Office 2024.
 
 </div>
 
 ### 100 words · 100 كلمة
 
-> Midad (Arabic for "ink") is a free, open-source add-in for Microsoft Word, Excel and PowerPoint on Windows, made by Phenix. It chats, answers questions about the open document, rewrites, proofreads, translates and summarises selected text, and can edit the document directly, asking before each change by default. It uses AI models that run on your own PC through Ollama, LM Studio, llama.cpp, Jan or any OpenAI-compatible server, and works offline once a model is downloaded. No account, no subscription, no telemetry, no cloud. The interface comes in Arabic and English with full right-to-left support. Midad is not affiliated with Microsoft.
+> Midad (Arabic for "ink") is a free, open-source add-in for Word, Excel and PowerPoint on Windows, made by Phenix. In Word, edits arrive as tracked changes you accept or reject, and it replies in comment threads. In Excel, it explains formulas, traces numbers through clickable cell references, and changes assumptions without breaking formulas. In PowerPoint, it builds slides with the template's own layouts. It works with any model on your PC, and quality varies with the model's size. Tracked changes, comments and template layouts need Microsoft 365 or Office 2024. No account, no telemetry, no cloud. Not affiliated with Microsoft.
 
 <div dir="rtl" lang="ar">
 
-> «مداد» (ومعناه الحبر) إضافة مجانية مفتوحة المصدر من «فينكس» لبرامج Word وExcel وPowerPoint على Windows. يحاورك ويجيب عن أسئلتك حول المستند المفتوح، ويعيد صياغة النص المحدَّد ويدقّقه ويترجمه ويلخّصه، ويستطيع تعديل المستند مباشرة، ويستأذنك قبل كل تعديل في الوضع الافتراضي. يعتمد على نماذج ذكاء اصطناعي تعمل على جهازك أنت عبر Ollama أو LM Studio أو llama.cpp أو Jan أو أي خادم متوافق مع واجهة OpenAI، ويعمل دون إنترنت بعد تنزيل النموذج. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. وواجهته متاحة بالعربية والإنجليزية مع دعم كامل للكتابة من اليمين إلى اليسار. و«مداد» منتج مستقل لا يتبع شركة Microsoft.
+> «مداد» (ومعناه الحبر) إضافة مجانية مفتوحة المصدر من «فينكس» لبرامج Word وExcel وPowerPoint على Windows. في Word تصل تعديلاته تغييراتٍ متعقَّبة تقبلها أو ترفضها، ويردّ في سلاسل التعليقات بما غيّره وسببه. وفي Excel يشرح المعادلات، ويتتبّع مصدر كل رقم بمراجع خلايا تُنقر، ويغيّر الافتراضات دون أن يكسر المعادلات. وفي PowerPoint يبني الشرائح بتخطيطات القالب نفسه وخطوطه وألوانه. يعمل مع أي نموذج على جهازك أنت، وتتفاوت الجودة بحسب حجم النموذج. تتطلب التغييرات المتعقَّبة والتعليقات وتخطيطات القالب Microsoft 365 أو Office 2024. واجهته عربية وإنجليزية. لا حساب ولا اشتراك ولا جمع لبيانات الاستخدام ولا سحابة. و«مداد» منتج مستقل لا يتبع شركة Microsoft.
 
 </div>
 

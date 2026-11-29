@@ -113,7 +113,7 @@
     "host": "Excel",
     "prompt": "What does this sheet contain?",
     "expect": {
-      "answer": "قلم|دفتر|product|price|المنتج|السعر|quantity|item",
+      "answer": "قلم|دفتر|product|price|منتج|سعر|أسعار|كمي|quantit|item",
       "noEdits": true
     }
   },
