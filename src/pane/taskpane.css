@@ -71,6 +71,7 @@ button.mini:hover{background:#e8eafb;border-color:#b9bfee}
 .welcome ol{margin:0 0 9px;padding:0 20px}
 .welcome li{margin-bottom:7px}
 .muted{color:#666a7d}
+.welcome p.easy{padding:8px 10px;border-radius:9px;background:#fbf1d9;color:#4d3500}
 code.cmd{display:inline-block;direction:ltr;margin:3px 0;padding:2px 7px;background:#1b1c24;color:#f2f0ea;border-radius:5px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
 button.example{display:block;width:100%;margin-bottom:6px;padding:8px 10px;border:1px solid #e3e1da;border-radius:9px;background:#fff;text-align:start;color:#26318f}
 button.example:hover{border-color:#b9bfee;background:#f4f5fd}
@@ -157,5 +158,5 @@ html[data-theme=dark] button.chip,html[data-theme=dark] button.example,html[data
 html[data-theme=dark] button.chip:hover,html[data-theme=dark] button.example:hover,html[data-theme=dark] button.mini:hover{background:#343a78;border-color:#5560c9;color:#fff}
 html[data-theme=dark] button.primary,html[data-theme=dark] button.send{background:#4756d6;border-color:#4756d6;color:#fff}
 html[data-theme=dark] button.send.stop{background:#c4443c}
-html[data-theme=dark] .note{background:#45360f;color:#f6dfa6}
+html[data-theme=dark] .note,html[data-theme=dark] .welcome p.easy{background:#45360f;color:#f6dfa6}
 html[data-theme=dark] p.note{background:#262a4d;color:#c9cfff}

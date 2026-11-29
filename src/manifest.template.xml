@@ -1,38 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Midad add-in manifest template. The installer fills {{ID}}, {{HOST}}, {{VERSION}} and {{BASE}} and writes one
+     manifest per Office application. The add-in is served by Midad's own service on this PC ({{BASE}}). -->
 <OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
-  <Id>d24de1a6-cce6-4175-abde-b9215579b21f</Id>
-  <Version>1.0.0.0</Version>
-  <ProviderName>Local AI</ProviderName>
-  <DefaultLocale>ar-SA</DefaultLocale>
-  <DisplayName DefaultValue="المساعد المحلي (AI)"/>
-  <Description DefaultValue="مساعد ذكاء اصطناعي يعمل محليًا عبر Ollama أو LM Studio بدون إنترنت"/>
-  <IconUrl DefaultValue="https://localhost:3443/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://localhost:3443/assets/icon-64.png"/>
-  <SupportUrl DefaultValue="https://localhost:3443/"/>
+  <Id>{{ID}}</Id>
+  <Version>{{VERSION}}</Version>
+  <ProviderName>Phenix</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Midad">
+    <Override Locale="ar-SA" Value="مداد"/>
+  </DisplayName>
+  <Description DefaultValue="Private AI assistant that runs entirely on this PC, with Ollama, LM Studio or any local model server.">
+    <Override Locale="ar-SA" Value="مساعد ذكاء اصطناعي خاص يعمل كليًّا على هذا الجهاز، مع Ollama أو LM Studio أو أي خادم نماذج محلي."/>
+  </Description>
+  <IconUrl DefaultValue="{{BASE}}/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{BASE}}/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="{{REPO}}"/>
   <AppDomains>
-    <AppDomain>https://localhost:3443</AppDomain>
+    <AppDomain>{{BASE}}</AppDomain>
   </AppDomains>
   <Hosts>
-    <Host Name="Document"/>
+    <Host Name="{{HOST}}"/>
   </Hosts>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://localhost:3443/taskpane.html"/>
+    <SourceLocation DefaultValue="{{BASE}}/taskpane.html"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
     <Hosts>
-      <Host xsi:type="Document">
+      <Host xsi:type="{{HOST}}">
         <DesktopFormFactor>
           <ExtensionPoint xsi:type="PrimaryCommandSurface">
             <OfficeTab id="TabHome">
-              <Group id="LocalAIGroup">
+              <Group id="MidadGroup">
                 <Label resid="GroupLabel"/>
                 <Icon>
                   <bt:Image size="16" resid="Icon.16"/>
                   <bt:Image size="32" resid="Icon.32"/>
                   <bt:Image size="80" resid="Icon.80"/>
                 </Icon>
-                <Control xsi:type="Button" id="LocalAIButton">
+                <Control xsi:type="Button" id="MidadButton">
                   <Label resid="ButtonLabel"/>
                   <Supertip>
                     <Title resid="ButtonLabel"/>
@@ -44,7 +50,7 @@
                     <bt:Image size="80" resid="Icon.80"/>
                   </Icon>
                   <Action xsi:type="ShowTaskpane">
-                    <TaskpaneId>LocalAIPane</TaskpaneId>
+                    <TaskpaneId>MidadPane</TaskpaneId>
                     <SourceLocation resid="Pane.Url"/>
                   </Action>
                 </Control>
@@ -56,19 +62,25 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://localhost:3443/assets/icon-16.png"/>
-        <bt:Image id="Icon.32" DefaultValue="https://localhost:3443/assets/icon-32.png"/>
-        <bt:Image id="Icon.80" DefaultValue="https://localhost:3443/assets/icon-80.png"/>
+        <bt:Image id="Icon.16" DefaultValue="{{BASE}}/assets/icon-16.png"/>
+        <bt:Image id="Icon.32" DefaultValue="{{BASE}}/assets/icon-32.png"/>
+        <bt:Image id="Icon.80" DefaultValue="{{BASE}}/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Pane.Url" DefaultValue="https://localhost:3443/taskpane.html"/>
+        <bt:Url id="Pane.Url" DefaultValue="{{BASE}}/taskpane.html"/>
       </bt:Urls>
       <bt:ShortStrings>
-        <bt:String id="GroupLabel" DefaultValue="الذكاء الاصطناعي"/>
-        <bt:String id="ButtonLabel" DefaultValue="المساعد المحلي"/>
+        <bt:String id="GroupLabel" DefaultValue="Midad">
+          <bt:Override Locale="ar-SA" Value="مداد"/>
+        </bt:String>
+        <bt:String id="ButtonLabel" DefaultValue="Midad">
+          <bt:Override Locale="ar-SA" Value="مداد"/>
+        </bt:String>
       </bt:ShortStrings>
       <bt:LongStrings>
-        <bt:String id="ButtonTip" DefaultValue="افتح لوحة المساعد المحلي (Ollama / LM Studio)"/>
+        <bt:String id="ButtonTip" DefaultValue="Open Midad, the private AI assistant that runs on this PC.">
+          <bt:Override Locale="ar-SA" Value="افتح مداد، المساعد الذكي الخاص الذي يعمل على هذا الجهاز."/>
+        </bt:String>
       </bt:LongStrings>
     </Resources>
   </VersionOverrides>

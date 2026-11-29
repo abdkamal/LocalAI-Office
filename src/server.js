@@ -271,6 +271,17 @@ function publicConfig() {
 }
 
 // ------------------------------------------------------------------ router
+// Midad.exe stops this service when no Office application is open and nobody has used it for a while.
+// It learns about use from this file's timestamp (touched at most every 20 s; it holds nothing).
+const ACTIVITY = path.join(DATA, 'activity');
+let lastTouch = 0;
+function touch() {
+  const now = Date.now();
+  if (now - lastTouch < 20000) return;
+  lastTouch = now;
+  fs.writeFile(ACTIVITY, '', () => {});
+}
+
 let clientLogs = 0;
 setInterval(() => { clientLogs = 0; }, 60000).unref();
 
@@ -294,6 +305,7 @@ function route(req, res) {
   const pathOnly = url.split('?')[0];
 
   if (pathOnly === '/api/health') return sendJson(res, 200, { ok: true, name: NAME, version: product.version });
+  touch();
   if (pathOnly === '/api/config') return sendJson(res, 200, publicConfig());
   if (pathOnly === '/api/status') {
     return Promise.all(Object.keys(cfg.backends).map(probe)).then(list => {
@@ -340,6 +352,5 @@ server.on('error', e => {
 });
 server.listen(PORT, '127.0.0.1', () => {
   log(NAME + ' ' + product.version + ' listening on ' + ORIGIN + ' (node ' + process.version + ', data ' + DATA + ')');
-  if (flag('ready-file')) { try { fs.writeFileSync(path.join(DATA, 'server.pid'), String(process.pid)); } catch (e) {} }
 });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { log('stopping (' + sig + ')'); server.close(); process.exit(0); });

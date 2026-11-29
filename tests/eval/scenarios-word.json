@@ -1,6 +1,0 @@
-[
-  { "host": "Word", "model": "qwen3:latest", "prompt": "لخّص المستند في جملة واحدة" },
-  { "host": "Word", "model": "qwen3:latest", "prompt": "اجعل كلمة المبيعات عريضة ومظللة بالأصفر، ثم وسّط كل الفقرات" },
-  { "host": "Word", "model": "qwen3:latest", "prompt": "اجعل لون الخط أحمر لكافة النصوص في المستند" },
-  { "host": "Word", "model": "iKhalid/ALLaM:7b", "prompt": "اجعل لون الخط أحمر لكافة النصوص في المستند", "timeout": 150 }
-]

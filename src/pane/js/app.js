@@ -182,6 +182,8 @@
     if (!info || !info.ok) {
       w.appendChild(el('h3', null, t('welcome.noServerTitle')));
       w.appendChild(el('p', null, t('welcome.noServerText')));
+      w.appendChild(el('p', 'easy', t('welcome.easy')));
+      w.appendChild(el('p', 'muted', t('welcome.manual')));
       var ol = el('ol');
       var li1 = el('li', null, t('welcome.step1') + ' ');
       var a = el('a', null, 'ollama.com/download'); a.href = '#';
@@ -198,6 +200,8 @@
     if (!modelId()) {
       w.appendChild(el('h3', null, t('welcome.noModelTitle', info.label)));
       w.appendChild(el('p', null, t('welcome.noModelText')));
+      w.appendChild(el('p', 'easy', t('welcome.easy')));
+      w.appendChild(el('p', 'muted', t('welcome.manual')));
       var ol2 = el('ol');
       ol2.appendChild(step(t('welcome.step2'), 'ollama pull qwen3:4b'));
       ol2.appendChild(el('li', null, t('welcome.step3')));

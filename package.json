@@ -5,7 +5,9 @@
   "description": "Private AI inside Word, Excel and PowerPoint. Runs entirely on your PC with Ollama, LM Studio or any OpenAI-compatible local model server.",
   "license": "MIT",
   "homepage": "https://github.com/abdkamal/LocalAI-Office",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node src/server.js --http --data .dev --office-lib tests/fake-office",
     "test": "node --test --test-timeout=30000 \"tests/unit/*.test.js\"",
@@ -14,6 +16,9 @@
     "eval": "node tests/eval/run.js",
     "icons": "node build/make-assets.js",
     "fetch": "node build/fetch-deps.js",
-    "package": "node build/package.js"
+    "package": "node build/package.js",
+    "native": "node build/native.js",
+    "setup": "node build/setup.js",
+    "release": "node build/fetch-deps.js && node build/native.js && node build/package.js && node build/setup.js"
   }
 }

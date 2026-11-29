@@ -2,13 +2,15 @@
   "name": "Midad",
   "nameAr": "مداد",
   "slug": "midad",
-  "publisher": "Midad",
+  "publisher": "Phenix",
+  "publisherAr": "فينكس",
   "tagline": {
     "en": "Private AI inside Word, Excel and PowerPoint. Runs entirely on your PC.",
     "ar": "ذكاء اصطناعي خاص داخل Word وExcel وPowerPoint، يعمل كليًّا على جهازك."
   },
   "repo": "https://github.com/abdkamal/LocalAI-Office",
   "defaultPort": 3443,
+  "starterClsid": "{7C0B2E4D-5A1F-4E8B-9C36-2F1D8A6B4E90}",
   "addinIds": {
     "word": "d24de1a6-cce6-4175-abde-b9215579b21f",
     "excel": "f31122b1-dd81-418a-8e8a-41cdd71a28ad",

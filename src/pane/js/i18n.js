@@ -44,7 +44,7 @@
     'act.insertFailed': { en: 'Could not insert:', ar: 'تعذّر الإدراج:' },
     'act.copyFailed': { en: 'Could not copy.', ar: 'تعذّر النسخ.' },
 
-    'err.addinServer': { en: 'Midad\'s local service is not answering. Run "Midad - Repair" from the Start menu, or sign out of Windows and back in.', ar: 'خدمة مداد المحلية لا تستجيب. شغّل «Midad - Repair» من قائمة ابدأ، أو سجّل الخروج من Windows ثم الدخول.' },
+    'err.addinServer': { en: 'Midad is not running. Open "Midad" from the Start menu, then try again.', ar: 'مداد لا يعمل الآن. افتح «Midad» من قائمة ابدأ ثم أعد المحاولة.' },
     'err.backendDown': { en: '{0} is not answering. Start it, then try again.', ar: '{0} لا يستجيب. شغّله ثم أعد المحاولة.' },
     'err.modelMissing': { en: 'The model "{0}" is not available on the model server. Pick another one in Settings.', ar: 'النموذج «{0}» غير متاح على خادم النماذج. اختر نموذجًا آخر من الإعدادات.' },
     'err.context': { en: 'The request is larger than this model\'s context window. Select less text, start a new conversation, or lower "Document context" in Settings.', ar: 'الطلب أكبر من نافذة السياق لهذا النموذج. حدّد نصًّا أقل، أو ابدأ محادثة جديدة، أو صغّر «سياق المستند» في الإعدادات.' },
@@ -60,6 +60,8 @@
     'welcome.readyNoHost': { en: 'Ask anything. Everything stays on this PC.', ar: 'اسأل ما تشاء. كل شيء يبقى على هذا الجهاز.' },
     'welcome.noServerTitle': { en: 'One step left: a model', ar: 'بقيت خطوة واحدة: النموذج' },
     'welcome.noServerText': { en: 'Midad runs AI models on your own PC through a free model server. None is running right now.', ar: 'مداد يشغّل نماذج الذكاء الاصطناعي على جهازك عبر خادم نماذج مجاني، ولا يوجد خادم يعمل الآن.' },
+    'welcome.easy': { en: 'Easiest: open the Start menu and run "Midad - Get an AI model". It installs everything for you.', ar: 'الأسهل: افتح قائمة ابدأ وشغّل «Midad - Get an AI model»، وسيُجهَّز كل شيء تلقائيًّا.' },
+    'welcome.manual': { en: 'Or do it yourself:', ar: 'أو نفّذ ذلك بنفسك:' },
     'welcome.step1': { en: 'Install Ollama (free):', ar: 'ثبّت Ollama (مجاني):' },
     'welcome.step2': { en: 'Download a model. In a Command Prompt window:', ar: 'نزّل نموذجًا. في نافذة موجّه الأوامر (Command Prompt):' },
     'welcome.step3': { en: 'Come back here and press "Check again".', ar: 'ارجع إلى هنا واضغط «تحقّق مجددًا».' },
@@ -111,6 +113,7 @@
     'set.lang': { en: 'Interface language', ar: 'لغة الواجهة' },
     'set.langAuto': { en: 'Same as Office', ar: 'مثل لغة Office' },
     'set.diag': { en: 'Run a self-check…', ar: 'تشغيل الفحص الذاتي…' },
+    'about.by': { en: 'by Phenix', ar: 'من إنتاج فينكس (Phenix)' },
     'about.privacy': { en: 'Your documents and conversations never leave this PC. No account, no telemetry.', ar: 'مستنداتك ومحادثاتك لا تغادر هذا الجهاز. بلا حساب وبلا أي تتبّع.' },
 
     'diag.title': { en: 'Self-check', ar: 'الفحص الذاتي' },
