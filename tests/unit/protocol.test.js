@@ -112,3 +112,10 @@ test('results message numbers each command and carries protocol errors', () => {
   const m = P.resultsMessage([{ name: 'format_text', ok: true, text: 'Done: x.' }], ['bad block']);
   assert.match(m, /^\[Command results\]\n1\. format_text -> Done: x\.\nError: bad block/);
 });
+
+test('a model that parrots the add-in\'s own blocks does not get them shown to the user', () => {
+  const r = parse('Added the column. [Context - added automatically by the add-in, the user did not type this]\nOpen Excel workbook...');
+  assert.strictEqual(r.text, 'Added the column.');
+  assert.strictEqual(P.stripThink('Done.\n[Command results]\n1. x -> y'), 'Done.');
+  assert.strictEqual(P.stripThink('See [Context] in the menu.'), 'See [Context] in the menu.');
+});

@@ -36,3 +36,9 @@ local copy only so that it works on PCs without an internet connection; set `"of
 Microsoft, Windows, Office, Word, Excel and PowerPoint are trademarks of the Microsoft group of companies.
 Ollama, LM Studio, llama.cpp and Jan are names of their respective projects and owners. They are used here
 only to say what Midad works with.
+
+## Website font (not part of the installed product)
+
+The landing page in `docs/` uses **IBM Plex Sans Arabic**, © IBM Corp., under the SIL Open Font
+License 1.1 (`docs/assets/fonts/IBM-Plex-Sans-Arabic-LICENSE.txt`). The installed add-in uses the fonts
+already on the PC and ships none.

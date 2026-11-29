@@ -668,6 +668,9 @@
     applyLanguage();
     show('viewChat');
     refresh().then(null, function () {});
+    // The local service stops itself when nobody uses it. An open pane (or chat page) is "in use":
+    // say so once a minute, so it is not stopped under someone who is reading or typing.
+    setInterval(function () { M.net.json('GET', '/api/config', null, 10000).then(null, function () {}); }, 60000);
     M.app = { send: send, refresh: refresh, runDiag: runDiag, state: S };   // for the self-check and automated tests
   }
 

@@ -801,7 +801,7 @@
     ],
     Excel: [
       { name: 'format_range', args: { address: 'A1:C1', fill: 'yellow', bold: true } },
-      { name: 'write_range', args: { address: 'D1', values: [['Total'], ['=B2*C2'], ['=B3*C3']] } }
+      { name: 'write_range', args: { address: 'F1', values: [['Tax'], ['=E2*0.15'], ['=E3*0.15']] } }
     ],
     PowerPoint: [
       { name: 'add_slide', args: { title: 'Summary', body: 'First point\nSecond point' } },

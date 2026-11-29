@@ -159,7 +159,11 @@
     return out;
   }
 
-  function stripThink(t) { return String(t).replace(/<think>[\s\S]*?(<\/think>|$)/g, ''); }
+  // Removes a model's thinking, and the add-in's own blocks when a small model parrots them back.
+  function stripThink(t) {
+    return String(t).replace(/<think>[\s\S]*?(<\/think>|$)/g, '')
+      .replace(/\n?\[(Context - added automatically|Command results\])[\s\S]*$/, '');
+  }
 
   /* Finds the commands in a model reply.
      names: array of known command names.
