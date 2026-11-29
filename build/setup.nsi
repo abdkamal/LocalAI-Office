@@ -133,14 +133,15 @@ Section "Install"
     StrCpy $3 "-MachineTrust"
   ${EndIf}
 
-  ; First install: Windows shows its certificate question. Step aside so it is not hidden behind this window.
+  ; Until the certificate is trusted, Windows shows its certificate question. Step aside so that it is not
+  ; hidden behind this window. (Install.ps1 leaves the "trusted" marker once the answer was Yes.)
   StrCpy $4 "0"
-  ${IfNot} ${FileExists} "$INSTDIR\data\cert\localhost.cer"
+  ${IfNot} ${FileExists} "$INSTDIR\data\cert\trusted"
   ${AndIfNot} ${Silent}
     StrCpy $4 "1"
     HideWindow
   ${EndIf}
-  nsExec::ExecToStack '"$PS" -NoProfile -NonInteractive -InputFormat None -ExecutionPolicy Bypass -File "$INSTDIR\app\windows\Install.ps1" -Silent -InstallDir "$INSTDIR" -Language $0 $3'
+  nsExec::ExecToStack '"$PS" -NoProfile -InputFormat None -ExecutionPolicy Bypass -File "$INSTDIR\app\windows\Install.ps1" -Silent -InstallDir "$INSTDIR" -Language $0 $3'
   Pop $R0
   Pop $R1
   ${If} $4 == "1"
@@ -150,11 +151,11 @@ Section "Install"
   ${If} $R0 == "10"
     MessageBox MB_OK|MB_ICONEXCLAMATION "$(T_ERR_CERT)" /SD IDOK
     SetErrorLevel 10
-    Abort
+    Quit            ; close Setup instead of leaving a dead "Installing" page behind the message
   ${ElseIf} $R0 != "0"
     MessageBox MB_OK|MB_ICONSTOP "$(T_ERR_FAIL)" /SD IDOK
     SetErrorLevel 1
-    Abort
+    Quit
   ${EndIf}
 
   ; Windows Settings > Apps: remove Midad with this uninstaller.
@@ -166,7 +167,7 @@ SectionEnd
 Section "Uninstall"
   !insertmacro FindPowerShell
   SetDetailsPrint textonly
-  nsExec::ExecToStack '"$PS" -NoProfile -NonInteractive -InputFormat None -ExecutionPolicy Bypass -File "$INSTDIR\app\windows\Uninstall.ps1" -Silent -NoDelete'
+  nsExec::ExecToStack '"$PS" -NoProfile -InputFormat None -ExecutionPolicy Bypass -File "$INSTDIR\app\windows\Uninstall.ps1" -Silent -NoDelete'
   Pop $R0
   Pop $R1
   RMDir /r "$INSTDIR\app"

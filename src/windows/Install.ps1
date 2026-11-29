@@ -270,15 +270,39 @@ try {
     }
     # The data folder is under %LOCALAPPDATA%, which Windows already restricts to this user, SYSTEM and administrators.
     $thumb = (New-Object Security.Cryptography.X509Certificates.X509Certificate2($paths.Cer)).Thumbprint
-    $store = if ($MachineTrust) { 'Cert:\LocalMachine\Root' } else { 'Cert:\CurrentUser\Root' }
+    $location = if ($MachineTrust) { 'LocalMachine' } else { 'CurrentUser' }
     $trusted = (Test-Path -LiteralPath "Cert:\CurrentUser\Root\$thumb") -or (Test-Path -LiteralPath "Cert:\LocalMachine\Root\$thumb")
     if (-not $trusted) {
         Say certWhy
         Say certWhat
         if (-not $MachineTrust) { Say certPrompt $null 'Yellow' }
-        Import-Certificate -FilePath $paths.Cer -CertStoreLocation $store | Out-Null
-        if (-not (Test-Path -LiteralPath "$store\$thumb")) { $exitCode = 10; throw (Msg certNo) }
+        # Added through Windows' certificate store directly, not with the Import-Certificate command: that
+        # command refuses to let Windows show its confirmation question when PowerShell runs without a
+        # console, which is how Setup runs it ("UI is not allowed in this operation").
+        $addError = ''
+        try {
+            $rootStore = New-Object Security.Cryptography.X509Certificates.X509Store('Root', $location)
+            $rootStore.Open([Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite)
+            try { $rootStore.Add((New-Object Security.Cryptography.X509Certificates.X509Certificate2($paths.Cer))) }
+            finally { $rootStore.Close() }
+        } catch { $addError = $_.Exception.Message }
+        $trusted = (Test-Path -LiteralPath "Cert:\CurrentUser\Root\$thumb") -or (Test-Path -LiteralPath "Cert:\LocalMachine\Root\$thumb")
+        if (-not $trusted) {
+            # Last resort: Windows' own certificate tool, which shows the same question.
+            try {
+                if ($MachineTrust) { & certutil.exe -addstore Root $paths.Cer 2>&1 | Out-Null }
+                else { & certutil.exe -user -addstore Root $paths.Cer 2>&1 | Out-Null }
+            } catch {}
+            $global:LASTEXITCODE = 0
+            $trusted = (Test-Path -LiteralPath "Cert:\CurrentUser\Root\$thumb") -or (Test-Path -LiteralPath "Cert:\LocalMachine\Root\$thumb")
+        }
+        if (-not $trusted) {
+            if ($addError) { Write-Host ('   ' + $addError) }
+            $exitCode = 10
+            throw (Msg certNo)
+        }
     }
+    Set-Content -LiteralPath (Join-Path $paths.CertDir 'trusted') -Value $thumb -Encoding ASCII
 
     # ---------------------------------------------------------------- 5. Office
     Say s5

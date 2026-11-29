@@ -51,6 +51,38 @@ jobs:
         with:
           name: midad-setup
           path: dist
+      # The way a real user installs: per user, and Windows asks its certificate question. A helper presses
+      # "Yes" in that Windows dialog, as the person would. This is the path that failed on a real PC when
+      # the installer ran PowerShell with -NonInteractive.
+      - name: Install as a user does (Windows asks about the certificate), then uninstall
+        timeout-minutes: 6
+        shell: powershell
+        run: |
+          $setup = (Get-ChildItem dist\Midad-Setup-*.exe | Select-Object -First 1).FullName
+          $clicker = Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tests\windows\answer-yes.ps1', '-Seconds', '240' -PassThru -RedirectStandardOutput clicker.log -WindowStyle Hidden
+          try {
+            $p = Start-Process $setup -ArgumentList '/S' -PassThru
+            if (-not $p.WaitForExit(150000)) { $p.Kill(); Write-Host 'Setup did not finish in 150 s'; if (Test-Path "$env:TEMP\midad-install.log") { Get-Content "$env:TEMP\midad-install.log" }; exit 1 }
+            Write-Host "Setup exit code: $($p.ExitCode)"
+            if (Test-Path "$env:TEMP\midad-install.log") { Get-Content "$env:TEMP\midad-install.log" | Select-Object -Last 30 }
+            if ($p.ExitCode -ne 0) { exit 1 }
+            $thumb = (New-Object Security.Cryptography.X509Certificates.X509Certificate2("$env:LOCALAPPDATA\Midad\data\cert\localhost.cer")).Thumbprint
+            if (-not (Test-Path "HKCU:\Software\Microsoft\SystemCertificates\Root\Certificates\$thumb")) { Write-Host 'the certificate is not in the user store'; exit 1 }
+            if (Test-Path "Cert:\LocalMachine\Root\$thumb") { Write-Host 'the certificate went to the machine store'; exit 1 }
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $ok = $false
+            for ($i = 0; $i -lt 40 -and -not $ok; $i++) { try { $ok = ((Invoke-WebRequest 'https://localhost:3443/api/health' -UseBasicParsing -TimeoutSec 3).StatusCode -eq 200) } catch { Start-Sleep -Milliseconds 500 } }
+            if (-not $ok) { Write-Host 'the service does not answer over trusted HTTPS'; exit 1 }
+            Write-Host '[OK] installed per user; Windows trusts the certificate after the user said Yes'
+            $u = Start-Process "$env:LOCALAPPDATA\Midad\Uninstall.exe" -ArgumentList '/S', "_?=$env:LOCALAPPDATA\Midad" -PassThru
+            if (-not $u.WaitForExit(90000)) { $u.Kill(); Write-Host 'Uninstall did not finish in 90 s'; exit 1 }
+            Remove-Item "$env:LOCALAPPDATA\Midad\Uninstall.exe" -Force -ErrorAction SilentlyContinue
+            Remove-Item "$env:LOCALAPPDATA\Midad" -Force -ErrorAction SilentlyContinue
+          } finally {
+            Stop-Process -Id $clicker.Id -Force -ErrorAction SilentlyContinue
+            Write-Host '---- answered dialogs'; if (Test-Path clicker.log) { Get-Content clicker.log }
+          }
+          .\tests\windows\verify.ps1 -Phase removed
       - name: Install (silent)
         shell: powershell
         run: |
